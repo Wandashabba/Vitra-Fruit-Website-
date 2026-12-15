@@ -3515,8 +3515,8 @@ html.lenis body {
 
 /* ── Scroll effects ── */
 .ship-band-image {
-  inset: -12% 0;
-  height: 124%;
+  inset: -6% 0;
+  height: 112%;
   will-change: transform;
 }
 
@@ -3546,7 +3546,7 @@ html.lenis body {
 }
 
 .contact-gallery-item img {
-  transform: scale(1.14);
+  transform: scale(1.06);
   will-change: transform;
 }
 

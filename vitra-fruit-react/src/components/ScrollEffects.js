@@ -32,7 +32,7 @@ function ScrollEffects() {
 
     // Smooth scrolling, tuned like Joe Public's: a short ease-out with a little inertia.
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       wheelMultiplier: 1,
@@ -51,12 +51,13 @@ function ScrollEffects() {
         if (!words.length) return;
         gsap.fromTo(
           words,
-          { yPercent: 110 },
+          { yPercent: 60, opacity: 0 },
           {
             yPercent: 0,
-            duration: 0.9,
-            ease: 'power3.out',
-            stagger: 0.07,
+            opacity: 1,
+            duration: 0.8,
+            ease: 'power2.out',
+            stagger: 0.05,
             scrollTrigger: { trigger: heading, start: 'top 88%', once: true }
           }
         );
@@ -67,13 +68,13 @@ function ScrollEffects() {
       if (cards.length) {
         gsap.fromTo(
           cards,
-          { y: 56, opacity: 0 },
+          { y: 24, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 1,
-            ease: 'power3.out',
-            stagger: 0.1,
+            duration: 0.8,
+            ease: 'power2.out',
+            stagger: 0.06,
             scrollTrigger: { trigger: '.crowd-grid', start: 'top 85%', once: true }
           }
         );
@@ -83,18 +84,18 @@ function ScrollEffects() {
       if (document.querySelector('.ship-band-image')) {
         gsap.fromTo(
           '.ship-band-image',
-          { yPercent: -10 },
+          { yPercent: -5 },
           {
-            yPercent: 10,
+            yPercent: 5,
             ease: 'none',
             scrollTrigger: { trigger: '.ship-band', start: 'top bottom', end: 'bottom top', scrub: true }
           }
         );
         gsap.fromTo(
           '.ship-band-copy',
-          { y: 40 },
+          { y: 16 },
           {
-            y: -40,
+            y: -16,
             ease: 'none',
             scrollTrigger: { trigger: '.ship-band', start: 'top bottom', end: 'bottom top', scrub: true }
           }
@@ -105,7 +106,7 @@ function ScrollEffects() {
       if (document.querySelector('.catalog-fan')) {
         gsap.fromTo(
           '.catalog-fan',
-          { '--fan': 0 },
+          { '--fan': 0.45 },
           {
             '--fan': 1,
             ease: 'none',
@@ -117,7 +118,7 @@ function ScrollEffects() {
       // 5. Contact gallery tiles drift at different speeds.
       const tiles = gsap.utils.toArray('.contact-gallery-item img');
       tiles.forEach((tile, index) => {
-        const drift = [-18, 14, -22, 16, -12][index % 5];
+        const drift = [-8, 6, -10, 7, -6][index % 5];
         gsap.fromTo(
           tile,
           { y: -drift },
