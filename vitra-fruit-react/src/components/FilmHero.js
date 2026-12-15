@@ -58,7 +58,6 @@ function FilmHero() {
             tabIndex={-1}
           />
           <div className="film-hero-shade" aria-hidden="true" />
-        <div className="film-hero-dim" aria-hidden="true" />
           <div className="film-hero-brand">
             <h1 className="film-hero-word">VitraFruits</h1>
             <p className="film-hero-sub">All natural dehydrated fruit</p>

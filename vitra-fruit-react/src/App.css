@@ -3514,37 +3514,6 @@ html.lenis body {
 }
 
 /* ── Scroll effects ── */
-.film-hero {
-  position: sticky;
-  top: 0;
-  z-index: 0;
-}
-
-main > section:not(.film-hero) {
-  position: relative;
-  z-index: 2;
-}
-
-.film-hero-frame video {
-  transform-origin: 50% 50%;
-  will-change: transform;
-}
-
-.film-hero-dim {
-  position: absolute;
-  inset: 0;
-  background: #0b0b0b;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.film-hero-brand,
-.film-hero-bar {
-  z-index: 2;
-  will-change: transform, opacity;
-}
-
 .ship-band-image {
   inset: -12% 0;
   height: 124%;
@@ -3582,10 +3551,6 @@ main > section:not(.film-hero) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .film-hero {
-    position: relative;
-  }
-
   .ship-band-image {
     inset: 0;
     height: 100%;

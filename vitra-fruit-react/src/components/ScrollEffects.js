@@ -45,35 +45,7 @@ function ScrollEffects() {
     gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
-      // 1. The film hero stays pinned behind the page; as the next section slides over it the
-      //    footage pushes in, dims, and the wordmark drifts up.
-      const hero = document.querySelector('.film-hero');
-      if (hero) {
-        gsap.to('.film-hero-frame video', {
-          scale: 1.12,
-          ease: 'none',
-          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
-        });
-        gsap.to('.film-hero-dim', {
-          opacity: 0.72,
-          ease: 'none',
-          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
-        });
-        gsap.to('.film-hero-brand', {
-          y: -90,
-          opacity: 0,
-          ease: 'none',
-          scrollTrigger: { trigger: hero, start: 'top top', end: '60% top', scrub: true }
-        });
-        gsap.to('.film-hero-bar', {
-          y: -40,
-          opacity: 0,
-          ease: 'none',
-          scrollTrigger: { trigger: hero, start: 'top top', end: '45% top', scrub: true }
-        });
-      }
-
-      // 2. Section headings rise in word by word.
+      // 1. Section headings rise in word by word.
       document.querySelectorAll('.crowd-title, .catalog-title').forEach((heading) => {
         const words = splitWords(heading);
         if (!words.length) return;
@@ -90,7 +62,7 @@ function ScrollEffects() {
         );
       });
 
-      // 3. Crowd Pleasers cards come up one after another.
+      // 2. Crowd Pleasers cards come up one after another.
       const cards = gsap.utils.toArray('.crowd-item');
       if (cards.length) {
         gsap.fromTo(
@@ -107,7 +79,7 @@ function ScrollEffects() {
         );
       }
 
-      // 4. The shipping photo moves slower than the page.
+      // 3. The shipping photo moves slower than the page.
       if (document.querySelector('.ship-band-image')) {
         gsap.fromTo(
           '.ship-band-image',
@@ -129,7 +101,7 @@ function ScrollEffects() {
         );
       }
 
-      // 5. The catalogue pages fan open as the section arrives.
+      // 4. The catalogue pages fan open as the section arrives.
       if (document.querySelector('.catalog-fan')) {
         gsap.fromTo(
           '.catalog-fan',
@@ -142,7 +114,7 @@ function ScrollEffects() {
         );
       }
 
-      // 6. Contact gallery tiles drift at different speeds.
+      // 5. Contact gallery tiles drift at different speeds.
       const tiles = gsap.utils.toArray('.contact-gallery-item img');
       tiles.forEach((tile, index) => {
         const drift = [-18, 14, -22, 16, -12][index % 5];
