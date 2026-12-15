@@ -31,7 +31,8 @@ function Navbar({ cartCount = 0 }) {
       { label: "Citrus Powders", categoryId: "citrus-powders", href: "shakers.html" },
       { label: "Dehydrated Fruits", categoryId: "dehydrated-fruits", href: "dehydrated-fruits.html" },
       { label: "Vegetable Powders", categoryId: "vegetable-powders", href: "vegetable-powders.html" },
-      { label: "Lifestyle", categoryId: "lifestyle", href: "lifestyle.html" }
+      { label: "Lifestyle", categoryId: "lifestyle", href: "lifestyle.html" },
+      { label: "Catalogue", categoryId: "catalogue", href: "catalog.html" }
     ],
     []
   );
@@ -42,6 +43,8 @@ function Navbar({ cartCount = 0 }) {
       { label: "Dehydrated Fruits", href: "dehydrated-fruits.html", tags: ["dehydrated", "dried", "fruits", "slices", "chips", "strips", "apple", "pear", "banana", "pineapple", "mango"] },
       { label: "Vegetable Powders", href: "vegetable-powders.html", tags: ["vegetable", "powders", "beetroot", "butternut", "carrot", "spinach"] },
       { label: "Lifestyle", href: "lifestyle.html", tags: ["lifestyle", "teas", "juices"] },
+      { label: "Product Catalogue", href: "catalog.html", tags: ["catalogue", "catalog", "brochure", "profile", "bulk", "wholesale", "pdf"] },
+      { label: "Our Story", href: "our-story.html", tags: ["story", "about", "founder", "mary"] },
       { label: "Lemon Wheels", href: "lemon-wheel.html", tags: ["lemon", "citrus", "wheel", "wheels"] },
       { label: "Orange Wheels", href: "orange-wheel.html", tags: ["orange", "citrus", "wheel", "wheels"] },
       { label: "Lime Wheels", href: "lime-wheel.html", tags: ["lime", "citrus", "wheel", "wheels"] },

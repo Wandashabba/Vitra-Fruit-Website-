@@ -12,6 +12,8 @@ function Footer() {
             <ul>
               <li><a href="/account.html">My account</a></li>
               <li><a href="/contact.html">Contact Us</a></li>
+              <li><a href="/our-story.html">Our Story</a></li>
+              <li><a href="/catalog.html">Product Catalogue</a></li>
               <li><a href="/shipping.html">Shipping Costs</a></li>
               <li><a href="/terms.html">Terms and Conditions</a></li>
               <li><a href="/privacy.html">Privacy Policy</a></li>

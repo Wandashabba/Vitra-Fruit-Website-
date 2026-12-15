@@ -5,6 +5,7 @@ import FilmHero from './components/FilmHero';
 import Products from './components/Products';
 import Contact from './components/Contact';
 import PaymentRow from './components/PaymentRow';
+import CatalogTeaser from './components/CatalogTeaser';
 import Footer from './components/Footer';
 import Chatbot from './components/Chatbot';
 
@@ -75,6 +76,7 @@ function App() {
         <FilmHero />
         <Products />
         <PaymentRow />
+        <CatalogTeaser />
         <Contact />
       </main>
 <Footer />
