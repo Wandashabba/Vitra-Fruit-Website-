@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-const FILM_SRC = '/vitrafruits-hero-film.mp4';
+const FILM_SRC = '/vitrafruits-hero-reel-v7.mp4';
 const FILM_POSTER = '/images/hero-film-poster.jpg';
 
 function FilmHero() {
