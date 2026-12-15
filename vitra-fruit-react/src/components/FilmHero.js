@@ -38,9 +38,8 @@ function FilmHero() {
   }, []);
 
   return (
-    <>
-      <section className="film-hero" id="home" aria-label="VitraFruits">
-        <div className="film-hero-frame">
+    <section className="film-hero" id="home" aria-label="VitraFruits">
+      <div className="film-hero-frame">
           <video
             ref={videoRef}
             className="film-hero-video"
@@ -66,17 +65,7 @@ function FilmHero() {
             </a>
           </div>
         </div>
-      </section>
-
-      <section className="film-statement" aria-labelledby="film-statement-heading">
-        <div className="film-statement-inner reveal">
-          <h2 id="film-statement-heading" className="film-statement-title">
-            All natural dehydrated fruit from South African harvests. Slices, wheels and powders for cocktails, baking and snacking,{' '}
-            <em>so almost nothing goes to waste.</em>
-          </h2>
-        </div>
-      </section>
-    </>
+    </section>
   );
 }
 

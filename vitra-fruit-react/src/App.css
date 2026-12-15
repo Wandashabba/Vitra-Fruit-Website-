@@ -2917,3 +2917,162 @@ textarea:focus-visible {
     max-width: 22ch;
   }
 }
+
+/* ── Crowd pleasers: quiet grid in the hero's register ── */
+.crowd {
+  position: relative;
+  z-index: 3;
+  background: #ffffff;
+  padding: clamp(72px, 9vw, 112px) 24px clamp(64px, 8vw, 96px);
+}
+
+.crowd-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.crowd-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: clamp(28px, 3.5vw, 44px);
+}
+
+.crowd-kicker {
+  margin: 0 0 10px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--palette-red);
+}
+
+.crowd-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  color: #1f2850;
+}
+
+.crowd-all {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1f2850;
+  text-decoration: none;
+  padding-bottom: 3px;
+  background-image: linear-gradient(#1f2850, #1f2850);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: color 0.3s ease, background-image 0.3s ease;
+}
+
+.crowd-all:hover {
+  color: var(--palette-orange);
+  background-image: linear-gradient(var(--palette-orange), var(--palette-orange));
+}
+
+.crowd-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 2.2vw, 32px);
+}
+
+.crowd-item {
+  min-width: 0;
+}
+
+.crowd-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #1f2850;
+  text-decoration: none;
+}
+
+.crowd-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.crowd-media-tight {
+  padding: 9%;
+  box-sizing: border-box;
+}
+
+.crowd-media-loose img {
+  scale: 1.42;
+}
+
+.crowd-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+.crowd-card:hover .crowd-media img,
+.crowd-card:focus-visible .crowd-media img {
+  transform: scale(1.04);
+}
+
+.crowd-name {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: color 0.3s ease;
+}
+
+.crowd-card:hover .crowd-name {
+  color: var(--palette-orange);
+}
+
+.crowd-note {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: #5b6283;
+}
+
+.crowd-price {
+  margin-top: 6px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #C8611A;
+}
+
+.crowd .product-search-empty {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1099px) {
+  .crowd-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .crowd {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .crowd-grid {
+    gap: 18px 14px;
+  }
+}
