@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
-const REEL_SRC = '/vitrafruits-hero-reel-v3.mp4';
-const REEL_POSTER = '/images/hero-reel-poster.jpg';
+const FILM_SRC = '/vitrafruits-hero-film.mp4';
+const FILM_POSTER = '/images/hero-film-poster.jpg';
 
 function FilmHero() {
   const videoRef = useRef(null);
@@ -39,23 +39,26 @@ function FilmHero() {
 
   return (
     <>
-      <section className="film-hero" id="home" aria-label="VitraFruits film">
+      <section className="film-hero" id="home" aria-label="VitraFruits">
         <div className="film-hero-frame">
           <video
             ref={videoRef}
             className="film-hero-video"
-            src={REEL_SRC}
-            poster={REEL_POSTER}
+            src={FILM_SRC}
+            poster={FILM_POSTER}
             autoPlay
             muted
             loop
             playsInline
             preload="metadata"
-            aria-label="VitraFruits reel: citrus harvested, washed, sliced, dried and packed, then the full range"
+            aria-hidden="true"
+            tabIndex={-1}
           />
+          <div className="film-hero-dim" aria-hidden="true" />
           <div className="film-hero-shade" aria-hidden="true" />
-          <div className="film-hero-bar">
-            <p className="film-hero-note">© 2026 VitraFruits · Cape Town &amp; Pretoria</p>
+          <div className="film-hero-brand">
+            <h1 className="film-hero-word">VitraFruits</h1>
+            <p className="film-hero-sub">All natural dehydrated fruit</p>
             <a href="#shop" className="btn btn-hero film-hero-cta" onClick={handleShopClick}>
               Shop Now
             </a>
@@ -65,10 +68,10 @@ function FilmHero() {
 
       <section className="film-statement" aria-labelledby="film-statement-heading">
         <div className="film-statement-inner reveal">
-          <h1 id="film-statement-heading" className="film-statement-title">
+          <h2 id="film-statement-heading" className="film-statement-title">
             All natural dehydrated fruit from South African harvests. Slices, wheels and powders for cocktails, baking and snacking,{' '}
             <em>so almost nothing goes to waste.</em>
-          </h1>
+          </h2>
         </div>
       </section>
     </>
