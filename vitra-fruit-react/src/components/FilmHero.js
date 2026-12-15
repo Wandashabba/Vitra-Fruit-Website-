@@ -54,13 +54,12 @@ function FilmHero() {
             aria-hidden="true"
             tabIndex={-1}
           />
-          <div className="film-hero-dim" aria-hidden="true" />
           <div className="film-hero-shade" aria-hidden="true" />
-          <div className="film-hero-brand">
+          <div className="film-hero-bar">
             <h1 className="film-hero-word">VitraFruits</h1>
-            <p className="film-hero-sub">All natural dehydrated fruit</p>
-            <a href="#shop" className="btn btn-hero film-hero-cta" onClick={handleShopClick}>
-              Shop Now
+            <a href="#shop" className="film-hero-cta" onClick={handleShopClick}>
+              <span className="film-hero-cta-oval" aria-hidden="true">shop</span>
+              <span className="film-hero-cta-label">The full range</span>
             </a>
           </div>
         </div>
