@@ -2729,19 +2729,44 @@ textarea:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 18px;
+}
+
+.film-hero-brand {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(var(--nav-h, 130px) * 0.4) 24px 64px;
+  box-sizing: border-box;
+  pointer-events: none;
 }
 
 .film-hero-word {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(1.25rem, 1.7vw, 1.6rem);
-  letter-spacing: 0.01em;
-  line-height: 1.2;
+  font-size: clamp(3.2rem, 9vw, 8rem);
+  line-height: 0.98;
+  letter-spacing: -0.005em;
   color: #ffffff;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 6px 34px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.film-hero-sub {
+  margin: 1rem 0 0;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
 }
 
 .film-hero-cta {
@@ -2875,9 +2900,12 @@ textarea:focus-visible {
   }
 
   .film-hero-bar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 22px;
+    justify-content: center;
+  }
+
+  .film-hero-sub {
+    letter-spacing: 0.24em;
+    font-size: 0.68rem;
   }
 
   .film-statement {

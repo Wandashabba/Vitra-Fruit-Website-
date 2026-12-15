@@ -55,8 +55,11 @@ function FilmHero() {
             tabIndex={-1}
           />
           <div className="film-hero-shade" aria-hidden="true" />
-          <div className="film-hero-bar">
+          <div className="film-hero-brand">
             <h1 className="film-hero-word">VitraFruits</h1>
+            <p className="film-hero-sub">All natural dehydrated fruit</p>
+          </div>
+          <div className="film-hero-bar">
             <a href="#shop" className="film-hero-cta" onClick={handleShopClick}>
               <span className="film-hero-cta-oval" aria-hidden="true">shop</span>
               <span className="film-hero-cta-label">The full range</span>
