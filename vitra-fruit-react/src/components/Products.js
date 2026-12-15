@@ -119,42 +119,6 @@ function Products() {
           <p className="ship-band-sub">Delivered across South Africa</p>
         </div>
       </section>
-      <section className="story" id="about" aria-labelledby="story-heading">
-        <div className="story-inner">
-          <div className="story-head reveal">
-            <p className="story-kicker">Our story</p>
-            <blockquote id="story-heading" className="story-quote">
-              “Preserving flavour is how we honour the land, the labour, and the families behind every harvest.”
-            </blockquote>
-          </div>
-          <div className="story-row">
-            <figure className="story-media reveal-left">
-              <picture>
-                <source srcSet="/images/story-cocktail.webp" type="image/webp" />
-                <img
-                  src="/images/story-cocktail.jpg"
-                  alt="A cocktail garnished with a dehydrated citrus wheel"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-            </figure>
-            <div className="story-body reveal-right">
-              <p className="story-copy">
-                A proudly South African, female-owned business founded in Cape Town with roots in Pretoria. We dehydrate premium fruit and vegetables into slices, wheels and powders that keep flavour and value, and cut food waste along the way.
-              </p>
-              <p className="story-copy">
-                Every pouch starts with surplus and imperfect produce, slowly dried with no preservatives and no added sugar.
-              </p>
-              <p className="story-founder">
-                Mary Mahuma
-                <span>Founder</span>
-              </p>
-              <a className="story-more" href="our-story.html">Read the full story</a>
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   );
 }
