@@ -3275,10 +3275,11 @@ textarea:focus-visible {
   max-width: 1200px;
   margin: 0 auto;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 22px 32px;
+  justify-content: center;
+  gap: 24px;
+  text-align: center;
 }
 
 .pay-row-label {
@@ -3306,7 +3307,8 @@ textarea:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 18px 36px;
+  justify-content: center;
+  gap: 18px 40px;
 }
 
 .pay-row-logos li {
