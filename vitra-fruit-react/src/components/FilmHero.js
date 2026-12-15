@@ -55,9 +55,7 @@ function FilmHero() {
           />
           <div className="film-hero-shade" aria-hidden="true" />
           <div className="film-hero-bar">
-            <p className="film-hero-note">
-              Cape Town &amp; Pretoria, South Africa
-            </p>
+            <p className="film-hero-note">© 2026 VitraFruits · Cape Town &amp; Pretoria</p>
             <a href="#shop" className="btn btn-hero film-hero-cta" onClick={handleShopClick}>
               Shop Now
             </a>
@@ -67,7 +65,6 @@ function FilmHero() {
 
       <section className="film-statement" aria-labelledby="film-statement-heading">
         <div className="film-statement-inner reveal">
-          <p className="film-statement-kicker">VitraFruits Collection</p>
           <h1 id="film-statement-heading" className="film-statement-title">
             All natural dehydrated fruit from South African harvests. Slices, wheels and powders for cocktails, baking and snacking,{' '}
             <em>so almost nothing goes to waste.</em>

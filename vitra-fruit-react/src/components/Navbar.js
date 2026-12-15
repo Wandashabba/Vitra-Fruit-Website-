@@ -9,6 +9,7 @@ function Navbar({ cartCount = 0 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isMobileShopOpen, setIsMobileShopOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
+  const [isOverFilm, setIsOverFilm] = useState(false);
   const [activeHref, setActiveHref] = useState("#home");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -119,6 +120,32 @@ function Navbar({ cartCount = 0 }) {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [isOpen]);
+
+  /* Over the film hero the card goes transparent and the links turn white;
+     it also publishes its own height so the hero can slide underneath it. */
+  useEffect(() => {
+    const updateFilmState = () => {
+      const navbar = navbarRef.current;
+      if (navbar) {
+        document.documentElement.style.setProperty("--nav-h", `${navbar.offsetHeight}px`);
+      }
+      const film = document.querySelector(".film-hero");
+      if (!film) {
+        setIsOverFilm(false);
+        return;
+      }
+      const navHeight = navbar ? navbar.offsetHeight : 130;
+      setIsOverFilm(window.scrollY < film.offsetTop + film.offsetHeight - navHeight - 40);
+    };
+
+    updateFilmState();
+    window.addEventListener("scroll", updateFilmState, { passive: true });
+    window.addEventListener("resize", updateFilmState);
+    return () => {
+      window.removeEventListener("scroll", updateFilmState);
+      window.removeEventListener("resize", updateFilmState);
+    };
+  }, []);
 
   useEffect(() => {
     const updateActiveSection = () => {
@@ -300,7 +327,13 @@ function Navbar({ cartCount = 0 }) {
   }, [normalizedQuery, searchItems]);
 
   return (
-    <div id="wrapper-navbar" className={!isVisible && !isOpen ? "is-hidden" : ""}>
+    <div
+      id="wrapper-navbar"
+      className={[
+        !isVisible && !isOpen ? "is-hidden" : "",
+        isOverFilm && !isOpen && !isSearchOpen ? "is-over-film" : ""
+      ].join(" ").trim()}
+    >
       <nav ref={navbarRef} className="navbar" aria-label="Main Navigation">
         <div className="container navbar-container">
           <ul className="navbar-menu navbar-left">
