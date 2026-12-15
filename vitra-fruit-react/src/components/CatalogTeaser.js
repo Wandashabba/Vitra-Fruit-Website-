@@ -18,14 +18,14 @@ function CatalogTeaser() {
           ))}
         </a>
         <div className="catalog-copy reveal-right">
-          <p className="catalog-kicker">Product catalogue · 2026</p>
-          <h2 id="catalog-heading" className="catalog-title">Twelve products. Seventeen pages. One book.</h2>
+          <p className="catalog-kicker">Catalogue</p>
+          <h2 id="catalog-heading" className="catalog-title">The VitraFruits product catalogue</h2>
           <p className="catalog-text">
-            Turn through the full VitraFruits range, from citrus wheels to vegetable powders, with bulk ordering details for restaurants, bars and retailers.
+            Browse the full range of citrus wheels, dried fruit and vegetable powders, with details for bulk orders.
           </p>
           <div className="catalog-actions">
-            <a className="catalog-open" href="catalog.html">Open the catalogue</a>
-            <a className="catalog-download" href="/VitraFruits-Profile.pdf" download>Download the PDF (6 MB)</a>
+            <a className="btn catalog-open" href="catalog.html">Open the catalogue</a>
+            <a className="catalog-download" href="/VitraFruits-Profile.pdf" download>Download the PDF</a>
           </div>
         </div>
       </div>

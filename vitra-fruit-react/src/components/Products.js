@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 const favouriteProducts = [
   {
     name: 'Lemon Slices',
-    note: 'Sweet and mellow',
+    note: 'For teas, seasoning and baking',
     price: 'R120 – R580',
     href: 'lemon-slices.html',
     imageSrc: '/images/crowd-lemon.webp',
@@ -12,7 +12,7 @@ const favouriteProducts = [
   },
   {
     name: 'Orange Slices',
-    note: 'Citrus brightness',
+    note: 'For cocktails, teas and baking',
     price: 'R120 – R580',
     href: 'orange-slices.html',
     imageSrc: '/images/crowd-orange.webp',
@@ -20,7 +20,7 @@ const favouriteProducts = [
   },
   {
     name: 'Grapefruit Slices',
-    note: 'Floral and tangy',
+    note: 'For cocktails and teas',
     price: 'R120 – R580',
     href: 'grapefruit-slices.html',
     imageSrc: '/images/crowd-grapefruit.webp',
@@ -28,7 +28,7 @@ const favouriteProducts = [
   },
   {
     name: 'Lime Slices',
-    note: 'Zesty and refreshing',
+    note: 'For stews, teas and marinades',
     price: 'R160 – R1,100',
     href: 'lime-slices.html',
     imageSrc: '/images/crowd-lime.webp',
@@ -71,7 +71,6 @@ function Products() {
         <div className="crowd-inner">
           <div className="crowd-head reveal">
             <div>
-              <p className="crowd-kicker">Free shipping on orders over R850</p>
               <h2 id="crowd-heading" className="crowd-title">Crowd pleasers</h2>
               {normalizedQuery ? (
                 <p className="product-search-note">Showing results for "{searchQuery}"</p>
