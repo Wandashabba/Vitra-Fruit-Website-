@@ -4,7 +4,6 @@ import Navbar from './components/Navbar';
 import FilmHero from './components/FilmHero';
 import Products from './components/Products';
 import Contact from './components/Contact';
-import AboutSection from './components/AboutSection';
 import Footer from './components/Footer';
 import Chatbot from './components/Chatbot';
 
@@ -84,7 +83,6 @@ function App() {
         <FilmHero />
         <Products />
 <Contact />
-        <AboutSection />
       </main>
       <section className="payment-strip" aria-label="Accepted payment methods">
         <div className="payment-strip-inner">
