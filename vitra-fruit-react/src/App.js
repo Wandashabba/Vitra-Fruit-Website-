@@ -4,20 +4,12 @@ import Navbar from './components/Navbar';
 import FilmHero from './components/FilmHero';
 import Products from './components/Products';
 import Contact from './components/Contact';
+import PaymentRow from './components/PaymentRow';
 import Footer from './components/Footer';
 import Chatbot from './components/Chatbot';
 
-const paymentLogos = [
-  { src: '/images/visa logo.webp', alt: 'Visa logo' },
-  { src: '/images/mastercard logo.webp', alt: 'Mastercard logo' },
-  { src: '/images/maestro logo.webp', alt: 'Maestro logo' },
-  { src: '/images/samsung pay.webp', alt: 'Samsung Pay logo' },
-  { src: '/images/snapscan logo.webp', alt: 'SnapScan logo' },
-  { src: '/images/Zapper logo.webp', alt: 'Zapper logo' }
-];
 
 function App() {
-  const marqueeLogos = [...paymentLogos, ...paymentLogos, ...paymentLogos];
   const [cartCount, setCartCount] = useState(0);
 
   useEffect(() => {
@@ -82,34 +74,9 @@ function App() {
       <main id="main-content">
         <FilmHero />
         <Products />
-<Contact />
+        <PaymentRow />
+        <Contact />
       </main>
-      <section className="payment-strip" aria-label="Accepted payment methods">
-        <div className="payment-strip-inner">
-          <div className="payment-strip-head">
-            <p className="payment-strip-eyebrow">Secure checkout</p>
-          </div>
-          <div className="payment-strip-viewport">
-            <ul className="payment-strip-track">
-              {marqueeLogos.map((logo, index) => {
-                const isDecorativeDuplicate = index >= paymentLogos.length;
-                return (
-                  <li key={`${logo.alt}-${index}`} className="payment-logo-card">
-                    <img
-                      src={logo.src}
-                      alt={isDecorativeDuplicate ? '' : logo.alt}
-                      aria-hidden={isDecorativeDuplicate ? 'true' : undefined}
-                      className="payment-logo"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </div>
-      </section>
 <Footer />
       <a
         className="wa-float"

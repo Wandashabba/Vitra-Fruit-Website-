@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 
-const proudlySALogo = '/images/ProudlySA_Member_Logo 2.webp';
 
 const favouriteProducts = [
   {
@@ -40,7 +39,6 @@ const favouriteProducts = [
 
 function Products() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [isStoryOpen, setIsStoryOpen] = useState(false);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const filteredProducts = useMemo(() => {
@@ -122,59 +120,37 @@ function Products() {
         </div>
       </section>
       <section className="story" id="about" aria-labelledby="story-heading">
-        <div className="story-media reveal-left">
-          <picture>
-            <source srcSet="/images/story-cocktail.webp" type="image/webp" />
-            <img
-              src="/images/story-cocktail.jpg"
-              alt="A cocktail garnished with a dehydrated citrus wheel"
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
-        </div>
-        <div className="story-body reveal-right">
-          <p className="story-kicker">Our story</p>
-          <blockquote id="story-heading" className="story-quote">
-            “Preserving flavour is how we honour the land, the labour, and the families behind every harvest.”
-          </blockquote>
-          <p className="story-copy">
-            A proudly South African, black female-owned business founded in Cape Town with roots in Pretoria. We dehydrate premium fruit and vegetables into slices, wheels and powders that keep flavour and value, and cut food waste along the way.
-          </p>
-          <button
-            type="button"
-            className="story-more"
-            aria-expanded={isStoryOpen}
-            aria-controls="story-full"
-            onClick={() => setIsStoryOpen((open) => !open)}
-          >
-            {isStoryOpen ? 'Close the full story' : 'Read the full story'}
-          </button>
-          <div id="story-full" className="story-full" hidden={!isStoryOpen}>
-            <p className="story-copy">
-              Long before sustainability became a global conversation, I understood that food preservation protects dignity, that extending shelf life protects families, and that reducing waste is essential.
-            </p>
-            <p className="story-copy">
-              VitraFruits rescues surplus and imperfect products through a careful, slow dehydration process. We produce dehydrated citrus wheels, vegetable powders, and crisps, thoughtfully crafted and sold to health-conscious consumers. Our products contain no preservatives and no added sugar, remaining true to their natural integrity.
-            </p>
-            <p className="story-copy">
-              VitraFruits is deeply personal to me because it does not only reflect how I was raised, it embodies resilience, responsibility, and the enduring belief that food carries effort, labour, land, and rain.
-            </p>
-            <p className="story-copy">
-              Reducing food waste is not merely a marketing message for VitraFruits, it is my story.
-            </p>
-            <div className="story-signoff">
+        <div className="story-inner">
+          <div className="story-head reveal">
+            <p className="story-kicker">Our story</p>
+            <blockquote id="story-heading" className="story-quote">
+              “Preserving flavour is how we honour the land, the labour, and the families behind every harvest.”
+            </blockquote>
+          </div>
+          <div className="story-row">
+            <figure className="story-media reveal-left">
+              <picture>
+                <source srcSet="/images/story-cocktail.webp" type="image/webp" />
+                <img
+                  src="/images/story-cocktail.jpg"
+                  alt="A cocktail garnished with a dehydrated citrus wheel"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </figure>
+            <div className="story-body reveal-right">
+              <p className="story-copy">
+                A proudly South African, female-owned business founded in Cape Town with roots in Pretoria. We dehydrate premium fruit and vegetables into slices, wheels and powders that keep flavour and value, and cut food waste along the way.
+              </p>
+              <p className="story-copy">
+                Every pouch starts with surplus and imperfect produce, slowly dried with no preservatives and no added sugar.
+              </p>
               <p className="story-founder">
                 Mary Mahuma
                 <span>Founder</span>
               </p>
-              <img
-                className="story-sa-logo"
-                src={proudlySALogo}
-                alt="Proudly South African member logo"
-                loading="lazy"
-                decoding="async"
-              />
+              <a className="story-more" href="our-story.html">Read the full story</a>
             </div>
           </div>
         </div>
