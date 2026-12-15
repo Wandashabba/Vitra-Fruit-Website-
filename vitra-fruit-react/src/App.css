@@ -3074,7 +3074,8 @@ textarea:focus-visible {
 .ship-band {
   position: relative;
   z-index: 3;
-  height: clamp(300px, 34vw, 420px);
+  aspect-ratio: 16 / 9;
+  min-height: 300px;
   overflow: hidden;
   background: #0b0b0b;
   display: flex;
@@ -3124,4 +3125,11 @@ textarea:focus-visible {
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.92);
+}
+
+@media (max-width: 768px) {
+  .ship-band {
+    aspect-ratio: auto;
+    height: 340px;
+  }
 }
