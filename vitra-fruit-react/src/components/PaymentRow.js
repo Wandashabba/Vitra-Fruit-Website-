@@ -1,13 +1,13 @@
 import React from 'react';
 
 const paymentLogos = [
-  { src: '/images/visa logo.webp', alt: 'Visa', height: 16 },
-  { src: '/images/mastercard logo.webp', alt: 'Mastercard', height: 26 },
-  { src: '/images/maestro logo.webp', alt: 'Maestro', height: 26 },
-  { src: '/images/samsung pay.webp', alt: 'Samsung Pay', height: 20 },
-  { src: '/images/snapscan logo.webp', alt: 'SnapScan', height: 22 },
-  { src: '/images/Zapper logo.webp', alt: 'Zapper', height: 16 },
-  { src: '/images/payfastlogo.webp', alt: 'PayFast', height: 20 }
+  { src: '/images/payments/visa.svg', alt: 'Visa', height: 22 },
+  { src: '/images/payments/mastercard.svg', alt: 'Mastercard', height: 34 },
+  { src: '/images/payments/maestro.svg', alt: 'Maestro', height: 34 },
+  { src: '/images/payments/samsung-pay.svg', alt: 'Samsung Pay', height: 28 },
+  { src: '/images/payments/snapscan.svg', alt: 'SnapScan', height: 24 },
+  { src: '/images/payments/zapper.svg', alt: 'Zapper', height: 34 },
+  { src: '/images/payments/payfast.svg', alt: 'PayFast', height: 30 }
 ];
 
 function PaymentRow() {

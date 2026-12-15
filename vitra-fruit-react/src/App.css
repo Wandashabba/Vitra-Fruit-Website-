@@ -2238,6 +2238,8 @@ textarea:focus-visible {
 .reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 0.35s; opacity: 1; transform: translateY(0); }
 .reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 0.45s; opacity: 1; transform: translateY(0); }
 .reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 0.55s; opacity: 1; transform: translateY(0); }
+.reveal-stagger.is-visible > *:nth-child(7) { transition-delay: 0.65s; opacity: 1; transform: translateY(0); }
+.reveal-stagger.is-visible > *:nth-child(8) { transition-delay: 0.75s; opacity: 1; transform: translateY(0); }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,
@@ -3266,7 +3268,7 @@ textarea:focus-visible {
   background: #fff;
   border-top: 1px solid rgba(31, 40, 80, 0.1);
   border-bottom: 1px solid rgba(31, 40, 80, 0.1);
-  padding: 30px 24px;
+  padding: 40px 24px;
 }
 
 .pay-row-inner {
@@ -3304,7 +3306,7 @@ textarea:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 18px 30px;
+  gap: 18px 36px;
 }
 
 .pay-row-logos li {
@@ -3315,7 +3317,11 @@ textarea:focus-visible {
 .pay-row-logos img {
   display: block;
   width: auto;
-  opacity: 0.9;
+  transition: transform 0.2s ease;
+}
+
+.pay-row-logos li:hover img {
+  transform: translateY(-2px);
 }
 
 @media (max-width: 767px) {
