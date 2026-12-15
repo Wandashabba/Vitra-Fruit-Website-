@@ -2,8 +2,8 @@ import React from 'react';
 
 const pages = [
   { src: '/images/catalog/grapefruit-plate.webp', alt: 'Dried grapefruit wheels on a plate' },
-  { src: '/images/catalog/orange-plate.webp', alt: 'Dried orange wheels on a plate' },
-  { src: '/images/catalog/cover-shop.webp', alt: 'Catalogue cover: VitraFruits pouches on a shelf' }
+  { src: '/images/catalog/cover-shop.webp', alt: 'Catalogue cover: VitraFruits pouches on a shelf' },
+  { src: '/images/catalog/lemon-plate.webp', alt: 'Dried lemon wheels on a plate' }
 ];
 
 function CatalogTeaser() {
