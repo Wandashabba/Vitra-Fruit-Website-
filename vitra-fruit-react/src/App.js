@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './App.css';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
+import FilmHero from './components/FilmHero';
 import Products from './components/Products';
 import Contact from './components/Contact';
 import AboutSection from './components/AboutSection';
@@ -81,7 +81,7 @@ function App() {
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <Navbar cartCount={cartCount} />
       <main id="main-content">
-        <Hero />
+        <FilmHero />
         <Products />
 <Contact />
         <AboutSection />

@@ -27,6 +27,15 @@
       ]
     },
     {
+      "source": "/(.*)\\.(mp4|webm)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
       "source": "/(.*)\\.(woff|woff2|ttf|eot|otf)",
       "headers": [
         {
