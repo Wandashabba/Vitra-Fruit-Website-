@@ -11,16 +11,15 @@ const favouriteProducts = [
     note: 'Sweet and mellow',
     price: 'R120 – R580',
     href: 'lemon-slices.html',
-    imageSrc: '/images/Lemon.png',
-    imageAlt: 'Lemon Slices pouch',
-    loose: true
+    imageSrc: '/images/crowd-lemon.webp',
+    imageAlt: 'Lemon Slices pouch'
   },
   {
     name: 'Orange Slices',
     note: 'Citrus brightness',
     price: 'R120 – R580',
     href: 'orange-slices.html',
-    imageSrc: '/images/NewOrangeSlices-Photoroom.webp',
+    imageSrc: '/images/crowd-orange.webp',
     imageAlt: 'Orange Slices pouch'
   },
   {
@@ -28,7 +27,7 @@ const favouriteProducts = [
     note: 'Floral and tangy',
     price: 'R120 – R580',
     href: 'grapefruit-slices.html',
-    imageSrc: '/images/NewGrapefruitsSlices-Photoroom.webp',
+    imageSrc: '/images/crowd-grapefruit.webp',
     imageAlt: 'Grapefruit Slices pouch'
   },
   {
@@ -36,9 +35,8 @@ const favouriteProducts = [
     note: 'Zesty and refreshing',
     price: 'R160 – R1,100',
     href: 'lime-slices.html',
-    imageSrc: '/images/LimeSlices1.webp',
-    imageAlt: 'Lime Slices pouch',
-    tight: true
+    imageSrc: '/images/crowd-lime.webp',
+    imageAlt: 'Lime Slices pouch'
   }
 ];
 
@@ -94,7 +92,7 @@ function Products() {
               filteredProducts.map((product) => (
                 <li key={product.name} className="crowd-item">
                   <a className="crowd-card" href={product.href}>
-                    <span className={`crowd-media${product.tight ? ' crowd-media-tight' : ''}${product.loose ? ' crowd-media-loose' : ''}`}>
+                    <span className="crowd-media">
                       <img src={product.imageSrc} alt={product.imageAlt} loading="lazy" decoding="async" />
                     </span>
                     <span className="crowd-name">{product.name}</span>

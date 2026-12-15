@@ -3008,15 +3008,6 @@ textarea:focus-visible {
   margin-bottom: 14px;
 }
 
-.crowd-media-tight {
-  padding: 9%;
-  box-sizing: border-box;
-}
-
-.crowd-media-loose img {
-  scale: 1.42;
-}
-
 .crowd-media img {
   width: 100%;
   height: 100%;
