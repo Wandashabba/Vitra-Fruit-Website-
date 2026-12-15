@@ -3382,14 +3382,15 @@ textarea:focus-visible {
   object-fit: cover;
 }
 
-.catalog-page-1 { transform: rotate(-8deg) translateX(-10%); z-index: 1; }
-.catalog-page-2 { transform: rotate(0deg) translateY(-3%); z-index: 2; }
-.catalog-page-3 { transform: rotate(8deg) translateX(10%); z-index: 3; }
+.catalog-fan { --fan: 1; }
+.catalog-page-1 { transform: rotate(calc(-8deg * var(--fan))) translateX(calc(-10% * var(--fan))); z-index: 1; }
+.catalog-page-2 { transform: translateY(calc(-3% * var(--fan))); z-index: 2; }
+.catalog-page-3 { transform: rotate(calc(8deg * var(--fan))) translateX(calc(10% * var(--fan))); z-index: 3; }
 
 .catalog-fan:hover .catalog-page-1,
 .catalog-fan:focus-visible .catalog-page-1 { transform: rotate(-14deg) translateX(-24%) translateY(2%); }
 .catalog-fan:hover .catalog-page-2,
-.catalog-fan:focus-visible .catalog-page-2 { transform: rotate(0deg) translateY(-8%); }
+.catalog-fan:focus-visible .catalog-page-2 { transform: translateY(-8%); }
 .catalog-fan:hover .catalog-page-3,
 .catalog-fan:focus-visible .catalog-page-3 { transform: rotate(14deg) translateX(24%) translateY(2%); }
 
@@ -3491,5 +3492,106 @@ textarea:focus-visible {
   .catalog-page,
   .catalog-open {
     transition: none;
+  }
+}
+
+/* ── Smooth scroll (Lenis) ── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ── Scroll effects ── */
+.film-hero {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+}
+
+main > section:not(.film-hero) {
+  position: relative;
+  z-index: 2;
+}
+
+.film-hero-frame video {
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.film-hero-dim {
+  position: absolute;
+  inset: 0;
+  background: #0b0b0b;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.film-hero-brand,
+.film-hero-bar {
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.ship-band-image {
+  inset: -12% 0;
+  height: 124%;
+  will-change: transform;
+}
+
+.ship-band-copy {
+  will-change: transform;
+}
+
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.word {
+  display: inline-block;
+  will-change: transform;
+}
+
+.contact-gallery {
+  overflow: hidden;
+}
+
+.contact-gallery-item {
+  overflow: hidden;
+}
+
+.contact-gallery-item img {
+  transform: scale(1.14);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-hero {
+    position: relative;
+  }
+
+  .ship-band-image {
+    inset: 0;
+    height: 100%;
+  }
+
+  .contact-gallery-item img {
+    transform: none;
   }
 }

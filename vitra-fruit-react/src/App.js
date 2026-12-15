@@ -6,6 +6,7 @@ import Products from './components/Products';
 import Contact from './components/Contact';
 import PaymentRow from './components/PaymentRow';
 import CatalogTeaser from './components/CatalogTeaser';
+import ScrollEffects from './components/ScrollEffects';
 import Footer from './components/Footer';
 import Chatbot from './components/Chatbot';
 
@@ -71,6 +72,7 @@ function App() {
   return (
     <div className="App">
       <a className="skip-link" href="#main-content">Skip to main content</a>
+      <ScrollEffects />
       <Navbar cartCount={cartCount} />
       <main id="main-content">
         <FilmHero />

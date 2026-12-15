@@ -9,6 +9,10 @@ function FilmHero() {
   const handleShopClick = (event) => {
     event.preventDefault();
     const shopSection = document.querySelector('#shop');
+    if (shopSection && window.lenis) {
+      window.lenis.scrollTo(shopSection, { offset: -72 });
+      return;
+    }
     if (shopSection) {
       shopSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
@@ -54,6 +58,7 @@ function FilmHero() {
             tabIndex={-1}
           />
           <div className="film-hero-shade" aria-hidden="true" />
+        <div className="film-hero-dim" aria-hidden="true" />
           <div className="film-hero-brand">
             <h1 className="film-hero-word">VitraFruits</h1>
             <p className="film-hero-sub">All natural dehydrated fruit</p>

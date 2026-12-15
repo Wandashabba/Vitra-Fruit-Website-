@@ -76,9 +76,9 @@ function Products() {
                 <p className="product-search-note">Showing results for "{searchQuery}"</p>
               ) : null}
             </div>
-            <a className="crowd-all" href="#products">View all products</a>
+            <a className="crowd-all" href="catalog.html">View all products</a>
           </div>
-          <ul className="crowd-grid reveal-stagger" aria-label="Crowd pleasers">
+          <ul className="crowd-grid" aria-label="Crowd pleasers">
             {filteredProducts.length > 0 ? (
               filteredProducts.map((product) => (
                 <li key={product.name} className="crowd-item">
