@@ -40,14 +40,10 @@ const favouriteProducts = [
   }
 ];
 
-const welcomeOfferLead = 'Enjoy';
-const welcomeOfferHighlight = 'free shipping';
-const welcomeOfferTail = 'on orders over R850';
 
 function Products() {
   const [searchQuery, setSearchQuery] = useState('');
 
-  const welcomeOfferItems = Array.from({ length: 6 }, (_, index) => index);
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const filteredProducts = useMemo(() => {
     if (!normalizedQuery) {
@@ -110,20 +106,21 @@ function Products() {
           </ul>
         </div>
       </section>
-      <section className="welcome-strip" aria-label="Free shipping offer">
-        <div className="welcome-strip-viewport">
-          <ul className="welcome-strip-track">
-            {welcomeOfferItems.map((_, index) => (
-              <li
-                key={`welcome-offer-${index}`}
-                className="welcome-strip-item"
-              >
-                {welcomeOfferLead}{' '}
-                <span className="welcome-strip-highlight">{welcomeOfferHighlight}</span>{' '}
-                {welcomeOfferTail}
-              </li>
-            ))}
-          </ul>
+      <section className="ship-band" aria-label="Free shipping">
+        <picture>
+          <source srcSet="/images/shipping-band.webp" type="image/webp" />
+          <img
+            src="/images/shipping-band.jpg"
+            alt=""
+            className="ship-band-image"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <div className="ship-band-shade" aria-hidden="true" />
+        <div className="ship-band-copy reveal">
+          <p className="ship-band-title">Free shipping on orders over R850</p>
+          <p className="ship-band-sub">Delivered across South Africa</p>
         </div>
       </section>
       <section className="featured-products" id="products">
