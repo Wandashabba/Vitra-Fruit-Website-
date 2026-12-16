@@ -102,19 +102,29 @@ function ScrollEffects() {
         );
       }
 
-      // 4. The catalogue pages fan open as the section arrives.
-      if (document.querySelector('.catalog-fan')) {
+      // 4. The catalogue cover lifts as the section arrives.
+      if (document.querySelector('.catalog-book')) {
         gsap.fromTo(
-          '.catalog-fan',
-          { '--fan': 0.45 },
+          '.catalog-book',
+          { '--open': 0 },
           {
-            '--fan': 1,
+            '--open': 0.22,
             ease: 'none',
-            scrollTrigger: { trigger: '.catalog-teaser', start: 'top 85%', end: 'center 55%', scrub: true }
+            scrollTrigger: { trigger: '.catalog-teaser', start: 'top 80%', end: 'center 50%', scrub: true }
+          }
+        );
+        gsap.fromTo(
+          '.book',
+          { x: -40, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 1,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: '.catalog-teaser', start: 'top 80%', once: true }
           }
         );
       }
-
       // 5. Contact gallery tiles drift at different speeds.
       const tiles = gsap.utils.toArray('.contact-gallery-item img');
       tiles.forEach((tile, index) => {
