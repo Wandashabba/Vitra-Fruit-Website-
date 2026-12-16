@@ -217,6 +217,7 @@ main.product-page .bulk-order-note a { color: #C03030 !important; font-weight: 7
 @media (max-width: 480px) {
   main.product-page { padding-left: 20px; padding-right: 20px; }
   main.product-page .product-media img { max-width: min(100%, 320px); max-height: 340px; }
-  main.product-page .actions { gap: 12px; }
-  main.product-page .btn-cart { flex: 1 1 auto; padding: 0 24px; }
+  main.product-page .product-info .actions { display: flex; flex-direction: row; flex-wrap: nowrap; justify-content: flex-start; align-items: center; gap: 12px; }
+  main.product-page .product-info .qty-picker { flex: 0 0 auto; margin: 0; }
+  main.product-page .product-info .btn-cart { flex: 1 1 auto; width: auto; margin: 0; padding: 0 20px; }
 }

@@ -633,10 +633,10 @@
     // Add free shipping progress indicator
     let shippingNote = '';
     if (subtotal >= FREE_SHIPPING_FROM) {
-      shippingNote = '<div style="font-size: 0.8rem; color: #27ae60; font-weight: 700;">Free Shipping Unlocked!</div>';
+      shippingNote = '<div style="font-size: 0.8rem; color: #2e7d4f; font-weight: 700;">Free shipping unlocked</div>';
     } else {
       const needed = FREE_SHIPPING_FROM - subtotal;
-      shippingNote = `<div style="font-size: 0.8rem; color: #c09828; font-weight: 600;">Add R${needed.toFixed(2)} more for Free Shipping!</div>`;
+      shippingNote = `<div style="font-size: 0.8rem; color: #C03030; font-weight: 600;">Add R${needed.toFixed(2)} more for free shipping</div>`;
     }
 
     if (subtotalEl) {
@@ -644,7 +644,7 @@
         <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right;">
           <span>${formatPrice(subtotal)} <span style="font-size: 0.8em; font-weight: 500;">(incl. VAT)</span></span>
           <span style="font-size: 0.85em; color: var(--text-muted, #666); font-weight: 600;">
-            + ${shipping === 0 ? 'Free Shipping' : formatPrice(shipping) + ' Shipping'}
+            + ${shipping === 0 ? 'Free shipping' : formatPrice(shipping) + ' shipping'}
           </span>
           ${shippingNote}
         </div>

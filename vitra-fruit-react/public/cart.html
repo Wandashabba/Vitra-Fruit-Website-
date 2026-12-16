@@ -258,7 +258,10 @@
       .cart-table thead { display: none; }
       .cart-table tr { display: block; padding: 18px 0 14px; position: relative; border-bottom: 1px solid var(--hairline); }
       .cart-table td { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border: none; text-align: right; }
+      .cart-cell-subtotal { justify-content: flex-start; }
+      .cart-cell-subtotal::before { margin-right: auto; }
       .cart-cell-subtotal small { display: inline; margin: 0 0 0 6px; }
+      .cart-page { padding-bottom: 56px; }
       .cart-table td::before {
         content: attr(data-label);
         font-weight: 700;
@@ -406,7 +409,7 @@
         <div class="cart-items">
           <div class="cart-empty-msg" data-cart-empty hidden>
              <p>Your cart is empty.</p>
-             <a href="citrus.html" class="btn-checkout">Shop now</a>
+             <a href="index.html" class="btn-checkout">Shop now</a>
           </div>
 
           <div class="cart-table-wrap" data-cart-table-wrap>
@@ -449,7 +452,7 @@
           <div class="cart-actions">
             <button class="btn-clear" type="button" data-cart-clear>Clear Cart</button>
             <a href="checkout.html" class="btn-checkout" data-cart-checkout>Checkout</a>
-            <a href="citrus.html" class="btn-continue">Continue shopping</a>
+            <a href="index.html" class="btn-continue">Continue shopping</a>
           </div>
         </aside>
       </div>
@@ -581,7 +584,6 @@
       { label: 'Butternut Powders', href: 'butternut-powder.html', tags: ['butternut', 'powder', 'powders', 'vegetable'] },
       { label: 'Carrot Powders', href: 'carrot-powder.html', tags: ['carrot', 'powder', 'powders', 'vegetable'] },
       { label: 'Spinach Powders', href: 'spinach-powder.html', tags: ['spinach', 'powder', 'powders', 'vegetable'] },
-      { label: 'Fruit Strips', href: 'fruit-strips.html', tags: ['fruit', 'dried', 'fruits'] },
     ];
 
     function renderResults(query) {

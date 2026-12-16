@@ -84,7 +84,6 @@
     { label: 'Butternut Powders', href: 'butternut-powder.html', tags: ['butternut', 'powder', 'powders', 'vegetable'] },
     { label: 'Carrot Powders', href: 'carrot-powder.html', tags: ['carrot', 'powder', 'powders', 'vegetable'] },
     { label: 'Spinach Powders', href: 'spinach-powder.html', tags: ['spinach', 'powder', 'powders', 'vegetable'] },
-    { label: 'Fruit Strips', href: 'fruit-strips.html', tags: ['fruit', 'dried', 'fruits'] }
   ];
 
   if (searchPanel && !searchResults) {
