@@ -989,9 +989,20 @@
   text-transform: none;
   color: #5b6283;
 }
+/* a category with one product: a single centred card the size of a normal cell */
+.products-strip .product-grid.is-single {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+.products-strip .product-grid.is-single .product-card {
+  width: calc((100% - 3 * clamp(20px, 2.2vw, 32px)) / 4);
+}
 @media (max-width: 1099px) {
   .products-strip .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .products-strip .product-grid.is-single .product-card {
+    width: calc((100% - clamp(20px, 2.2vw, 32px)) / 2);
   }
 }
 @media (max-width: 700px) {
