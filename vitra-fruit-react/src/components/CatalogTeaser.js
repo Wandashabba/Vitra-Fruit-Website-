@@ -7,21 +7,14 @@ function CatalogTeaser() {
         <a className="catalog-book" href="catalog.html" aria-label="Open the product catalogue">
           <span className="book">
             <span className="book-pages">
-              <img src="/images/catalog/orange-plate.webp" alt="" loading="lazy" decoding="async" />
-              <img src="/images/catalog/grapefruit-jar.webp" alt="" loading="lazy" decoding="async" />
-              <img src="/images/catalog/lime-jar.webp" alt="" loading="lazy" decoding="async" />
-              <img src="/images/catalog/beetroot-jar.webp" alt="" loading="lazy" decoding="async" />
+              <img src="/images/catalog/pdf-p06.webp" alt="Catalogue page: Lemon" loading="lazy" decoding="async" />
             </span>
             <span className="book-cover">
               <span className="book-cover-front">
-                <img src="/images/catalog/cover-shop.webp" alt="Catalogue cover: VitraFruits pouches on the shop counter" loading="lazy" decoding="async" />
-                <span className="book-cover-label">
-                  <span className="book-cover-brand">Vitra<small>Fruits</small></span>
-                  <span className="book-cover-sub">Product catalogue</span>
-                </span>
+                <img src="/images/catalog/pdf-p01.webp" alt="VitraFruits product catalogue cover" loading="lazy" decoding="async" />
               </span>
               <span className="book-cover-back" aria-hidden="true">
-                <img src="/images/catalog/lemon-plate.webp" alt="" loading="lazy" decoding="async" />
+                <img src="/images/catalog/pdf-p05.webp" alt="" loading="lazy" decoding="async" />
               </span>
             </span>
           </span>
