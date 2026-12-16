@@ -400,7 +400,7 @@
           emptyState.hidden = false;
         }
         if (subtotalEl) subtotalEl.textContent = formatPrice(0) + ' (incl. VAT)';
-        if (totalEl) totalEl.textContent = formatPrice(0) + ` (includes ${formatPrice(0)} VAT)`;
+        if (totalEl) totalEl.textContent = formatPrice(0);
         if (vatEl) vatEl.textContent = '';
         updateCount(cart);
         return;
@@ -453,7 +453,7 @@
               <button class="cart-qty-btn" type="button" data-qty-step="1" data-qty-target="${item.id}" aria-label="Increase quantity" ${canIncrement ? '' : 'disabled'}>+</button>
             </div>
           </td>
-          <td class="cart-cell cart-cell-subtotal" data-label="Subtotal">${formatPrice(item.price * item.quantity)} (incl. VAT)</td>
+          <td class="cart-cell cart-cell-subtotal" data-label="Subtotal">${formatPrice(item.price * item.quantity)}<small>incl. VAT</small></td>
         `;
         tableBody.appendChild(row);
         subtotal += item.price * item.quantity;
@@ -466,10 +466,10 @@
       
       let shippingNote = '';
       if (subtotal >= FREE_SHIPPING_FROM) {
-        shippingNote = '<div style="font-size: 0.8rem; color: #27ae60; font-weight: 700;">Free Shipping Unlocked!</div>';
+        shippingNote = '<div style="font-size: 0.8rem; color: #2e7d4f; font-weight: 700;">Free shipping unlocked</div>';
       } else {
         const needed = FREE_SHIPPING_FROM - subtotal;
-        shippingNote = `<div style="font-size: 0.8rem; color: #c09828; font-weight: 600;">Add R${needed.toFixed(2)} more for Free Shipping!</div>`;
+        shippingNote = `<div style="font-size: 0.8rem; color: #C03030; font-weight: 600;">Add R${needed.toFixed(2)} more for free shipping</div>`;
       }
 
       if (subtotalEl) {
@@ -477,7 +477,7 @@
           <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right;">
             <span>${formatPrice(subtotal)} <span style="font-size: 0.8em; font-weight: 500;">(incl. VAT)</span></span>
             <span style="font-size: 0.85em; color: var(--text-muted, #666); font-weight: 600;">
-              + ${shipping === 0 ? 'Free Shipping' : formatPrice(shipping) + ' Shipping'}
+              + ${shipping === 0 ? 'Free shipping' : formatPrice(shipping) + ' shipping'}
             </span>
             ${shippingNote}
           </div>

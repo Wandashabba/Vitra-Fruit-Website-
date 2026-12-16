@@ -647,7 +647,7 @@
 
   <script src="cart.js"></script>
   <script>
-    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    var currentYearEl = document.getElementById('currentYear'); if (currentYearEl) currentYearEl.textContent = new Date().getFullYear();
     
     // Navbar Toggler
     const toggler = document.getElementById('navToggler');

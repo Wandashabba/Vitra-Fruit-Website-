@@ -614,7 +614,7 @@
 
   <script src="cart.js"></script>
   <script>
-    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    var currentYearEl = document.getElementById('currentYear'); if (currentYearEl) currentYearEl.textContent = new Date().getFullYear();
 
     // Navbar logic
     (function() {

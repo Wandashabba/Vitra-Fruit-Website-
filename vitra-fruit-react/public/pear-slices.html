@@ -291,7 +291,7 @@
 
   <script src="cart.js"></script>
   <script>
-    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    var currentYearEl = document.getElementById('currentYear'); if (currentYearEl) currentYearEl.textContent = new Date().getFullYear();
     (function() {
       const toggler = document.querySelector('.navbar-toggler'); const mobileNav = document.querySelector('.mobile-nav'); const searchBtns = document.querySelectorAll('.nav-search-button'); const searchPanel = document.getElementById('nav-search-panel'); const shopToggles = document.querySelectorAll('.nav-link-dropdown');
       toggler?.addEventListener('click', () => { toggler.classList.toggle('is-open'); mobileNav.classList.toggle('is-open'); });
