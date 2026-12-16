@@ -936,64 +936,6 @@
       margin-bottom: 0.4rem;
     }
 
-    .contact {
-      padding: 60px 0 0 0;
-      text-align: center;
-      background: #ffffff;
-      border-top: none;
-      border-bottom: none;
-    }
-    .contact .container {
-      max-width: none;
-      padding: 0;
-      display: grid;
-      gap: 1.2rem;
-      align-items: center;
-      justify-items: center;
-    }
-    .contact-gallery {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 0;
-      align-items: stretch;
-      width: 100%;
-    }
-    .contact-gallery-item {
-      margin: 0;
-    }
-    .contact-gallery-item img {
-      width: 100%;
-      aspect-ratio: 10 / 13;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      border-radius: 0;
-      border: 0;
-      box-shadow: none;
-    }
-    .btn-contact-page {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 2;
-      background: var(--brand-secondary);
-      color: #fff;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 12px 30px;
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow: 0 10px 24px rgba(192, 48, 48, 0.26);
-    }
-    .btn-contact-page:hover {
-      background: #f19a3c;
-      transform: translate(-50%, calc(-50% - 3px)) scale(1.01);
-      box-shadow: 0 14px 28px rgba(192, 48, 48, 0.32);
-    }
 
     .promo-signup {
       padding: 12px 0;

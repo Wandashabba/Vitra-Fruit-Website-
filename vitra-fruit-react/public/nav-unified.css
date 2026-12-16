@@ -761,3 +761,91 @@
     gap: 0 24px;
   }
 }
+
+/* ===== Site contact strip (shared by every page; mirrors the home page) ===== */
+.site-contact {
+  padding: clamp(24px, 3vw, 40px) 0 clamp(32px, 5vh, 56px);
+  margin: 0;
+  text-align: center;
+  background: #F5F0E8;
+  border: 0;
+  isolation: auto;
+}
+.site-contact::before {
+  content: none;
+}
+.site-contact .container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.2rem;
+  align-items: center;
+  justify-items: center;
+}
+.site-contact .contact-gallery {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  align-items: stretch;
+  width: 100%;
+  overflow: hidden;
+}
+.site-contact .contact-gallery-item {
+  margin: 0;
+  overflow: hidden;
+}
+.site-contact .contact-gallery-item img {
+  width: 100%;
+  height: clamp(180px, 18vw, 280px);
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  transform: scale(1.06);
+}
+.site-contact .btn-contact-page {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: inline-block;
+  background: #C03030;
+  color: #F5F0E8;
+  border-radius: 999px;
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 14px 32px;
+  border: 0;
+  box-shadow: 0 10px 22px rgba(192, 48, 48, 0.28);
+  font-family: var(--font-body, 'Montserrat', sans-serif);
+  transition: background-color 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.site-contact .btn-contact-page:hover,
+.site-contact .btn-contact-page:focus-visible {
+  background: #E88020;
+  color: #fff;
+  transform: translate(-50%, calc(-50% - 3px)) scale(1.02);
+  box-shadow: 0 16px 30px rgba(232, 128, 32, 0.4);
+}
+@media (max-width: 640px) {
+  .site-contact .btn-contact-page {
+    font-size: 0.7rem;
+    letter-spacing: 0.09em;
+    padding: 10px 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-contact .contact-gallery-item img {
+    transform: none;
+  }
+}
