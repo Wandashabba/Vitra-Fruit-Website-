@@ -42,66 +42,86 @@
       --ink: #33406a;
       --muted: #5b6283;
       --red: #C03030;
+      --board: #b0a798;
       --nav-h: 92px;
       --bar-h: 64px;
+      --pw: 300px;
+      --ph: 388px;
+      --t: 1.6px;
     }
     html, body { height: 100%; }
     body { font-family: var(--font-body); background: #fff; color: var(--navy); overflow: hidden; }
     img { display: block; max-width: 100%; }
 
-    /* ── the book ── */
-    .book {
+    /* ── the table the book lies on ── */
+    .stage {
       position: fixed; left: 0; right: 0; top: var(--nav-h); bottom: var(--bar-h);
-      display: flex; overflow-x: auto; overflow-y: hidden;
-      scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
-      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+      background: radial-gradient(ellipse at 50% 40%, #f8f5ef 0%, #f1ece3 55%, #e8e1d5 100%);
+      overflow: hidden; user-select: none; -webkit-user-select: none;
     }
-    .book::-webkit-scrollbar { display: none; }
-    .spread { position: relative; flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; background: #fff; }
+    .stage-hint { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); transition: opacity .4s; }
+    .stage-hint.is-hidden { opacity: 0; }
 
-    .kicker { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); }
-    .kicker.light { color: rgba(255,255,255,0.85); }
-    .copy { font-size: 0.95rem; line-height: 1.75; color: var(--ink); max-width: 46ch; }
-    .copy.light { color: rgba(255,255,255,0.88); }
-    .link { display: inline-block; align-self: flex-start; padding-bottom: 3px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--navy); text-decoration: none; border-bottom: 1px solid currentColor; transition: color .2s; }
-    .link:hover { color: var(--red); }
-    .pill { display: inline-flex; align-items: center; height: 46px; padding: 0 26px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; transition: background-color .25s, transform .25s; }
-    .pill:hover { background: var(--red); transform: translateY(-1px); }
+    /* ── the book ── */
+    .flipbook {
+      position: relative; width: calc(var(--pw) * 2); height: var(--ph);
+      perspective: 2600px; perspective-origin: 50% 50%;
+      transform: translateX(calc(var(--pw) * -0.5));
+      transition: transform 1s cubic-bezier(.2,.8,.25,1);
+      cursor: pointer;
+    }
+    .flipbook[data-state="open"] { transform: translateX(0); }
+    .flipbook[data-state="back"] { transform: translateX(calc(var(--pw) * 0.5)); }
 
-    /* full-bleed spreads */
-    .bleed { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .bleed-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,12,24,0.25) 0%, rgba(10,12,24,0.15) 45%, rgba(10,12,24,0.7) 100%); }
-    .cover-copy, .divider-copy { position: absolute; left: clamp(24px, 6vw, 96px); right: clamp(24px, 6vw, 96px); bottom: clamp(40px, 8vh, 96px); color: #fff; display: flex; flex-direction: column; gap: 16px; }
-    .cover-copy h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(3.4rem, 9vw, 8rem); line-height: 1; letter-spacing: -0.01em; text-shadow: 0 2px 24px rgba(0,0,0,0.3); }
-    .cover-sub { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.92); }
-    .cover-hint { margin-top: 18px; font-size: 0.72rem; letter-spacing: 0.08em; color: rgba(255,255,255,0.75); }
-    .cover-hint .arrow { display: inline-block; margin-right: 8px; animation: nudge 1.6s ease-in-out infinite; }
-    @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
-    .divider-copy h2 { font-family: var(--font-display); font-weight: 400; font-style: italic; font-size: clamp(3rem, 8vw, 7rem); line-height: 1; }
+    .shadow { position: absolute; left: 4%; right: 4%; bottom: -5%; height: 12%; border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(31,40,80,.4) 0%, rgba(31,40,80,.16) 45%, rgba(31,40,80,0) 72%); filter: blur(12px); transition: left .8s, right .8s; }
+    .flipbook[data-state="closed"] .shadow { left: 52%; }
+    .flipbook[data-state="back"] .shadow { right: 52%; }
 
-    /* split spreads */
-    .spread-split, .spread-product { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
-    .pane { position: relative; min-width: 0; min-height: 0; height: 100%; overflow: hidden; }
-    .pane-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .pane-text { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: clamp(40px, 6vw, 96px); overflow-y: auto; }
-    .pane-text h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem, 3.2vw, 3rem); line-height: 1.15; max-width: 18ch; }
-    .contact-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; }
-    .contact-list dt { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-    .contact-list dd { font-size: 0.95rem; color: var(--navy); }
-    .contact-list a { color: var(--navy); text-decoration: none; border-bottom: 1px solid rgba(31,40,80,0.25); }
-    .contact-list a:hover { color: var(--red); }
+    /* page edges: the thickness of each stack */
+    .edge { position: absolute; top: 1%; bottom: 1%; width: calc(var(--n) * var(--t)); background: repeating-linear-gradient(90deg, #e6dfd2 0 1px, #fbf8f2 1px 3px); transition: width .6s; z-index: 0; }
+    .edge-left { right: 50%; transform: translateX(calc(var(--pw) * -1)); border-radius: 2px 0 0 2px; box-shadow: -1px 0 0 rgba(31,40,80,.12); }
+    .edge-right { left: 50%; transform: translateX(var(--pw)); border-radius: 0 2px 2px 0; box-shadow: 1px 0 0 rgba(31,40,80,.12); }
+    .board { position: absolute; top: -1.4%; bottom: -1.4%; width: calc(var(--pw) * 1.012); background: linear-gradient(90deg, #9d9484, var(--board) 10%, var(--board)); z-index: 0; }
+    .board-right { left: 50%; border-radius: 2px 7px 7px 2px; transform: translateX(calc(var(--n) * var(--t))); transition: transform .6s; }
+    .board-left { right: 50%; border-radius: 7px 2px 2px 7px; background: linear-gradient(270deg, #9d9484, var(--board) 10%, var(--board)); transform: translateX(calc(var(--m) * var(--t) * -1)); transition: transform .6s; opacity: 0; }
+    .flipbook[data-state="back"] .board-left, .flipbook[data-state="open"] .board-left { opacity: 1; }
+    .flipbook[data-state="closed"] .edge-left, .flipbook[data-state="back"] .edge-right { opacity: 0; }
 
-    /* product spreads */
-    .pane-product { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; padding: clamp(28px, 4vw, 56px) clamp(28px, 5vw, 80px) clamp(28px, 4vw, 48px); gap: 18px; }
-    .pane-product::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--accent, var(--red)); }
-    .pack { display: flex; align-items: center; justify-content: center; min-height: 0; }
-    .pack img { max-height: 100%; width: auto; max-width: 70%; object-fit: contain; filter: drop-shadow(0 18px 30px rgba(31,40,80,0.18)); transition: transform .7s cubic-bezier(.2,.8,.25,1); }
-    .spread-product:hover .pack img { transform: translateY(-6px) scale(1.02); }
-    .product-copy { display: flex; flex-direction: column; gap: 12px; }
-    .product-copy h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.1; }
-    .product-copy .copy { font-size: 0.9rem; line-height: 1.65; }
-    .product-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 8px; }
-    .folio { position: absolute; right: clamp(20px, 3vw, 40px); top: clamp(20px, 3vw, 36px); font-family: var(--font-display); font-style: italic; font-size: 1.1rem; color: var(--muted); }
+    .sheet {
+      position: absolute; left: 50%; top: 0; width: var(--pw); height: var(--ph);
+      transform-origin: left center; transform-style: preserve-3d;
+      transform: rotateY(0deg); transition: transform 1.05s cubic-bezier(.33,.1,.2,1);
+    }
+    .sheet.is-flipped { transform: rotateY(-180deg); }
+    .face { position: absolute; inset: 0; overflow: hidden; background: #fff; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .face-front { border-radius: 0 3px 3px 0; }
+    .face-back { transform: rotateY(180deg); border-radius: 3px 0 0 3px; }
+    /* gutter shading on the inner pages */
+    .face-front::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.18) 0, rgba(0,0,0,.06) 3%, rgba(0,0,0,0) 10%); }
+    .face-back::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(270deg, rgba(0,0,0,.18) 0, rgba(0,0,0,.06) 3%, rgba(0,0,0,0) 10%); }
+    /* light moving across a turning page */
+    .face::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(0,0,0,0) 60%); }
+    .face-back::before { background: linear-gradient(270deg, rgba(0,0,0,.28), rgba(0,0,0,0) 60%); }
+    .sheet.is-turning .face::before { animation: turnshade 1.05s cubic-bezier(.33,.1,.2,1); }
+    @keyframes turnshade { 0% { opacity: 0; } 45% { opacity: .9; } 100% { opacity: 0; } }
+
+    /* covers: boards a touch larger than the pages, with a spine crease */
+    .sheet-cover { top: -1.4%; height: calc(var(--ph) * 1.028); width: calc(var(--pw) * 1.012); }
+    .sheet-cover .face-front { border-radius: 2px 7px 7px 2px; background: var(--board); }
+    .sheet-cover .face-front::after { background: linear-gradient(90deg, rgba(0,0,0,.3) 0, rgba(0,0,0,.08) 5%, rgba(255,255,255,.12) 7.5%, rgba(0,0,0,0) 13%); }
+    .sheet-cover .face-back { background: #efe9df; }
+    .sheet-cover .face-back::after { background: linear-gradient(270deg, rgba(0,0,0,.14) 0, rgba(0,0,0,0) 12%); }
+    .sheet-last .face-back { background: var(--board); border-radius: 7px 2px 2px 7px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #fff; }
+    .sheet-last .face-back::after { background: linear-gradient(270deg, rgba(0,0,0,.26) 0, rgba(0,0,0,.06) 5%, rgba(255,255,255,.1) 7.5%, rgba(0,0,0,0) 13%); }
+    .back-word { font-family: var(--font-display); font-size: calc(var(--pw) * .13); line-height: 1; }
+    .back-sub { font-size: calc(var(--pw) * .028); font-weight: 700; letter-spacing: .32em; text-transform: uppercase; opacity: .9; }
+    .back-site { margin-top: calc(var(--pw) * .1); font-size: calc(var(--pw) * .03); letter-spacing: .12em; opacity: .85; }
+
+    /* ── single page strip for small screens ── */
+    .strip { display: none; }
 
     /* ── bottom bar ── */
     .bar { position: fixed; left: 0; right: 0; bottom: 0; height: var(--bar-h); background: #fff; border-top: 1px solid rgba(31,40,80,0.1); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 clamp(16px, 3vw, 40px); z-index: 50; }
@@ -109,7 +129,7 @@
     .bar button { appearance: none; width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(31,40,80,0.2); background: #fff; color: var(--navy); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background-color .2s, color .2s, border-color .2s; }
     .bar button:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
     .bar button:disabled { opacity: 0.35; cursor: default; background: #fff; color: var(--navy); border-color: rgba(31,40,80,0.2); }
-    .bar-progress { font-family: var(--font-display); font-style: italic; font-size: 1rem; color: var(--navy); min-width: 72px; text-align: center; }
+    .bar-progress { font-family: var(--font-display); font-style: italic; font-size: 1rem; color: var(--navy); min-width: 96px; text-align: center; }
     .bar-progress small { font-style: normal; font-family: var(--font-body); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); display: block; margin-top: 2px; }
     .bar-chapters { display: flex; gap: 6px; list-style: none; }
     .bar-chapters a { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .2s, background-color .2s; }
@@ -117,26 +137,20 @@
     .bar-download { display: inline-flex; align-items: center; gap: 8px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--navy); padding-bottom: 2px; }
     .bar-download:hover { color: var(--red); border-color: var(--red); }
 
-    @media (max-width: 900px) {
+    @media (max-width: 760px) {
       :root { --bar-h: 60px; }
-      .spread-split, .spread-product { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 0.9fr) minmax(0, 1.1fr); }
-      .pane-text { padding: 24px 22px 28px; gap: 14px; justify-content: flex-start; }
-      .pane-text h2 { font-size: 1.6rem; }
-      .copy { font-size: 0.86rem; line-height: 1.6; }
-      .pane-product { grid-template-rows: minmax(0, 0.8fr) auto; padding: 18px 22px 22px; gap: 10px; }
-      .pane-product::before { width: 100%; height: 5px; bottom: auto; }
-      .pack img { max-width: 50%; }
-      .product-copy h2 { font-size: 1.5rem; }
-      .product-copy .copy { font-size: 0.82rem; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-      .pill { height: 40px; padding: 0 18px; font-size: 0.66rem; }
-      .contact-list { grid-template-columns: 1fr; gap: 12px; }
+      .flipbook, .stage-hint { display: none; }
+      .stage { display: block; background: #f1ece3; }
+      .strip { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .strip::-webkit-scrollbar { display: none; }
+      .strip-page { flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; display: flex; align-items: center; justify-content: center; padding: 16px; }
+      .strip-page img { width: auto; height: auto; max-width: 100%; max-height: 100%; aspect-ratio: 612 / 792; object-fit: contain; background: #fff; box-shadow: 0 18px 40px rgba(31,40,80,.22), 0 0 0 1px rgba(31,40,80,.08); border-radius: 3px; }
       .bar-chapters, .bar-download span { display: none; }
-      .cover-copy h1 { font-size: clamp(3rem, 15vw, 5rem); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .book { scroll-behavior: auto; }
-      .cover-hint .arrow { animation: none; }
-      .pack img, .pill { transition: none; }
+      .flipbook, .sheet, .edge, .board-right, .board-left, .shadow { transition: none; }
+      .sheet.is-turning .face::before { animation: none; }
+      .strip { scroll-behavior: auto; }
     }
   </style>
 </head>
@@ -255,261 +269,25 @@
     </nav>
   </div>
 
-  <main class="book" id="book" aria-label="VitraFruits product catalogue">
-      <article class="spread spread-cover" id="cover" data-title="Cover">
-        <img class="bleed" src="/images/catalog/cover-shop.webp" alt="VitraFruits pouches on a stockist's shelf" fetchpriority="high" decoding="async" />
-        <div class="bleed-shade"></div>
-        <div class="cover-copy">
-          <p class="kicker light">Product catalogue · 2026</p>
-          <h1>VitraFruits</h1>
-          <p class="cover-sub">All natural dehydrated fruit and vegetables</p>
-          <p class="cover-hint"><span class="arrow" aria-hidden="true">→</span> Scroll, swipe or use the arrow keys to turn the pages</p>
-        </div>
-      </article>
-      <article class="spread spread-split" id="about" data-title="About us">
-        <div class="pane pane-photo"><img src="/images/catalog/about-shop.webp" alt="The VitraFruits range on display" loading="lazy" decoding="async" /></div>
-        <div class="pane pane-text">
-          <p class="kicker">About us</p>
-          <h2>Dried in Cape Town, with roots in Pretoria.</h2>
-          <p class="copy">VitraFruits is a proudly South African, female-owned business. We produce premium dehydrated fruits, powders, crisps and functional ingredients that preserve flavour, quality and value.</p>
-          <p class="copy">Our purpose is simple: reduce food waste through sustainable preservation while delivering versatile products for homes, food service and wellness-focused brands.</p>
-          <a class="link" href="our-story.html">Read our story</a>
-        </div>
-      </article>
-      <article class="spread spread-divider" id="fruits" data-title="Fruits">
-        <img class="bleed" src="/images/catalog/fruits-divider.webp" alt="" loading="lazy" decoding="async" />
-        <div class="bleed-shade"></div>
-        <div class="divider-copy">
-          <p class="kicker light">Chapter 01</p>
-          <h2>Fruits</h2>
-          <p class="copy light">Twelve products, dried whole and slow. Citrus first, then orchard and tropical fruit.</p>
-        </div>
-      </article>
-      <article class="spread spread-product" id="lime" data-title="Lime" style="--accent: #4CAF50">
-        <div class="pane pane-photo"><img src="/images/catalog/lime-plate.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="pane pane-product">
-          <div class="pack"><img src="/images/catalog/lime-jar.webp" alt="Lime by VitraFruits" loading="lazy" decoding="async" /></div>
-          <div class="product-copy">
-            <p class="kicker">Citrus wheels · 200g</p>
-            <h2>Lime</h2>
-            <p class="copy">Expertly handpicked and naturally dried limes, crafted for food lovers who enjoy bold, tangy flavours with an authentic touch. The perfect ingredient to elevate stews, teas and marinades.</p>
-            <div class="product-links">
-              <a class="pill" href="lime-wheel.html">Shop Lime</a>
-              <a class="link" href="mailto:orderinfo@vitrafruits.co.za?subject=Bulk%20order%3A%20Lime">Bulk orders via email</a>
-            </div>
-          </div>
-          <p class="folio">01</p>
-        </div>
-      </article>
-      <article class="spread spread-product" id="lemon" data-title="Lemon" style="--accent: #F2C230">
-        <div class="pane pane-photo"><img src="/images/catalog/lemon-plate.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="pane pane-product">
-          <div class="pack"><img src="/images/catalog/lemon-jar.webp" alt="Lemon by VitraFruits" loading="lazy" decoding="async" /></div>
-          <div class="product-copy">
-            <p class="kicker">Citrus wheels · 200g</p>
-            <h2>Lemon</h2>
-            <p class="copy">Naturally dried lemons, made for those who love vibrant, zesty flavours with a wholesome touch. The perfect ingredient to brighten teas, seasonings and slow-cooked dishes.</p>
-            <div class="product-links">
-              <a class="pill" href="lemon-wheel.html">Shop Lemon</a>
-              <a class="link" href="mailto:orderinfo@vitrafruits.co.za?subject=Bulk%20order%3A%20Lemon">Bulk orders via email</a>
-            </div>
-          </div>
-          <p class="folio">02</p>
-        </div>
-      </article>
-      <article class="spread spread-product" id="orange" data-title="Orange" style="--accent: #E88020">
-        <div class="pane pane-photo"><img src="/images/catalog/orange-plate.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="pane pane-product">
-          <div class="pack"><img src="/images/catalog/orange-jar.webp" alt="Orange by VitraFruits" loading="lazy" decoding="async" /></div>
-          <div class="product-copy">
-            <p class="kicker">Citrus wheels · 200g</p>
-            <h2>Orange</h2>
-            <p class="copy">Naturally dried oranges, crafted for those who love sweet, zesty flavours with a wholesome touch. The perfect ingredient to enhance teas, cocktails, baked treats and savoury dishes.</p>
-            <div class="product-links">
-              <a class="pill" href="orange-wheel.html">Shop Orange</a>
-              <a class="link" href="mailto:orderinfo@vitrafruits.co.za?subject=Bulk%20order%3A%20Orange">Bulk orders via email</a>
-            </div>
-          </div>
-          <p class="folio">03</p>
-        </div>
-      </article>
-      <article class="spread spread-product" id="grapefruit" data-title="Grapefruit" style="--accent: #E05A4E">
-        <div class="pane pane-photo"><img src="/images/catalog/grapefruit-plate.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="pane pane-product">
-          <div class="pack"><img src="/images/catalog/grapefruit-jar.webp" alt="Grapefruit by VitraFruits" loading="lazy" decoding="async" /></div>
-          <div class="product-copy">
-            <p class="kicker">Citrus wheels · 200g</p>
-            <h2>Grapefruit</h2>
-            <p class="copy">Beautifully handpicked and naturally dried grapefruit, made for those who crave a balance of bold citrus and subtle sweetness. Infuses teas, cocktails and gourmet dishes with a refreshing twist.</p>
-            <div class="product-links">
-              <a class="pill" href="grapefruit-wheel.html">Shop Grapefruit</a>
-              <a class="link" href="mailto:orderinfo@vitrafruits.co.za?subject=Bulk%20order%3A%20Grapefruit">Bulk orders via email</a>
-            </div>
-          </div>
-          <p class="folio">04</p>
-        </div>
-      </article>
-      <article class="spread spread-product" id="cocktail-mix" data-title="Cocktail Mix" style="--accent: #E88020">
-        <div class="pane pane-photo"><img src="/images/catalog/mix-plate.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="pane pane-product">
-          <div class="pack"><img src="/images/catalog/mix-pouch.webp" alt="Cocktail Mix by VitraFruits" loading="lazy" decoding="async" /></div>
-          <div class="product-copy">
-            <p class="kicker">Citrus slices · mixed</p>
-            <h2>Cocktail Mix</h2>
-            <p class="copy">A vibrant mix of handpicked, naturally dried grapefruit, orange, lime and lemon. The perfect blend to brighten teas, cocktails, marinades and slow-cooked dishes with a fresh burst of citrus.</p>
-            <div class="product-links">
-              <a class="pill" href="citrus.html">Shop Cocktail</a>
-              <a class="link" href="mailto:orderinfo@vitrafruits.co.za?subject=Bulk%20order%3A%20Cocktail%20Mix">Bulk orders via email</a>
-            </div>
-          </div>
-          <p class="folio">05</p>
-        </div>
-      </article>
-      <article class="spread spread-product" id="pineapple" data-title="Pineapple" style="--accent: #F2C230">
-        <div class="pane pane-photo"><img src="/images/catalog/pineapple-plate.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="pane pane-product">
-          <div class="pack"><img src="/images/catalog/pineapple-pouch.webp" alt="Pineapple by VitraFruits" loading="lazy" decoding="async" /></div>
-          <div class="product-copy">
-            <p class="kicker">Dried fruit · slices</p>
-            <h2>Pineapple</h2>
-            <p class="copy">Sun-ripened pineapple slices, gently dehydrated to lock in their natural sweetness and tropical flavour. Chewy, golden and irresistibly snackable, for lunchboxes, road trips or smoothie bowls.</p>
-            <div class="product-links">
-              <a class="pill" href="pineapple-slices.html">Shop Pineapple</a>
-              <a class="link" href="mailto:orderinfo@vitrafruits.co.za?subject=Bulk%20order%3A%20Pineapple">Bulk orders via email</a>
-            </div>
-          </div>
-          <p class="folio">06</p>
-        </div>
-      </article>
-      <article class="spread spread-product" id="pear" data-title="Pear" style="--accent: #4CAF50">
-        <div class="pane pane-photo"><img src="/images/catalog/pear-texture.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="pane pane-product">
-          <div class="pack"><img src="/images/catalog/pear-pouch.webp" alt="Pear by VitraFruits" loading="lazy" decoding="async" /></div>
-          <div class="product-copy">
-            <p class="kicker">Dried fruit · slices</p>
-            <h2>Pear</h2>
-            <p class="copy">Naturally sweet and delicately chewy, our dehydrated pears are made from ripe, juicy fruit carefully dried to preserve their mellow flavour and soft texture. For snacking, baking and cheese boards.</p>
-            <div class="product-links">
-              <a class="pill" href="pear-slices.html">Shop Pear</a>
-              <a class="link" href="mailto:orderinfo@vitrafruits.co.za?subject=Bulk%20order%3A%20Pear">Bulk orders via email</a>
-            </div>
-          </div>
-          <p class="folio">07</p>
-        </div>
-      </article>
-      <article class="spread spread-product" id="apple" data-title="Apple" style="--accent: #C03030">
-        <div class="pane pane-photo"><img src="/images/catalog/apple-texture.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="pane pane-product">
-          <div class="pack"><img src="/images/catalog/apple-pouch.webp" alt="Apple by VitraFruits" loading="lazy" decoding="async" /></div>
-          <div class="product-copy">
-            <p class="kicker">Dried fruit · slices</p>
-            <h2>Apple</h2>
-            <p class="copy">Crisp apples transformed into chewy, flavour-packed slices bursting with natural sweetness and a hint of tanginess. Perfect for lunchboxes, hiking fuel or oatmeal toppings.</p>
-            <div class="product-links">
-              <a class="pill" href="apple-slices.html">Shop Apple</a>
-              <a class="link" href="mailto:orderinfo@vitrafruits.co.za?subject=Bulk%20order%3A%20Apple">Bulk orders via email</a>
-            </div>
-          </div>
-          <p class="folio">08</p>
-        </div>
-      </article>
-      <article class="spread spread-divider" id="vegetables" data-title="Vegetables">
-        <img class="bleed" src="/images/catalog/veg-divider.webp" alt="" loading="lazy" decoding="async" />
-        <div class="bleed-shade"></div>
-        <div class="divider-copy">
-          <p class="kicker light">Chapter 02</p>
-          <h2>Vegetables</h2>
-          <p class="copy light">Four vegetables, gently dried and finely milled into powders. Colour, flavour and goodness for the kitchen.</p>
-        </div>
-      </article>
-      <article class="spread spread-product" id="beetroot" data-title="Beetroot Powder" style="--accent: #A3203A">
-        <div class="pane pane-photo"><img src="/images/catalog/beetroot-texture.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="pane pane-product">
-          <div class="pack"><img src="/images/catalog/beetroot-jar.webp" alt="Beetroot Powder by VitraFruits" loading="lazy" decoding="async" /></div>
-          <div class="product-copy">
-            <p class="kicker">Vegetable powder · 150g</p>
-            <h2>Beetroot Powder</h2>
-            <p class="copy">Deep ruby-red and earthy-sweet, made from gently dried beets finely milled into a vibrant, nutrient-rich powder. Perfect for smoothies, baking, juices, sauces and wellness shots.</p>
-            <div class="product-links">
-              <a class="pill" href="beetroot-powder.html">Shop Beetroot</a>
-              <a class="link" href="mailto:orderinfo@vitrafruits.co.za?subject=Bulk%20order%3A%20Beetroot%20Powder">Bulk orders via email</a>
-            </div>
-          </div>
-          <p class="folio">09</p>
-        </div>
-      </article>
-      <article class="spread spread-product" id="spinach" data-title="Spinach Powder" style="--accent: #4CAF50">
-        <div class="pane pane-photo"><img src="/images/catalog/spinach-texture.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="pane pane-product">
-          <div class="pack"><img src="/images/catalog/spinach-jar.webp" alt="Spinach Powder by VitraFruits" loading="lazy" decoding="async" /></div>
-          <div class="product-copy">
-            <p class="kicker">Vegetable powder · 150g</p>
-            <h2>Spinach Powder</h2>
-            <p class="copy">A finely milled, deep green powder made from carefully dried spinach leaves, with a mild, savoury green flavour. Blends effortlessly into smoothies, soups, pasta dough and sauces.</p>
-            <div class="product-links">
-              <a class="pill" href="spinach-powder.html">Shop Spinach</a>
-              <a class="link" href="mailto:orderinfo@vitrafruits.co.za?subject=Bulk%20order%3A%20Spinach%20Powder">Bulk orders via email</a>
-            </div>
-          </div>
-          <p class="folio">10</p>
-        </div>
-      </article>
-      <article class="spread spread-product" id="carrot" data-title="Carrot Powder" style="--accent: #E88020">
-        <div class="pane pane-photo"><img src="/images/catalog/carrot-texture.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="pane pane-product">
-          <div class="pack"><img src="/images/catalog/carrot-jar.webp" alt="Carrot Powder by VitraFruits" loading="lazy" decoding="async" /></div>
-          <div class="product-copy">
-            <p class="kicker">Vegetable powder · 150g</p>
-            <h2>Carrot Powder</h2>
-            <p class="copy">Bright orange and subtly sweet, made from dehydrated carrots ground into a smooth, versatile powder. Works beautifully in soups, baked goods, smoothies and baby food blends.</p>
-            <div class="product-links">
-              <a class="pill" href="carrot-powder.html">Shop Carrot</a>
-              <a class="link" href="mailto:orderinfo@vitrafruits.co.za?subject=Bulk%20order%3A%20Carrot%20Powder">Bulk orders via email</a>
-            </div>
-          </div>
-          <p class="folio">11</p>
-        </div>
-      </article>
-      <article class="spread spread-product" id="butternut" data-title="Butternut Powder" style="--accent: #F2A93B">
-        <div class="pane pane-photo"><img src="/images/catalog/butternut-texture.webp" alt="" loading="lazy" decoding="async" /></div>
-        <div class="pane pane-product">
-          <div class="pack"><img src="/images/catalog/butternut-jar.webp" alt="Butternut Powder by VitraFruits" loading="lazy" decoding="async" /></div>
-          <div class="product-copy">
-            <p class="kicker">Vegetable powder · 150g</p>
-            <h2>Butternut Powder</h2>
-            <p class="copy">Creamy, slightly sweet and warmly comforting, made from dried butternut squash finely milled into a smooth, golden powder. Adds a rich, velvety depth to soups, sauces, porridges and baking.</p>
-            <div class="product-links">
-              <a class="pill" href="butternut-powder.html">Shop Butternut</a>
-              <a class="link" href="mailto:orderinfo@vitrafruits.co.za?subject=Bulk%20order%3A%20Butternut%20Powder">Bulk orders via email</a>
-            </div>
-          </div>
-          <p class="folio">12</p>
-        </div>
-      </article>
-      <article class="spread spread-split spread-contact" id="contact" data-title="Contact">
-        <div class="pane pane-photo"><img src="/images/catalog/contact-cocktail.webp" alt="A cocktail rimmed with VitraFruits beetroot powder" loading="lazy" decoding="async" /></div>
-        <div class="pane pane-text">
-          <p class="kicker">Contact us</p>
-          <h2>Let's talk fruit.</h2>
-          <dl class="contact-list">
-            <div><dt>Email</dt><dd><a href="mailto:orderinfo@vitrafruits.co.za">orderinfo@vitrafruits.co.za</a></dd></div>
-            <div><dt>Phone / WhatsApp</dt><dd><a href="https://wa.me/27679414223" target="_blank" rel="noopener noreferrer">+27 67 941 4223</a></dd></div>
-            <div><dt>Address</dt><dd>Cape Town, 7441</dd></div>
-            <div><dt>Online store</dt><dd><a href="index.html">www.vitrafruits.co.za</a></dd></div>
-          </dl>
-          <div class="product-links">
-            <a class="pill" href="/VitraFruits-Profile.pdf" download>Download the catalogue (PDF, 6 MB)</a>
-            <a class="link" href="index.html#shop">Back to the shop</a>
-          </div>
-        </div>
-      </article>
+
+  <main class="stage" id="stage" aria-label="VitraFruits product catalogue">
+    <div class="flipbook" id="flipbook" data-state="closed" style="--n: 10; --m: 0;">
+      <div class="shadow" aria-hidden="true"></div>
+      <div class="board board-left" aria-hidden="true"></div>
+      <div class="board board-right" aria-hidden="true"></div>
+      <div class="edge edge-left" aria-hidden="true"></div>
+      <div class="edge edge-right" aria-hidden="true"></div>
+      <!-- sheets are added by the script: cover, eight inner sheets, back cover -->
+    </div>
+    <p class="stage-hint" id="hint">Click the page, swipe, or use the arrow keys to turn</p>
+    <div class="strip" id="strip" aria-label="Catalogue pages"></div>
   </main>
 
   <div class="bar" role="toolbar" aria-label="Catalogue controls">
     <div class="bar-nav">
       <button type="button" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
       <button type="button" id="next" aria-label="Next page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-      <p class="bar-progress" aria-live="polite"><span id="progress">01 / 17</span><small id="progress-title">Cover</small></p>
+      <p class="bar-progress" aria-live="polite"><span id="progress">Cover</span><small id="progress-title">of 18 pages</small></p>
     </div>
     <ul class="bar-chapters">
       <li><a href="#cover">Cover</a></li>
@@ -526,102 +304,184 @@
 
   <script>
     (function () {
-      var book = document.getElementById('book');
-      var spreads = Array.prototype.slice.call(book.querySelectorAll('.spread'));
+      var PAGES = 18;                       // pages in the PDF
+      var SHEETS = PAGES / 2 + 1;           // cover + 8 inner sheets + back cover = 10
+      var TITLES = ['Cover', 'Contents', 'About us', 'Fruits', 'Lime', 'Lemon', 'Orange', 'Grapefruit', 'Cocktail mix', 'Pineapple', 'Pear', 'Apple', 'Vegetables', 'Beetroot powder', 'Spinach powder', 'Carrot powder', 'Butternut powder', 'Contact'];
+      // which spread (number of sheets turned) shows each page
+      var IDS = { cover: 0, contents: 1, about: 2, fruits: 2, lime: 3, lemon: 3, orange: 4, grapefruit: 4, 'cocktail-mix': 5, pineapple: 5, pear: 6, apple: 6, vegetables: 7, beetroot: 7, spinach: 8, carrot: 8, butternut: 9, contact: 9 };
+      var CHAPTERS = [['cover', 0], ['about', 2], ['fruits', 2], ['vegetables', 7], ['contact', 9]];
+
+      var stage = document.getElementById('stage');
+      var book = document.getElementById('flipbook');
+      var strip = document.getElementById('strip');
+      var hint = document.getElementById('hint');
       var prev = document.getElementById('prev');
       var next = document.getElementById('next');
       var progress = document.getElementById('progress');
       var progressTitle = document.getElementById('progress-title');
       var chapterLinks = Array.prototype.slice.call(document.querySelectorAll('.bar-chapters a'));
-      var total = spreads.length;
-      var current = 0;
-      var locked = false;
+      var single = window.matchMedia('(max-width: 760px)');
+      var state = 0;          // sheets turned, 0..SHEETS
+      var busy = 0;
+      var sheets = [];
+
+      function src(n) { return '/images/catalog/pdf-p' + (n < 10 ? '0' : '') + n + '.webp'; }
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+      // build the sheets: sheet k shows page 2k on its front and page 2k+1 on its back
+      for (var k = 0; k < SHEETS; k++) {
+        var s = document.createElement('div');
+        s.className = 'sheet' + (k === 0 ? ' sheet-cover' : '') + (k === SHEETS - 1 ? ' sheet-last' : '');
+        var front = document.createElement('div'); front.className = 'face face-front';
+        var back = document.createElement('div'); back.className = 'face face-back';
+        var fp = k === 0 ? 1 : 2 * k;
+        var bp = 2 * k + 1;
+        var fi = document.createElement('img'); fi.src = src(fp); fi.alt = 'Catalogue page ' + fp + ': ' + TITLES[fp - 1]; fi.decoding = 'async'; if (k > 1) fi.loading = 'lazy';
+        front.appendChild(fi);
+        if (k > 0 && bp <= PAGES) {
+          var bi = document.createElement('img'); bi.src = src(bp); bi.alt = 'Catalogue page ' + bp + ': ' + TITLES[bp - 1]; bi.decoding = 'async'; if (k > 1) bi.loading = 'lazy';
+          back.appendChild(bi);
+        }
+        if (k === SHEETS - 1) {
+          back.innerHTML = '<span class="back-word">VitraFruits</span><span class="back-sub">All natural dehydrated fruit</span><span class="back-site">www.vitrafruits.co.za</span>';
+        }
+        s.appendChild(front); s.appendChild(back);
+        book.appendChild(s);
+        sheets.push(s);
+      }
+      // the single page strip for phones
+      for (var p = 1; p <= PAGES; p++) {
+        var sp = document.createElement('div'); sp.className = 'strip-page';
+        var img = document.createElement('img'); img.src = src(p); img.alt = 'Catalogue page ' + p + ': ' + TITLES[p - 1]; img.decoding = 'async'; if (p > 2) img.loading = 'lazy';
+        sp.appendChild(img); strip.appendChild(sp);
+      }
 
       function fitNav() {
         var nav = document.getElementById('wrapper-navbar');
         if (nav) document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');
       }
-      fitNav();
-      window.addEventListener('resize', fitNav);
+      function fitBook() {
+        fitNav();
+        var w = stage.clientWidth - 64, h = stage.clientHeight - 80;
+        var ph = Math.min(h, (w / 2) * 792 / 612, 760);
+        var pw = ph * 612 / 792;
+        document.documentElement.style.setProperty('--pw', pw + 'px');
+        document.documentElement.style.setProperty('--ph', ph + 'px');
+      }
+      fitBook();
+      window.addEventListener('resize', fitBook);
 
-      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      function zOrder() {
+        for (var i = 0; i < SHEETS; i++) {
+          var s = sheets[i];
+          if (s.classList.contains('is-turning')) { s.style.zIndex = SHEETS + 5; continue; }
+          s.style.zIndex = s.classList.contains('is-flipped') ? i + 1 : SHEETS - i;
+        }
+      }
 
       function render() {
-        progress.textContent = pad(current + 1) + ' / ' + pad(total);
-        progressTitle.textContent = spreads[current].getAttribute('data-title') || '';
-        prev.disabled = current === 0;
-        next.disabled = current === total - 1;
-        var id = spreads[current].id;
-        var chapter = null;
-        for (var i = 0; i <= current; i++) {
-          if (spreads[i].classList.contains('spread-divider') || spreads[i].id === 'cover' || spreads[i].id === 'about' || spreads[i].id === 'contact') chapter = spreads[i].id;
+        book.setAttribute('data-state', state === 0 ? 'closed' : state === SHEETS ? 'back' : 'open');
+        book.style.setProperty('--n', SHEETS - state);
+        book.style.setProperty('--m', state);
+        var label, sub = 'of ' + PAGES + ' pages';
+        if (state === 0) { label = 'Cover'; }
+        else if (state === SHEETS) { label = 'Back cover'; sub = 'Thank you for reading'; }
+        else {
+          var left = 2 * state - 1, right = 2 * state;
+          label = left === 1 ? 'Page ' + pad(right) : 'Pages ' + pad(left) + ' – ' + pad(right);
+          sub = TITLES[right - 1] === TITLES[left - 1] ? TITLES[right - 1] : (left === 1 ? TITLES[right - 1] : TITLES[left - 1] + ' · ' + TITLES[right - 1]);
         }
-        chapterLinks.forEach(function (a) { a.classList.toggle('is-current', a.getAttribute('href') === '#' + chapter); });
-        if (history.replaceState) history.replaceState(null, '', '#' + id);
+        progress.textContent = label;
+        progressTitle.textContent = sub;
+        prev.disabled = state === 0;
+        next.disabled = state === SHEETS;
+        var current = null;
+        CHAPTERS.forEach(function (c) { if (state >= c[1]) current = c[0]; });
+        if (state === SHEETS) current = 'contact';
+        chapterLinks.forEach(function (a) { a.classList.toggle('is-current', a.getAttribute('href') === '#' + current); });
+        var id = null;
+        for (var key in IDS) { if (IDS[key] === state && id === null) id = key; }
+        if (history.replaceState) history.replaceState(null, '', id ? '#' + id : ' ');
+        if (state > 0) hint.classList.add('is-hidden');
       }
 
-      function goTo(index) {
-        index = Math.max(0, Math.min(total - 1, index));
-        book.scrollTo({ left: index * book.clientWidth, behavior: 'smooth' });
+      function turn(sheet, flipped) {
+        sheet.classList.add('is-turning');
+        zOrder();
+        busy++;
+        sheet.classList.toggle('is-flipped', flipped);
+        setTimeout(function () { sheet.classList.remove('is-turning'); zOrder(); busy--; }, 1080);
       }
 
-      function goToId(id) {
-        var i = spreads.findIndex(function (s) { return s.id === id; });
-        if (i >= 0) goTo(i);
+      function goTo(target) {
+        target = Math.max(0, Math.min(SHEETS, target));
+        if (target === state) return;
+        if (single.matches) { strip.scrollTo({ left: pageForState(target) * strip.clientWidth, behavior: 'smooth' }); return; }
+        var i, delay = 0;
+        if (target > state) { for (i = state; i < target; i++) { (function (s) { setTimeout(function () { turn(s, true); }, delay); })(sheets[i]); delay += 140; } }
+        else { for (i = state - 1; i >= target; i--) { (function (s) { setTimeout(function () { turn(s, false); }, delay); })(sheets[i]); delay += 140; } }
+        state = target;
+        render();
       }
+      function pageForState(s) { return s === 0 ? 0 : Math.min(PAGES - 1, 2 * s - 1); }
+      function stateForPage(p) { return p === 0 ? 0 : Math.ceil(p / 2); }
 
-      book.addEventListener('scroll', function () {
-        var i = Math.round(book.scrollLeft / book.clientWidth);
-        if (i !== current) { current = i; render(); }
-      }, { passive: true });
-
-      prev.addEventListener('click', function () { goTo(current - 1); });
-      next.addEventListener('click', function () { goTo(current + 1); });
-
+      prev.addEventListener('click', function () { goTo(state - 1); });
+      next.addEventListener('click', function () { goTo(state + 1); });
       chapterLinks.forEach(function (a) {
-        a.addEventListener('click', function (e) { e.preventDefault(); goToId(a.getAttribute('href').slice(1)); });
+        a.addEventListener('click', function (e) { e.preventDefault(); goTo(IDS[a.getAttribute('href').slice(1)] || 0); });
+      });
+
+      // click the right page to go on, the left page to go back
+      var downX = null, downY = null;
+      book.addEventListener('pointerdown', function (e) { downX = e.clientX; downY = e.clientY; });
+      book.addEventListener('pointerup', function (e) {
+        if (downX === null) return;
+        var dx = e.clientX - downX, dy = e.clientY - downY; downX = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { goTo(state + (dx < 0 ? 1 : -1)); return; }
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) {
+          var r = book.getBoundingClientRect();
+          goTo(state + (e.clientX > r.left + r.width / 2 ? 1 : -1));
+        }
       });
 
       document.addEventListener('keydown', function (e) {
         if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
-        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); goTo(current + 1); }
-        if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(current - 1); }
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); goTo(state + 1); }
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(state - 1); }
         if (e.key === 'Home') { e.preventDefault(); goTo(0); }
-        if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
+        if (e.key === 'End') { e.preventDefault(); goTo(SHEETS); }
       });
 
-      // A mouse wheel turns pages one at a time
-      var wheelAcc = 0;
-      book.addEventListener('wheel', function (e) {
-        var delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-        if (e.target.closest && e.target.closest('.pane-text') && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-          var pane = e.target.closest('.pane-text');
-          if (pane.scrollHeight > pane.clientHeight + 2) return;
-        }
+      // the mouse wheel turns one page at a time
+      var wheelAcc = 0, wheelLock = false;
+      stage.addEventListener('wheel', function (e) {
+        if (single.matches) return;
         e.preventDefault();
-        if (locked) return;
-        wheelAcc += delta;
+        if (wheelLock) return;
+        wheelAcc += Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
         if (Math.abs(wheelAcc) > 40) {
-          goTo(current + (wheelAcc > 0 ? 1 : -1));
-          wheelAcc = 0;
-          locked = true;
-          setTimeout(function () { locked = false; }, 650);
+          goTo(state + (wheelAcc > 0 ? 1 : -1));
+          wheelAcc = 0; wheelLock = true;
+          setTimeout(function () { wheelLock = false; }, 900);
         }
       }, { passive: false });
 
-      // Keep the page aligned after a resize
-      var resizeTimer;
-      window.addEventListener('resize', function () {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(function () { book.scrollTo({ left: current * book.clientWidth, behavior: 'auto' }); }, 120);
-      });
+      // phones: the strip keeps the bar in step
+      strip.addEventListener('scroll', function () {
+        var p = Math.round(strip.scrollLeft / strip.clientWidth);
+        var s = stateForPage(p);
+        if (s !== state) { state = s; render(); }
+      }, { passive: true });
 
-      // Deep link
+      // deep link
       var hash = location.hash.replace('#', '');
-      if (hash) {
-        var start = spreads.findIndex(function (s) { return s.id === hash; });
-        if (start > 0) { book.scrollTo({ left: start * book.clientWidth, behavior: 'auto' }); current = start; }
+      if (hash && IDS[hash]) {
+        state = IDS[hash];
+        for (var j = 0; j < state; j++) sheets[j].classList.add('is-flipped');
+        if (single.matches) strip.scrollTo({ left: pageForState(state) * strip.clientWidth, behavior: 'auto' });
       }
+      zOrder();
       render();
     })();
   </script>
