@@ -53,7 +53,7 @@ function FilmHero() {
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
             aria-hidden="true"
             tabIndex={-1}
           />
