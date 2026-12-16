@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" /></noscript>
-  <link rel="stylesheet" href="nav-unified.css" />
+  <link rel="stylesheet" href="nav-unified.css?v=20261216" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -325,71 +325,6 @@
     }
 
     /* Footer (home style) */
-    .footer {
-      background:
-        linear-gradient(135deg, rgba(128, 32, 80, 0.85), rgba(96, 120, 72, 0.75)),
-        image-set(
-          url('/images/footer-960.avif') type('image/avif') 1x,
-          url('/images/footer.avif') type('image/avif') 2x,
-          url('/images/footer-960.webp') type('image/webp') 1x,
-          url('/images/footer.webp') type('image/webp') 2x,
-          url('/images/footer.jpg') type('image/jpeg') 1x
-        );
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      color: #fff;
-      padding: 2.2rem 20px 0.9rem;
-      font-family: var(--font-body);
-      margin-top: 60px;
-    }
-    .footer-content {
-      display: flex;
-      justify-content: center;
-      gap: 1.2rem;
-      margin-bottom: 1.4rem;
-      text-align: center;
-    }
-    .footer-col h4 {
-      margin-bottom: 0.8rem;
-      color: #ffffff;
-      font-family: var(--font-display);
-      font-size: 1.3rem;
-      font-weight: 700;
-    }
-    .footer-col ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .footer-col ul li { margin-bottom: 0.4rem; }
-    .footer-col a {
-      color: #fff;
-      text-decoration: none;
-      transition: color 0.3s;
-      font-size: 0.88rem;
-      letter-spacing: 0.03em;
-    }
-    .footer-col a:hover { color: #ffd8a6; }
-    .footer-social-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      margin-top: 0.6rem;
-      padding: 0.45rem 0.7rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-    }
-    .footer-social-link svg { width: 15px; height: 15px; fill: currentColor; }
-    .footer-bottom {
-      text-align: center;
-      padding-top: 1.2rem;
-      border-top: 1px solid rgba(255,255,255,0.22);
-      font-family: var(--font-body);
-      font-size: 0.82rem;
-      letter-spacing: 0.02em;
-    }
 
     /* Toast */
     .cart-toast {
@@ -615,30 +550,45 @@
     </div>
   </main>
 
-  <footer class="footer">
+  <footer class="footer site-footer">
     <div class="container">
       <div class="footer-content">
         <div class="footer-col">
-          <h4>Customer Service</h4>
-          <ul>
-            <li><a href="/account.html">My account</a></li>
-            <li><a href="/contact.html">Contact Us</a></li>
-            <li><a href="/shipping.html">Shipping Costs</a></li>
-            <li><a href="/terms.html">Terms and Conditions</a></li>
-            <li><a href="/privacy.html">Privacy Policy</a></li>
-          </ul>
+          <div class="footer-cols">
+            <div class="footer-group">
+              <h4>Customer Service</h4>
+              <ul>
+                <li><a href="/account.html">My account</a></li>
+                <li><a href="/contact.html">Contact Us</a></li>
+                <li><a href="/faq.html">FAQ</a></li>
+                <li><a href="/shipping.html">Shipping Costs</a></li>
+              </ul>
+            </div>
+            <div class="footer-group">
+              <h4>Company</h4>
+              <ul>
+                <li><a href="/our-story.html">Our Story</a></li>
+                <li><a href="/catalog.html">Product Catalogue</a></li>
+                <li><a href="/terms.html">Terms and Conditions</a></li>
+                <li><a href="/privacy.html">Privacy Policy</a></li>
+              </ul>
+            </div>
+          </div>
           <a class="footer-social-link" href="https://www.instagram.com/vitrafruits/" target="_blank" rel="noreferrer" aria-label="VitraFruits Instagram">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5a4.25 4.25 0 0 0 4.25 4.25h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5Zm9.75 2.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" />
-            </svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5a4.25 4.25 0 0 0 4.25 4.25h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5Zm9.75 2.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/></svg>
             <span>@Vitrafruits</span>
           </a>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; <span id="currentYear"></span> VitraFruits. All Rights Reserved. Developed by Wanda Shabangu</p>
+        <p>
+          <span>&copy; <span data-current-year>2026</span> VitraFruits. All Rights Reserved.</span>
+          <span class="footer-bottom-dot" aria-hidden="true">&middot;</span>
+          <span>Developed by Wanda Shabangu</span>
+        </p>
       </div>
     </div>
+    <script>document.querySelectorAll('[data-current-year]').forEach(function(el){el.textContent=new Date().getFullYear();});</script>
   </footer>
 
   <div class="cart-toast" id="cartToast">

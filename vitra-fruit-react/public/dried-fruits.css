@@ -375,11 +375,11 @@
     }
 
     /* Smooth visual transitions between stacked sections */
-    :where(.products-strip, .contact, .promo-signup, .footer) {
+    :where(.products-strip, .contact, .promo-signup) {
       position: relative;
       isolation: isolate;
     }
-    :where(.products-strip, .contact, .promo-signup, .footer)::before {
+    :where(.products-strip, .contact, .promo-signup)::before {
       content: "";
       position: absolute;
       left: 0;
@@ -390,7 +390,7 @@
       pointer-events: none;
       z-index: 0;
     }
-    :where(.products-strip, .contact, .promo-signup, .footer) > * {
+    :where(.products-strip, .contact, .promo-signup) > * {
       position: relative;
       z-index: 1;
     }
@@ -1001,8 +1001,7 @@
       background: var(--brand-cream);
       border-top: none;
     }
-    .promo-signup::before,
-    .promo-signup + .footer::before {
+    .promo-signup::before {
       content: none;
     }
 
@@ -1108,73 +1107,3 @@
     }
 
 
-    .footer {
-      --section-bg: rgba(16, 18, 40, 0.26);
-      background:
-        linear-gradient(135deg, rgba(128, 32, 80, 0.85), rgba(96, 120, 72, 0.75)),
-        image-set(
-          url('/images/footer-960.avif') type('image/avif') 1x,
-          url('/images/footer.avif') type('image/avif') 2x,
-          url('/images/footer-960.webp') type('image/webp') 1x,
-          url('/images/footer.webp') type('image/webp') 2x
-        );
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      color: #fff;
-      padding: 2.2rem 20px 0.9rem;
-      font-family: var(--font-body);
-    }
-    .footer-content {
-      display: flex;
-      justify-content: center;
-      gap: 1.2rem;
-      margin-bottom: 1.4rem;
-      text-align: center;
-    }
-    .footer-col h4 {
-      margin-bottom: 0.8rem;
-      color: #ffffff;
-      font-family: var(--font-display);
-      font-size: 1.3rem;
-      font-weight: 700;
-    }
-    .footer-col ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .footer-col ul li {
-      margin-bottom: 0.4rem;
-    }
-    .footer-col a {
-      color: #fff;
-      text-decoration: none;
-      transition: color 0.3s;
-      font-size: 0.88rem;
-      letter-spacing: 0.03em;
-    }
-    .footer-col a:hover {
-      color: #ffd8a6;
-    }
-    .footer-social-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      margin-top: 0.6rem;
-      padding: 0.45rem 0.7rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-    }
-    .footer-social-link svg {
-      width: 15px;
-      height: 15px;
-      fill: currentColor;
-    }
-    .footer-bottom {
-      text-align: center;
-      padding-top: 1.2rem;
-      border-top: 1px solid rgba(255,255,255,0.22);
-      font-size: 0.82rem;
-      letter-spacing: 0.02em;
-    }

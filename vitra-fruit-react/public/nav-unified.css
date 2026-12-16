@@ -606,3 +606,158 @@
   appearance: auto;
   -webkit-appearance: auto;
 }
+
+/* ===== Site footer (shared by every page; the React home uses the same rules in App.css) ===== */
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin: 0;
+  background: #F5F0E8;
+  color: #1f2850;
+  padding: clamp(36px, 4vw, 52px) 24px 20px;
+  font-family: var(--font-body, 'Montserrat', sans-serif);
+  line-height: 1.5;
+}
+.site-footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6%;
+  bottom: -6%;
+  height: auto;
+  background: url('/images/wordmark-navy.png') center bottom / contain no-repeat;
+  opacity: 0.11;
+  pointer-events: none;
+  z-index: 0;
+}
+.site-footer .container {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+}
+.site-footer .footer-content {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-bottom: 1.4rem;
+  text-align: center;
+}
+.site-footer .footer-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(48px, 8vw, 128px);
+  text-align: center;
+}
+.site-footer .footer-col h4 {
+  position: relative;
+  margin: 0 0 1rem;
+  padding-bottom: 0.7rem;
+  color: #1f2850;
+  font-family: var(--font-display, 'Playfair Display', serif);
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.site-footer .footer-col h4::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 26px;
+  height: 2px;
+  transform: translateX(-50%);
+  background: #C03030;
+  border-radius: 2px;
+}
+.site-footer .footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+.site-footer .footer-col ul li {
+  margin: 0 0 0.5rem;
+}
+.site-footer .footer-group a {
+  position: relative;
+  display: inline-block;
+  padding: 1px 0;
+  color: #33406a;
+  text-decoration: none;
+  transition: color 0.3s;
+  font-size: 0.88rem;
+  letter-spacing: 0.03em;
+}
+.site-footer .footer-group a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: #C03030;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+.site-footer .footer-group a:hover {
+  color: #C03030;
+}
+.site-footer .footer-group a:hover::after {
+  transform: scaleX(1);
+}
+.site-footer .footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(31, 40, 80, 0.18);
+  color: #1f2850;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  transition: color 0.3s, border-color 0.3s, background-color 0.3s, transform 0.3s;
+}
+.site-footer .footer-social-link:hover {
+  color: #C03030;
+  border-color: #C03030;
+  background: rgba(255, 255, 255, 0.55);
+  transform: translateY(-2px);
+}
+.site-footer .footer-social-link svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+.site-footer .footer-bottom {
+  text-align: center;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(31, 40, 80, 0.14);
+  font-family: var(--font-body, 'Montserrat', sans-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: #5b6283;
+}
+.site-footer .footer-bottom p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 0.6rem;
+  margin: 0;
+}
+.site-footer .footer-bottom-dot {
+  color: #C03030;
+}
+@media (max-width: 420px) {
+  .site-footer .footer-cols {
+    gap: 0 24px;
+  }
+}
