@@ -2787,6 +2787,8 @@ textarea:focus-visible {
   height: 100%;
   object-fit: cover;
   display: block;
+  /* calmer footage so the wordmark and subline carry the frame */
+  filter: saturate(0.88) brightness(0.94);
 }
 
 /* Soft shade at the top keeps the white nav legible on bright frames */
@@ -2866,8 +2868,12 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 96px;
+  width: auto;
+  min-width: 96px;
   height: 48px;
+  padding: 0 26px;
+  box-sizing: border-box;
+  white-space: nowrap;
   border: 0;
   border-radius: 999px;
   background: var(--palette-red);
@@ -2878,7 +2884,7 @@ textarea:focus-visible {
   font-size: 1.3rem;
   line-height: 1;
   text-shadow: none;
-  transform: rotate(-4deg);
+  transform: none;
   transition: background-color 0.35s ease, color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
 }
 
@@ -2895,7 +2901,7 @@ textarea:focus-visible {
   background: #ffffff;
   color: var(--palette-red);
   box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25);
-  transform: rotate(0deg) translateY(-3px) scale(1.02);
+  transform: translateY(-3px);
 }
 
 /* Navbar over the film: same card, see-through, white type */

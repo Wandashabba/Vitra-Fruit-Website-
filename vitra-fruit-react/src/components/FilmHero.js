@@ -62,7 +62,7 @@ function FilmHero() {
             <h1 className="film-hero-word">VitraFruits</h1>
             <p className="film-hero-sub">All natural dehydrated fruit</p>
             <a href="#shop" className="film-hero-cta" onClick={handleShopClick}>
-              <span className="film-hero-cta-oval" aria-hidden="true">shop</span>
+              <span className="film-hero-cta-oval" aria-hidden="true">Shop now</span>
               <span className="film-hero-cta-label">The full range</span>
             </a>
           </div>

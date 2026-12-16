@@ -357,3 +357,38 @@
   applySearch();
   injectBulkOrderNote();
 })();
+
+// Category hero video: the poster sits underneath and the video stays
+// invisible until it is really playing, so there is never a black frame or
+// a Safari play button. Phones in Low Power Mode refuse autoplay, so the
+// first touch or scroll asks again; until then the poster simply shows.
+(function () {
+  var video = document.querySelector('.category-hero-video');
+  if (!video) return;
+  var shown = false;
+  var reveal = function () {
+    if (shown) return;
+    shown = true;
+    video.classList.add('is-playing');
+  };
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.addEventListener('playing', reveal);
+  video.addEventListener('error', function () { video.style.display = 'none'; });
+  var attempt = function () {
+    if (shown) return;
+    var p = video.play && video.play();
+    if (p && typeof p.catch === 'function') p.catch(function () {});
+  };
+  attempt();
+  if (video.readyState >= 3 && !video.paused) reveal();
+  var once = function () {
+    attempt();
+    if (shown || !video.paused) {
+      ['touchstart', 'click', 'scroll', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, once); });
+    }
+  };
+  ['touchstart', 'click', 'scroll', 'keydown'].forEach(function (ev) { window.addEventListener(ev, once, { passive: true }); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) attempt(); });
+})();

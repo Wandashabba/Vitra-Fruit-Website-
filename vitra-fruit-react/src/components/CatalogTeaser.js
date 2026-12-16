@@ -41,7 +41,7 @@ function CatalogTeaser() {
               <li><span className="catalog-index-label">Orders</span><span className="catalog-index-value">Bulk pricing on request</span></li>
             </ul>
             <div className="catalog-actions reveal">
-              <a className="btn catalog-open" href="catalog.html">Open the catalogue</a>
+              <a className="btn catalog-open" href="catalog.html">View Catalogue</a>
               <a className="catalog-download" href="/VitraFruits-Profile.pdf" download>Download the PDF</a>
             </div>
           </div>

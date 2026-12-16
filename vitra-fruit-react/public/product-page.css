@@ -42,17 +42,6 @@ main.product-page .product-media-bg { display: none; }
 
 /* Copy */
 main.product-page .product-info { margin: 0; max-width: 460px; }
-main.product-page .product-info::before {
-  content: 'VitraFruits';
-  display: block;
-  font-family: var(--font-body, 'Montserrat', sans-serif);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #C03030;
-  margin-bottom: 14px;
-}
 main.product-page .product-info h1 {
   font-family: var(--font-display, 'Playfair Display', serif);
   font-size: clamp(2.2rem, 4.2vw, 3.4rem);

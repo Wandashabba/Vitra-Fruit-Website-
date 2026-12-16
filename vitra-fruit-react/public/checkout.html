@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" /></noscript>
-  <link rel="stylesheet" href="nav-unified.css?v=20261216h" />
+  <link rel="stylesheet" href="nav-unified.css?v=20261216l" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -141,10 +141,10 @@
     /* Payment */
     .payment-box { margin-top: 26px; padding-top: 22px; border-top: 1px dashed rgba(17, 17, 17, 0.16); }
     .payfast-branding { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .payfast-branding img { height: 26px; }
+    .payfast-branding img { height: 30px; width: auto; display: block; }
     .payment-desc { font-size: 0.85rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 18px; }
-    .payment-methods { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; align-items: center; }
-    .payment-methods img { height: 28px; opacity: 0.9; mix-blend-mode: multiply; }
+    .payment-methods { display: flex; gap: 14px 18px; flex-wrap: wrap; margin-bottom: 22px; align-items: center; }
+    .payment-methods img { width: auto; display: block; }
     .consent-row { margin-bottom: 20px; font-size: 0.8rem; display: flex; align-items: flex-start; gap: 10px; }
     .consent-row input { margin-top: 3px; cursor: pointer; width: 16px; height: 16px; accent-color: var(--accent); flex: none; }
     .consent-row label { cursor: pointer; line-height: 1.5; color: var(--text-muted); }
@@ -182,7 +182,7 @@
       .checkout-page { padding-bottom: 64px; }
       .order-summary { padding: 22px; border-radius: 22px; }
       .order-thumb { width: 52px; height: 52px; }
-      .payment-methods img { height: 24px; }
+      .payment-methods { gap: 12px 14px; }
     }
     @media (max-width: 480px) {
       .step-label { display: none; }
@@ -465,21 +465,20 @@
 
          <div class="payment-box">
              <div class="payfast-branding">
-               <picture><source srcset="/images/payfastlogo.webp" type="image/webp" /><img src="/images/payfastlogo.png" alt="PayFast" /></picture>
-               <span style="font-weight: 700; font-size: 0.9rem; color: #111111;">PayFast</span>
+               <img src="/images/payments/payfast.svg" alt="PayFast" height="30" decoding="async" />
              </div>
              <p class="payment-desc">
                Pay securely with your credit card, debit card, Zapper or SnapScan via PayFast.
              </p>
-             <div class="payment-methods">
-               <img src="/images/visa logo.webp" alt="Visa" />
-               <picture><source srcset="/images/mastercard logo.webp" type="image/webp" /><img src="/images/mastercard logo.jpeg" alt="Mastercard" /></picture>
-               <picture><source srcset="/images/maestro logo.webp" type="image/webp" /><img src="/images/maestro logo.png" alt="Maestro" /></picture>
-               <img src="/images/samsung pay.png" alt="Samsung Pay" />
-               <img src="/images/Zapper logo.webp" alt="Zapper" />
-               <img src="/images/snapscan logo.png" alt="SnapScan" />
+             <div class="payment-methods" aria-label="Accepted payment methods">
+               <img src="/images/payments/visa.svg" alt="Visa" style="height: 20px" decoding="async" />
+               <img src="/images/payments/mastercard.svg" alt="Mastercard" style="height: 30px" decoding="async" />
+               <img src="/images/payments/maestro.svg" alt="Maestro" style="height: 30px" decoding="async" />
+               <img src="/images/payments/samsung-pay.svg" alt="Samsung Pay" style="height: 25px" decoding="async" />
+               <img src="/images/payments/snapscan.svg" alt="SnapScan" style="height: 21px" decoding="async" />
+               <img src="/images/payments/zapper.svg" alt="Zapper" style="height: 30px" decoding="async" />
              </div>
-             
+
              <form id="payfastForm" action="https://www.payfast.co.za/eng/process" method="post">
                 <!-- Sandbox URL for testing: https://sandbox.payfast.co.za/eng/process -->
                 <input type="hidden" name="merchant_id" value="34140649" />
