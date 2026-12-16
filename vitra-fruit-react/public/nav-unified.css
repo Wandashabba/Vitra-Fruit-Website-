@@ -1624,7 +1624,6 @@ body .category-hero .category-hero-poster {
   height: 100%;
   object-fit: contain;
   object-position: 50% 50%;
-  mix-blend-mode: multiply;
   pointer-events: none;
 }
 body .category-hero .category-hero-video {
@@ -1643,15 +1642,60 @@ body .category-hero .category-hero-img {
   object-fit: contain;
   object-position: 50% 50%;
   background: transparent;
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
   -webkit-mask-image: none;
   mask-image: none;
+  transform: none;
 }
+body .category-hero .category-hero-img { display: block; width: 100%; height: 100%; }
 @media (max-width: 820px) {
   body .category-hero .category-hero-ghost {
-    font-size: clamp(5rem, 30vw, 9rem);
-    top: calc(var(--nav-h, 130px) + 12px);
+    font-size: clamp(4.5rem, 26vw, 8rem);
+    top: calc(var(--nav-h, 130px) + 6px);
     transform: translate(-50%, 0);
   }
   body .category-hero .category-hero-video { transform: none; }
+}
+
+/* ------------------------------------------------------------------
+   Nav logo: the rounded card is the link itself and the wordmark is
+   zoomed in inside it, so the brand reads larger at the same card size.
+   ------------------------------------------------------------------ */
+body .navbar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96px;
+  aspect-ratio: 81 / 96;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(11, 13, 32, 0.38), 0 0 0 3px rgba(255, 255, 255, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+body .navbar-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  transform: scale(1.32);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transition: none;
+}
+body .navbar-logo:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(11, 13, 32, 0.5), 0 0 0 3px rgba(255, 255, 255, 0.12); }
+body .navbar-logo img:hover { transform: scale(1.32); box-shadow: none; }
+
+/* The catalogue button keeps its capitals: "View Catalogue" */
+body .catalog-open { text-transform: none; }
+
+/* Site fonts win over any older page-level font variables (Times, Marcellus,
+   Instrument Sans) because they are set on body, which every element inherits from. */
+body {
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Montserrat', 'Segoe UI', sans-serif;
 }
