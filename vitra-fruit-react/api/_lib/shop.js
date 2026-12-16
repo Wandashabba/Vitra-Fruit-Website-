@@ -40,7 +40,7 @@ const PRODUCT_PRICES = {
 };
 
 const SHIPPING_COST = 190;
-const FREE_SHIPPING_THRESHOLD = 850; // matches cart.js — free delivery at/above this subtotal
+const FREE_SHIPPING_THRESHOLD = 1500; // matches cart.js — free delivery at/above this subtotal
 const MAX_QTY = 10; // matches cart.js DEFAULT_MAX_QTY
 const MAX_ORDER_ITEMS = 10; // matches cart.js; bigger orders go through email
 const ORDER_LIMIT_ERROR = `Online orders are limited to ${MAX_ORDER_ITEMS} items. For larger orders, please email orderinfo@vitrafruits.co.za`;

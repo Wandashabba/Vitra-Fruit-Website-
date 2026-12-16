@@ -8,7 +8,7 @@
   const MAX_ORDER_ITEMS = 10;
   const ORDER_LIMIT_MESSAGE = 'Online orders are limited to 10 items. For larger orders, please email orderinfo@vitrafruits.co.za';
   const SHIPPING_FEE = 190;
-  const FREE_SHIPPING_FROM = 850;
+  const FREE_SHIPPING_FROM = 1500;
   const memoryStore = { cart: [], vatRate: 0.15 };
   const canUseStorage = (function () {
     try {
@@ -487,10 +487,10 @@
       const vat = subtotal - subtotal / (1 + vatRate);
       
       let shippingNote = '';
-      if (subtotal >= 850) {
+      if (subtotal >= FREE_SHIPPING_FROM) {
         shippingNote = '<div style="font-size: 0.8rem; color: #27ae60; font-weight: 700;">Free Shipping Unlocked!</div>';
       } else {
-        const needed = 850 - subtotal;
+        const needed = FREE_SHIPPING_FROM - subtotal;
         shippingNote = `<div style="font-size: 0.8rem; color: #c09828; font-weight: 600;">Add R${needed.toFixed(2)} more for Free Shipping!</div>`;
       }
 
@@ -654,10 +654,10 @@
     
     // Add free shipping progress indicator
     let shippingNote = '';
-    if (subtotal >= 850) {
+    if (subtotal >= FREE_SHIPPING_FROM) {
       shippingNote = '<div style="font-size: 0.8rem; color: #27ae60; font-weight: 700;">Free Shipping Unlocked!</div>';
     } else {
-      const needed = 850 - subtotal;
+      const needed = FREE_SHIPPING_FROM - subtotal;
       shippingNote = `<div style="font-size: 0.8rem; color: #c09828; font-weight: 600;">Add R${needed.toFixed(2)} more for Free Shipping!</div>`;
     }
 

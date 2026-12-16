@@ -26,7 +26,7 @@ const scenarios = [
 
 function makeReq(item) {
   const subtotal = item.price * item.quantity;
-  const shipping = subtotal >= 850 ? 0 : SHIPPING;
+  const shipping = subtotal >= 1500 ? 0 : SHIPPING;
   return {
     method: 'POST',
     headers: { origin: 'https://www.vitrafruits.co.za', host: 'www.vitrafruits.co.za' },

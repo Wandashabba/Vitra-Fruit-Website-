@@ -109,7 +109,7 @@ function Products() {
         </picture>
         <div className="ship-band-shade" aria-hidden="true" />
         <div className="ship-band-copy reveal">
-          <p className="ship-band-title">Free shipping on orders over R850</p>
+          <p className="ship-band-title">Free shipping on orders over R1500</p>
           <p className="ship-band-sub">Delivered across South Africa</p>
         </div>
       </section>
