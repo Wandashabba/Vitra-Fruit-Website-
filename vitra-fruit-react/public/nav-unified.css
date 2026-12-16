@@ -1027,3 +1027,89 @@
     gap: 18px 14px;
   }
 }
+
+/* ===== Phone layout for the shared pieces and the category pages ===== */
+/* no cream band above the contact photos: the page runs straight into them, as on the home page */
+.site-contact {
+  padding-top: 0;
+}
+
+@media (max-width: 820px) {
+  .category-hero .category-hero-copy {
+    padding: 150px 0 6px;
+  }
+  .category-hero .category-hero-media {
+    flex: 0 0 auto;
+    height: clamp(260px, 72vw, 420px);
+  }
+  .category-hero .category-hero-inner {
+    min-height: 0;
+  }
+}
+@media (max-width: 500px) {
+  .category-hero .category-hero-media {
+    height: 260px;
+  }
+}
+
+@media (max-width: 700px) {
+  .products-strip .products-toolbar {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 1.2rem;
+  }
+  .products-strip .products-toolbar-group {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 12px;
+  }
+  .products-strip .products-toolbar-label {
+    display: none;
+  }
+  .products-strip .products-toolbar-select-wrap {
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+  .products-strip .products-toolbar-select {
+    max-width: 100%;
+    padding-right: 36px;
+  }
+  .products-strip .products-toolbar-count {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-contact .contact-gallery-item img {
+    height: clamp(150px, 42vw, 200px);
+  }
+}
+
+@media (max-width: 480px) {
+  .site-footer {
+    padding: 32px 20px 18px;
+  }
+  .site-footer .footer-cols {
+    gap: 0 16px;
+  }
+  .site-footer .footer-col h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.6rem;
+  }
+  .site-footer .footer-group a {
+    font-size: 0.84rem;
+    letter-spacing: 0.02em;
+  }
+  .site-footer .footer-bottom p {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .site-footer .footer-bottom-dot {
+    display: none;
+  }
+}

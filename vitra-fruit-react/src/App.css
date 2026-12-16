@@ -3843,3 +3843,86 @@ html.lenis body {
     transform: none;
   }
 }
+
+/* ===== Phone layout for the home page (desktop untouched) ===== */
+@media (max-width: 768px) {
+  /* the wordmark, line and shop oval sit in the true middle of the film */
+  .film-hero-brand {
+    /* the top of the film sits under the nav, so centre on the part you can see */
+    padding: calc(var(--nav-h, 130px) + 24px) 24px 24px;
+    justify-content: center;
+  }
+  .film-hero-cta {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .crowd-head {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .catalog-head {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+  .catalog-row {
+    gap: 28px;
+    justify-items: center;
+  }
+  .catalog-copy {
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+  .catalog-text {
+    max-width: 34ch;
+  }
+  .catalog-index {
+    width: 100%;
+  }
+  .catalog-actions {
+    width: 100%;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .contact-gallery-item img {
+    height: clamp(150px, 42vw, 200px);
+  }
+}
+
+@media (max-width: 480px) {
+  .footer {
+    padding: 32px 20px 18px;
+  }
+  .footer .container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .footer-cols {
+    gap: 0 16px;
+  }
+  .footer-col h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.6rem;
+  }
+  .footer-group a {
+    font-size: 0.84rem;
+    letter-spacing: 0.02em;
+  }
+  .footer-bottom p {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .footer-bottom-dot {
+    display: none;
+  }
+}
