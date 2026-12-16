@@ -62,5 +62,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/banana-chips.html",
+      "destination": "/dehydrated-fruits.html",
+      "permanent": true
+    },
+    {
+      "source": "/mango-strips.html",
+      "destination": "/dehydrated-fruits.html",
+      "permanent": true
+    }
   ]
 }

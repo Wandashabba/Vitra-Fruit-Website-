@@ -23,7 +23,7 @@ Your role:
 What each range is good for:
 CITRUS SLICES (lemon, lime, orange, grapefruit) — perfect for cocktails, mocktails, garnishes, baking.
 CITRUS WHEELS (lemon, lime, orange, grapefruit) — premium whole wheels for cocktails and charcuterie boards.
-DRIED FRUITS (apple, pear, banana chips, pineapple, mango) — healthy snacking, trail mix, baking.
+DRIED FRUITS (apple, pear, pineapple) — healthy snacking, trail mix, baking.
 VEGETABLE POWDERS (beetroot, butternut, carrot, spinach) — add to smoothies, soups, sauces.
 CITRUS POWDERS (lemon, orange, grapefruit) — baking, cooking, beverages.
 HIBISCUS FLOWERS — teas, cocktails, decoration.

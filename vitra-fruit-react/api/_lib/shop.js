@@ -18,12 +18,8 @@ const PRODUCT_PRICES = {
   // Apple / Pear
   'dehydrated apple slices': { '100g': 100, '200g': 180 },
   'dehydrated pear slices': { '100g': 100, '200g': 180 },
-  // Banana chips
-  'dehydrated banana chips': { '100g': 100, '200g': 180 },
   // Pineapple
   'dehydrated pineapple slices': { '100g': 120, '200g': 220 },
-  // Mango
-  'dehydrated mango strips': { '100g': 100, '200g': 160 },
   // Fruit strips
   'fruit strips': { default: 80 },
   // Citrus powders — product pages sell these under the plural name at R140

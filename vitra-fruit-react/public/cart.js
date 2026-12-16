@@ -98,28 +98,6 @@
       return next;
     }
 
-    if (name.includes('banana chips')) {
-      const normalizedSize = size === '500g' ? '200g' : size || '100g';
-      const bananaChipSizes = {
-        '100g': 100,
-        '200g': 180,
-      };
-      next.size = normalizedSize;
-      next.price = bananaChipSizes[normalizedSize] || 100;
-      return next;
-    }
-
-    if (name.includes('mango strips')) {
-      const normalizedSize = size === '500g' ? '200g' : size || '100g';
-      const mangoStripSizes = {
-        '100g': 100,
-        '200g': 160,
-      };
-      next.size = normalizedSize;
-      next.price = mangoStripSizes[normalizedSize] || 100;
-      return next;
-    }
-
     if (name.includes('lime slices')) {
       const normalizedSize = size || '100g';
       const limeSliceSizes = {

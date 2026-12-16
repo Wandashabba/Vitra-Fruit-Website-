@@ -62,7 +62,7 @@
   const searchIndex = [
     { label: 'Citrus Collection', href: 'citrus.html', tags: ['citrus', 'collection', 'wheels', 'slices'] },
     { label: 'Citrus Powders', href: 'shakers.html', tags: ['citrus', 'powders', 'shakers'] },
-    { label: 'Dehydrated Fruits', href: 'dehydrated-fruits.html', tags: ['dehydrated', 'dried', 'fruits', 'apple', 'pear', 'banana', 'pineapple', 'mango'] },
+    { label: 'Dehydrated Fruits', href: 'dehydrated-fruits.html', tags: ['dehydrated', 'dried', 'fruits', 'apple', 'pear', 'pineapple'] },
     { label: 'Vegetable Powders', href: 'vegetable-powders.html', tags: ['vegetable', 'powders', 'beetroot', 'butternut', 'carrot', 'spinach'] },
     { label: 'Lifestyle', href: 'lifestyle.html', tags: ['lifestyle', 'teas', 'juices'] },
     { label: 'Lemon Wheels', href: 'lemon-wheel.html', tags: ['lemon', 'citrus', 'wheel', 'wheels'] },
@@ -76,8 +76,6 @@
     { label: 'Apple Slices', href: 'apple-slices.html', tags: ['apple', 'slices', 'dried', 'fruits'] },
     { label: 'Pear Slices', href: 'pear-slices.html', tags: ['pear', 'slices', 'dried', 'fruits'] },
     { label: 'Pineapple Slices', href: 'pineapple-slices.html', tags: ['pineapple', 'slices', 'dried', 'fruits', 'tropical'] },
-    { label: 'Banana Chips', href: 'banana-chips.html', tags: ['banana', 'chips', 'dried', 'fruits'] },
-    { label: 'Mango Strips', href: 'mango-strips.html', tags: ['mango', 'strips', 'dried', 'fruits', 'tropical'] },
     { label: 'Hibiscus Flowers', href: 'hibiscus-flowers.html', tags: ['hibiscus', 'flowers', 'lifestyle'] },
     { label: 'Lemon Powders', href: 'lemon-powder.html', tags: ['lemon', 'powder', 'powders', 'citrus'] },
     { label: 'Orange Powders', href: 'orange-powder.html', tags: ['orange', 'powder', 'powders', 'citrus'] },
@@ -86,7 +84,7 @@
     { label: 'Butternut Powders', href: 'butternut-powder.html', tags: ['butternut', 'powder', 'powders', 'vegetable'] },
     { label: 'Carrot Powders', href: 'carrot-powder.html', tags: ['carrot', 'powder', 'powders', 'vegetable'] },
     { label: 'Spinach Powders', href: 'spinach-powder.html', tags: ['spinach', 'powder', 'powders', 'vegetable'] },
-    { label: 'Fruit Strips', href: 'fruit-strips.html', tags: ['fruit', 'strips', 'dried', 'fruits'] }
+    { label: 'Fruit Strips', href: 'fruit-strips.html', tags: ['fruit', 'dried', 'fruits'] }
   ];
 
   if (searchPanel && !searchResults) {
