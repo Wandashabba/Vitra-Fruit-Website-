@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
-const FILM_SRC = '/vitrafruits-hero-reel-v7.mp4';
-const FILM_POSTER = '/images/hero-film-poster.jpg';
+const FILM_SRC = '/vitrafruits-hero-colour.mp4';
+const FILM_POSTER = '/images/hero-colour-poster.jpg';
 
 function FilmHero() {
   const videoRef = useRef(null);
