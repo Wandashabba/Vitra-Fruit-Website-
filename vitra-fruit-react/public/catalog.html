@@ -87,7 +87,8 @@
     .board-right { left: 50%; border-radius: 2px 7px 7px 2px; transform: translateX(calc(var(--n) * var(--t))); transition: transform .6s; }
     .board-left { right: 50%; border-radius: 7px 2px 2px 7px; background: linear-gradient(270deg, #9d9484, var(--board) 10%, var(--board)); transform: translateX(calc(var(--m) * var(--t) * -1)); transition: transform .6s; opacity: 0; }
     .flipbook[data-state="back"] .board-left, .flipbook[data-state="open"] .board-left { opacity: 1; }
-    .flipbook[data-state="closed"] .edge-left, .flipbook[data-state="back"] .edge-right { opacity: 0; }
+    .flipbook[data-state="closed"] .edge-left, .flipbook[data-state="back"] .edge-right, .flipbook[data-state="back"] .board-right { opacity: 0; }
+    .board, .edge { transition: transform .6s, width .6s, opacity .4s; }
 
     .sheet {
       position: absolute; left: 50%; top: 0; width: var(--pw); height: var(--ph);
