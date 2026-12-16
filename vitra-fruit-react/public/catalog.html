@@ -57,16 +57,17 @@
     .stage {
       position: fixed; left: 0; right: 0; top: var(--nav-h); bottom: var(--bar-h);
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
-      background: radial-gradient(ellipse at 50% 40%, #f8f5ef 0%, #f1ece3 55%, #e8e1d5 100%);
-      overflow: hidden; user-select: none; -webkit-user-select: none;
+      background: #fff;
+      overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: pan-y;
     }
     .stage-hint { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); transition: opacity .4s; }
     .stage-hint.is-hidden { opacity: 0; }
 
     /* ── the book ── */
+    @property --a { syntax: '<number>'; inherits: false; initial-value: 0; }
     .flipbook {
       position: relative; width: calc(var(--pw) * 2); height: var(--ph);
-      perspective: 2600px; perspective-origin: 50% 50%;
+      perspective: 2400px; perspective-origin: 50% 45%;
       transform: translateX(calc(var(--pw) * -0.5));
       transition: transform 1s cubic-bezier(.2,.8,.25,1);
       cursor: pointer;
@@ -74,8 +75,8 @@
     .flipbook[data-state="open"] { transform: translateX(0); }
     .flipbook[data-state="back"] { transform: translateX(calc(var(--pw) * 0.5)); }
 
-    .shadow { position: absolute; left: 4%; right: 4%; bottom: -5%; height: 12%; border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(31,40,80,.4) 0%, rgba(31,40,80,.16) 45%, rgba(31,40,80,0) 72%); filter: blur(12px); transition: left .8s, right .8s; }
+    .shadow { position: absolute; left: 2%; right: 2%; bottom: -7%; height: 16%; border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(31,40,80,.34) 0%, rgba(31,40,80,.14) 45%, rgba(31,40,80,0) 72%); filter: blur(14px); transition: left .9s cubic-bezier(.2,.8,.25,1), right .9s cubic-bezier(.2,.8,.25,1); }
     .flipbook[data-state="closed"] .shadow { left: 52%; }
     .flipbook[data-state="back"] .shadow { right: 52%; }
 
@@ -83,7 +84,7 @@
     .edge { position: absolute; top: 1%; bottom: 1%; width: calc(var(--n) * var(--t)); background: repeating-linear-gradient(90deg, #e6dfd2 0 1px, #fbf8f2 1px 3px); transition: width .6s; z-index: 0; }
     .edge-left { right: 50%; transform: translateX(calc(var(--pw) * -1)); border-radius: 2px 0 0 2px; box-shadow: -1px 0 0 rgba(31,40,80,.12); }
     .edge-right { left: 50%; transform: translateX(var(--pw)); border-radius: 0 2px 2px 0; box-shadow: 1px 0 0 rgba(31,40,80,.12); }
-    .board { position: absolute; top: -1.4%; bottom: -1.4%; width: calc(var(--pw) * 1.012); background: linear-gradient(90deg, #9d9484, var(--board) 10%, var(--board)); z-index: 0; }
+    .board { position: absolute; top: -1.4%; bottom: -1.4%; width: calc(var(--pw) * 1.012); background: linear-gradient(90deg, #9d9484, var(--board) 10%, var(--board)); z-index: 0; box-shadow: 0 30px 60px -20px rgba(31,40,80,.35), 0 2px 0 rgba(0,0,0,.08); }
     .board-right { left: 50%; border-radius: 2px 7px 7px 2px; transform: translateX(calc(var(--n) * var(--t))); transition: transform .6s; }
     .board-left { right: 50%; border-radius: 7px 2px 2px 7px; background: linear-gradient(270deg, #9d9484, var(--board) 10%, var(--board)); transform: translateX(calc(var(--m) * var(--t) * -1)); transition: transform .6s; opacity: 0; }
     .flipbook[data-state="back"] .board-left, .flipbook[data-state="open"] .board-left { opacity: 1; }
@@ -91,35 +92,40 @@
     .board, .edge { transition: transform .6s, width .6s, opacity .4s; }
 
     .sheet {
+      --a: 0;
       position: absolute; left: 50%; top: 0; width: var(--pw); height: var(--ph);
-      transform-origin: left center; transform-style: preserve-3d;
-      transform: rotateY(0deg); transition: transform 1.05s cubic-bezier(.33,.1,.2,1);
+      transform-origin: left center; transform-style: preserve-3d; will-change: transform;
+      transform: rotateY(calc(var(--a) * -1deg)); transition: --a 1.25s cubic-bezier(.28,.84,.3,1);
     }
-    .sheet.is-flipped { transform: rotateY(-180deg); }
-    .face { position: absolute; inset: 0; overflow: hidden; background: #fff; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .sheet.is-flipped { --a: 180; }
+    .sheet.is-dragging { transition: none; }
+    /* shadows the turning sheet throws on the pages beneath it */
+    .cast { position: absolute; top: 0; bottom: 0; width: var(--pw); pointer-events: none; opacity: 0; }
+    .cast-right { left: 50%; background: linear-gradient(90deg, rgba(0,0,0,.42), rgba(0,0,0,.1) 40%, rgba(0,0,0,0) 80%); }
+    .cast-left { right: 50%; background: linear-gradient(270deg, rgba(0,0,0,.42), rgba(0,0,0,.1) 40%, rgba(0,0,0,0) 80%); }
+    .face { position: absolute; inset: 0; overflow: hidden; background: #fff; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 0 0 1px rgba(31,40,80,.06); }
     .face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .face-front { border-radius: 0 3px 3px 0; }
     .face-back { transform: rotateY(180deg); border-radius: 3px 0 0 3px; }
     /* gutter shading on the inner pages */
     .face-front::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.18) 0, rgba(0,0,0,.06) 3%, rgba(0,0,0,0) 10%); }
     .face-back::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(270deg, rgba(0,0,0,.18) 0, rgba(0,0,0,.06) 3%, rgba(0,0,0,0) 10%); }
-    /* light moving across a turning page */
-    .face::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(0,0,0,0) 60%); }
-    .face-back::before { background: linear-gradient(270deg, rgba(0,0,0,.28), rgba(0,0,0,0) 60%); }
-    .sheet.is-turning .face::before { animation: turnshade 1.05s cubic-bezier(.33,.1,.2,1); }
-    @keyframes turnshade { 0% { opacity: 0; } 45% { opacity: .9; } 100% { opacity: 0; } }
+    /* light across a turning page: the face darkens as it lifts, then catches the light as it lands */
+    .face::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.34), rgba(0,0,0,.1) 45%, rgba(255,255,255,.08) 100%); }
+    .face-front::before { opacity: calc(min(var(--a), 90) / 90 * 0.9); }
+    .face-back::before { background: linear-gradient(270deg, rgba(0,0,0,.34), rgba(0,0,0,.1) 45%, rgba(255,255,255,.08) 100%); opacity: calc(min(180 - var(--a), 90) / 90 * 0.9); }
 
     /* covers: boards a touch larger than the pages, with a spine crease */
     .sheet-cover { top: -1.4%; height: calc(var(--ph) * 1.028); width: calc(var(--pw) * 1.012); }
-    .sheet-cover .face-front { border-radius: 2px 7px 7px 2px; background: var(--board); }
+    .sheet-cover .face-front { border-radius: 2px 7px 7px 2px; background: var(--board); box-shadow: inset -2px 0 0 rgba(0,0,0,.14), inset 0 -2px 0 rgba(0,0,0,.1), 0 0 0 1px rgba(0,0,0,.08); }
     .sheet-cover .face-front::after { background: linear-gradient(90deg, rgba(0,0,0,.3) 0, rgba(0,0,0,.08) 5%, rgba(255,255,255,.12) 7.5%, rgba(0,0,0,0) 13%); }
     .sheet-cover .face-back { background: #efe9df; }
     .sheet-cover .face-back::after { background: linear-gradient(270deg, rgba(0,0,0,.14) 0, rgba(0,0,0,0) 12%); }
-    .sheet-last .face-back { background: var(--board); border-radius: 7px 2px 2px 7px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #fff; }
+    .sheet-last .face-back { background: var(--board); border-radius: 7px 2px 2px 7px; box-shadow: inset 2px 0 0 rgba(0,0,0,.14), inset 0 -2px 0 rgba(0,0,0,.1), 0 0 0 1px rgba(0,0,0,.08); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #fff; }
     .sheet-last .face-back::after { background: linear-gradient(270deg, rgba(0,0,0,.26) 0, rgba(0,0,0,.06) 5%, rgba(255,255,255,.1) 7.5%, rgba(0,0,0,0) 13%); }
-    .back-word { font-family: var(--font-display); font-size: calc(var(--pw) * .13); line-height: 1; }
-    .back-sub { font-size: calc(var(--pw) * .028); font-weight: 700; letter-spacing: .32em; text-transform: uppercase; opacity: .9; }
-    .back-site { margin-top: calc(var(--pw) * .1); font-size: calc(var(--pw) * .03); letter-spacing: .12em; opacity: .85; }
+    .back-label { width: 56%; padding: calc(var(--pw) * .05) calc(var(--pw) * .04); background: #eae7e6; display: flex; flex-direction: column; align-items: center; gap: calc(var(--pw) * .035); }
+    .back-label img { position: static; width: 62%; height: auto; object-fit: contain; }
+    .back-site { font-size: calc(var(--pw) * .028); letter-spacing: .14em; color: var(--navy); }
 
     /* ── single page strip for small screens ── */
     .strip { display: none; }
@@ -141,7 +147,7 @@
     @media (max-width: 760px) {
       :root { --bar-h: 60px; }
       .flipbook, .stage-hint { display: none; }
-      .stage { display: block; background: #f1ece3; }
+      .stage { display: block; background: #fff; }
       .strip { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
       .strip::-webkit-scrollbar { display: none; }
       .strip-page { flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; display: flex; align-items: center; justify-content: center; padding: 16px; }
@@ -150,7 +156,6 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .flipbook, .sheet, .edge, .board-right, .board-left, .shadow { transition: none; }
-      .sheet.is-turning .face::before { animation: none; }
       .strip { scroll-behavior: auto; }
     }
   </style>
@@ -278,9 +283,11 @@
       <div class="board board-right" aria-hidden="true"></div>
       <div class="edge edge-left" aria-hidden="true"></div>
       <div class="edge edge-right" aria-hidden="true"></div>
+      <div class="cast cast-right" id="castR" aria-hidden="true"></div>
+      <div class="cast cast-left" id="castL" aria-hidden="true"></div>
       <!-- sheets are added by the script: cover, eight inner sheets, back cover -->
     </div>
-    <p class="stage-hint" id="hint">Click the page, swipe, or use the arrow keys to turn</p>
+    <p class="stage-hint" id="hint">Drag or click a page to turn it</p>
     <div class="strip" id="strip" aria-label="Catalogue pages"></div>
   </main>
 
@@ -321,6 +328,23 @@
       var progress = document.getElementById('progress');
       var progressTitle = document.getElementById('progress-title');
       var chapterLinks = Array.prototype.slice.call(document.querySelectorAll('.bar-chapters a'));
+      var castR = document.getElementById('castR');
+      var castL = document.getElementById('castL');
+      castR.style.zIndex = castL.style.zIndex = SHEETS + 3;
+      var castRaf = null;
+      function angleOf(sheet) { return parseFloat(getComputedStyle(sheet).getPropertyValue('--a')) || 0; }
+      function trackCast() {
+        var r = 0, l = 0, any = false;
+        sheets.forEach(function (s) {
+          if (!s.classList.contains('is-turning')) return;
+          any = true;
+          var a = angleOf(s), rad = a * Math.PI / 180;
+          if (a <= 90) r = Math.max(r, Math.sin(rad) * 0.85); else l = Math.max(l, Math.sin(rad) * 0.85);
+        });
+        castR.style.opacity = r; castL.style.opacity = l;
+        castRaf = any ? requestAnimationFrame(trackCast) : null;
+      }
+      function startCast() { if (castRaf === null) castRaf = requestAnimationFrame(trackCast); }
       var single = window.matchMedia('(max-width: 760px)');
       var state = 0;          // sheets turned, 0..SHEETS
       var busy = 0;
@@ -337,14 +361,14 @@
         var back = document.createElement('div'); back.className = 'face face-back';
         var fp = k === 0 ? 1 : 2 * k;
         var bp = 2 * k + 1;
-        var fi = document.createElement('img'); fi.src = src(fp); fi.alt = 'Catalogue page ' + fp + ': ' + TITLES[fp - 1]; fi.decoding = 'async'; if (k > 1) fi.loading = 'lazy';
+        var fi = document.createElement('img'); fi.src = src(fp); fi.alt = 'Catalogue page ' + fp + ': ' + TITLES[fp - 1]; fi.decoding = 'async';
         front.appendChild(fi);
         if (k > 0 && bp <= PAGES) {
-          var bi = document.createElement('img'); bi.src = src(bp); bi.alt = 'Catalogue page ' + bp + ': ' + TITLES[bp - 1]; bi.decoding = 'async'; if (k > 1) bi.loading = 'lazy';
+          var bi = document.createElement('img'); bi.src = src(bp); bi.alt = 'Catalogue page ' + bp + ': ' + TITLES[bp - 1]; bi.decoding = 'async';
           back.appendChild(bi);
         }
         if (k === SHEETS - 1) {
-          back.innerHTML = '<span class="back-word">VitraFruits</span><span class="back-sub">All natural dehydrated fruit</span><span class="back-site">www.vitrafruits.co.za</span>';
+          back.innerHTML = '<span class="back-label"><img src="/images/catalog/wordmark.webp" alt="Vitra Fruits" decoding="async" /><span class="back-site">www.vitrafruits.co.za</span></span>';
         }
         s.appendChild(front); s.appendChild(back);
         book.appendChild(s);
@@ -409,9 +433,10 @@
       function turn(sheet, flipped) {
         sheet.classList.add('is-turning');
         zOrder();
+        startCast();
         busy++;
         sheet.classList.toggle('is-flipped', flipped);
-        setTimeout(function () { sheet.classList.remove('is-turning'); zOrder(); busy--; }, 1080);
+        setTimeout(function () { sheet.classList.remove('is-turning'); zOrder(); busy--; }, 1300);
       }
 
       function goTo(target) {
@@ -433,18 +458,56 @@
         a.addEventListener('click', function (e) { e.preventDefault(); goTo(IDS[a.getAttribute('href').slice(1)] || 0); });
       });
 
-      // click the right page to go on, the left page to go back
-      var downX = null, downY = null;
-      book.addEventListener('pointerdown', function (e) { downX = e.clientX; downY = e.clientY; });
-      book.addEventListener('pointerup', function (e) {
-        if (downX === null) return;
-        var dx = e.clientX - downX, dy = e.clientY - downY; downX = null;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { goTo(state + (dx < 0 ? 1 : -1)); return; }
-        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) {
-          var r = book.getBoundingClientRect();
-          goTo(state + (e.clientX > r.left + r.width / 2 ? 1 : -1));
-        }
+      // drag a page and it follows the pointer; let go and it settles. A tap turns it.
+      var drag = null;
+      function pw() { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pw')); }
+      book.addEventListener('pointerdown', function (e) {
+        if (single.matches || e.button) return;
+        var r = book.getBoundingClientRect();
+        var right = e.clientX > r.left + r.width / 2;
+        var sheet = right ? (state < SHEETS ? sheets[state] : null) : (state > 0 ? sheets[state - 1] : null);
+        drag = { x: e.clientX, y: e.clientY, t: e.timeStamp, right: right, sheet: sheet, moving: false, a: right ? 0 : 180, lastX: e.clientX, lastT: e.timeStamp, v: 0 };
+        book.setPointerCapture(e.pointerId);
       });
+      book.addEventListener('pointermove', function (e) {
+        if (!drag || !drag.sheet) return;
+        var dx = e.clientX - drag.x;
+        if (!drag.moving) {
+          if (Math.abs(dx) < 6) return;
+          drag.moving = true;
+          drag.sheet.classList.add('is-dragging', 'is-turning');
+          zOrder(); startCast();
+        }
+        var w = pw();
+        var x = (drag.right ? w : -w) + dx;              // where the free edge of the page is
+        var a = Math.acos(Math.max(-1, Math.min(1, x / w))) * 180 / Math.PI;
+        drag.a = a;
+        drag.sheet.style.setProperty('--a', a);
+        var dt = e.timeStamp - drag.lastT; if (dt > 0) drag.v = (e.clientX - drag.lastX) / dt;
+        drag.lastX = e.clientX; drag.lastT = e.timeStamp;
+      });
+      function endDrag(e) {
+        if (!drag) return;
+        var d = drag; drag = null;
+        if (!d.moving) {
+          var dx = e.clientX - d.x, dy = e.clientY - d.y;
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) goTo(state + (d.right ? 1 : -1));
+          return;
+        }
+        var s = d.sheet;
+        s.classList.remove('is-dragging');
+        void s.offsetWidth;                                // let the transition start from the dragged angle
+        s.style.removeProperty('--a');
+        var complete = d.right ? (d.a > 70 || d.v < -0.6) : (d.a < 110 || d.v > 0.6);
+        if (complete) {
+          s.classList.toggle('is-flipped', d.right);
+          state += d.right ? 1 : -1;
+          render();
+        }
+        setTimeout(function () { s.classList.remove('is-turning'); zOrder(); }, 1300);
+      }
+      book.addEventListener('pointerup', endDrag);
+      book.addEventListener('pointercancel', endDrag);
 
       document.addEventListener('keydown', function (e) {
         if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
