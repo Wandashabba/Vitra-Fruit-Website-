@@ -33,7 +33,7 @@ function CatalogTeaser() {
           </a>
           <div className="catalog-copy">
             <p className="catalog-text reveal">
-              Browse the full range of citrus wheels, dried fruit and vegetable powders, with details for bulk orders.
+              Browse the full range of citrus wheels, dehydrated fruit and vegetable powders, with details for bulk orders.
             </p>
             <ul className="catalog-index reveal">
               <li><span className="catalog-index-label">Fruits</span><span className="catalog-index-value">Lemon, lime, orange, grapefruit, pineapple, apple, pear, cocktail mix</span></li>

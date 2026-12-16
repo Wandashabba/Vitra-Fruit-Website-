@@ -188,23 +188,6 @@ main.product-page .qty-input {
 }
 main.product-page .qty-input::-webkit-outer-spin-button,
 main.product-page .qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-main.product-page .btn-cart {
-  height: 52px;
-  padding: 0 36px;
-  border: 0;
-  border-radius: 999px;
-  background: #C03030;
-  color: #ffffff;
-  font-family: var(--font-body, 'Montserrat', sans-serif);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  box-shadow: none;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-main.product-page .btn-cart:hover { background: #a52828; transform: translateY(-1px); box-shadow: none; }
 
 /* Wholesale note (added by shop-pages.js with inline styles) */
 main.product-page .bulk-order-note {

@@ -1451,3 +1451,124 @@
   background: #C03030;
   color: #ffffff;
 }
+
+/* ------------------------------------------------------------------
+   Buttons: every primary action looks like the "shop" button on the
+   home film: red pill, cream Playfair italic, no tilt (only the
+   home "shop" button bends), flips to white on hover. The body prefix lets these
+   rules beat each page's inline styles at equal order.
+   ------------------------------------------------------------------ */
+body .btn-cart,
+body .btn-checkout,
+body .place-order,
+body .btn-gold,
+body .catalog-open,
+body #submitBtn,
+body .btn-contact-page,
+body .site-contact .btn-contact-page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  width: auto;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 999px;
+  background: #C03030;
+  background-image: none;
+  color: #F5F0E8;
+  font-family: var(--font-display, 'Playfair Display', serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.2rem;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  text-decoration: none;
+  text-shadow: none;
+  box-shadow: 0 10px 22px rgba(192, 48, 48, 0.28);
+  cursor: pointer;
+  transform: none;
+  filter: none;
+  transition: background-color 0.35s ease, color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+body .btn-cart:hover, body .btn-cart:focus-visible,
+body .btn-checkout:hover, body .btn-checkout:focus-visible,
+body .place-order:hover:not(:disabled), body .place-order:focus-visible:not(:disabled),
+body .btn-gold:hover, body .btn-gold:focus-visible,
+body .catalog-open:hover, body .catalog-open:focus-visible,
+body #submitBtn:hover, body #submitBtn:focus-visible,
+body .btn-contact-page:hover, body .btn-contact-page:focus-visible,
+body .site-contact .btn-contact-page:hover, body .site-contact .btn-contact-page:focus-visible {
+  background: #ffffff;
+  background-image: none;
+  color: #C03030;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.22);
+  transform: translateY(-3px);
+  filter: none;
+}
+/* the contact-strip button is centred over the photos with a translate */
+body .btn-contact-page,
+body .site-contact .btn-contact-page {
+  transform: translate(-50%, -50%);
+}
+body .btn-contact-page:hover,
+body .btn-contact-page:focus-visible,
+body .site-contact .btn-contact-page:hover,
+body .site-contact .btn-contact-page:focus-visible {
+  transform: translate(-50%, calc(-50% - 3px));
+}
+/* full-width form buttons become a centred pill */
+body .place-order,
+body .btn-checkout {
+  margin-left: auto;
+  margin-right: auto;
+  min-width: 220px;
+}
+body .place-order:disabled {
+  background: #e0e0e0;
+  color: #999999;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+/* secondary: same shape, outlined */
+body .btn-clear,
+body .contact-section .back,
+body a.back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 28px;
+  border: 1px solid #111111;
+  border-radius: 999px;
+  background: transparent;
+  color: #111111;
+  font-family: var(--font-display, 'Playfair Display', serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.1rem;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  cursor: pointer;
+  transform: none;
+  text-decoration: none;
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+}
+body .btn-clear:hover, body .btn-clear:focus-visible,
+body .contact-section .back:hover, body .contact-section .back:focus-visible,
+body a.back:hover, body a.back:focus-visible {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+  transform: translateY(-2px);
+}
+@media (max-width: 640px) {
+  body .btn-cart, body .btn-checkout, body .place-order, body .btn-gold, body .catalog-open, body #submitBtn, body .btn-contact-page {
+    min-height: 46px;
+    padding: 0 26px;
+    font-size: 1.1rem;
+  }
+}
