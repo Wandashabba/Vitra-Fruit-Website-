@@ -3059,13 +3059,6 @@ textarea:focus-visible {
   color: #5b6283;
 }
 
-.crowd-price {
-  margin-top: 6px;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #C8611A;
-}
 
 .crowd .product-search-empty {
   grid-column: 1 / -1;

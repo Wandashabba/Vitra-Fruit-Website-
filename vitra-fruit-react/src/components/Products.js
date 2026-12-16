@@ -5,7 +5,6 @@ const favouriteProducts = [
   {
     name: 'Lemon Slices',
     note: 'For teas, seasoning and baking',
-    price: 'R120 – R580',
     href: 'lemon-slices.html',
     imageSrc: '/images/crowd-lemon.webp',
     imageAlt: 'Lemon Slices pouch'
@@ -13,7 +12,6 @@ const favouriteProducts = [
   {
     name: 'Orange Slices',
     note: 'For cocktails, teas and baking',
-    price: 'R120 – R580',
     href: 'orange-slices.html',
     imageSrc: '/images/crowd-orange.webp',
     imageAlt: 'Orange Slices pouch'
@@ -21,7 +19,6 @@ const favouriteProducts = [
   {
     name: 'Grapefruit Slices',
     note: 'For cocktails and teas',
-    price: 'R120 – R580',
     href: 'grapefruit-slices.html',
     imageSrc: '/images/crowd-grapefruit.webp',
     imageAlt: 'Grapefruit Slices pouch'
@@ -29,7 +26,6 @@ const favouriteProducts = [
   {
     name: 'Lime Slices',
     note: 'For stews, teas and marinades',
-    price: 'R160 – R1,100',
     href: 'lime-slices.html',
     imageSrc: '/images/crowd-lime.webp',
     imageAlt: 'Lime Slices pouch'
@@ -47,7 +43,7 @@ function Products() {
     }
 
     return favouriteProducts.filter((product) => {
-      const haystack = [product.name, product.note, product.price]
+      const haystack = [product.name, product.note]
         .filter(Boolean)
         .join(' ')
         .toLowerCase();
@@ -88,7 +84,6 @@ function Products() {
                     </span>
                     <span className="crowd-name">{product.name}</span>
                     <span className="crowd-note">{product.note}</span>
-                    <span className="crowd-price">{product.price}</span>
                   </a>
                 </li>
               ))
