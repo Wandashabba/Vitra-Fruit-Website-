@@ -2800,14 +2800,18 @@ textarea:focus-visible {
   justify-content: center;
   width: 96px;
   height: 48px;
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 0;
   border-radius: 999px;
+  background: var(--palette-red);
+  color: #F5F0E8;
+  box-shadow: 0 10px 22px rgba(192, 48, 48, 0.28);
   font-family: var(--font-display);
   font-style: italic;
   font-size: 1.3rem;
   line-height: 1;
+  text-shadow: none;
   transform: rotate(-4deg);
-  transition: background-color 0.35s ease, color 0.35s ease, transform 0.35s ease;
+  transition: background-color 0.35s ease, color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .film-hero-cta-label {
@@ -2821,8 +2825,9 @@ textarea:focus-visible {
 .film-hero-cta:hover .film-hero-cta-oval,
 .film-hero-cta:focus-visible .film-hero-cta-oval {
   background: #ffffff;
-  color: #1f2850;
-  transform: rotate(0deg);
+  color: var(--palette-red);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25);
+  transform: rotate(0deg) translateY(-3px) scale(1.02);
 }
 
 /* Navbar over the film: same card, see-through, white type */
