@@ -1633,7 +1633,17 @@ body .category-hero .category-hero-video {
   opacity: 0;
   transition: opacity 0.4s ease;
 }
-body .category-hero .category-hero-video.is-playing { opacity: 1; }
+/* 0.999, not 1: keeps Chrome from handing the video to the Mac/phone
+   hardware overlay, whose own colour conversion showed the white
+   background as a grey box (screenshots never showed it). */
+body .category-hero .category-hero-video.is-playing { opacity: 0.999; }
+/* Soft left/right edges, so the ghost word fades into the white of the
+   footage instead of stopping at a hard box edge. Products sit within
+   18-85% of the width in every clip. */
+body .category-hero .category-hero-frame {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 15%, #000 87%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 15%, #000 87%, transparent 100%);
+}
 @media (max-width: 820px) {
   body .category-hero .category-hero-frame { width: 100%; height: 100%; }
 }
@@ -1655,6 +1665,8 @@ body .category-hero .category-hero-img { display: block; width: 100%; height: 10
     transform: translate(-50%, 0);
   }
   body .category-hero .category-hero-video { transform: none; }
+  /* Footage starts below the ghost word, so its white doesn't slice the word */
+  body .category-hero .category-hero-media { margin-top: 22px; }
 }
 
 /* ------------------------------------------------------------------
