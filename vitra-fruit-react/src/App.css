@@ -2788,7 +2788,7 @@ textarea:focus-visible {
   object-fit: cover;
   display: block;
   /* calmer footage so the wordmark and subline carry the frame */
-  filter: saturate(0.62) brightness(0.86) contrast(1.04);
+  filter: saturate(0.88) brightness(0.94);
 }
 
 /* Soft shade at the top keeps the white nav legible on bright frames */
