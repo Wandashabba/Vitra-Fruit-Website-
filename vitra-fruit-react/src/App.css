@@ -3356,84 +3356,136 @@ textarea:focus-visible {
   align-items: center;
 }
 
-/* The catalogue as a closed book that opens as you scroll to it, and fully on hover */
+/* The catalogue as a hardcover: cover, spine, page block, back board. Opens on scroll and fully on hover. */
 .catalog-book {
   --open: 0;
+  --t: 26px;
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
+  gap: 40px;
   width: 100%;
-  padding: 24px 0;
+  padding: 32px 0 8px;
   text-decoration: none;
   color: #1f2850;
-  perspective: 1800px;
+  perspective: 1600px;
+  perspective-origin: 50% 40%;
 }
 
 .book {
   position: relative;
   display: block;
-  width: min(320px, 60vw);
+  width: min(340px, 62vw);
   aspect-ratio: 612 / 792;
   transform-style: preserve-3d;
-  transform: rotateY(-22deg) rotateX(4deg);
-  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.25, 1);
+  transform: rotateX(6deg) rotateY(-30deg);
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.25, 1);
 }
 
-.book-pages {
+.book > * {
   position: absolute;
-  inset: 1.5% 0 1.5% 1.5%;
+  backface-visibility: hidden;
+}
+
+/* back board */
+.book-back {
+  inset: 0;
+  border-radius: 2px 7px 7px 2px;
+  background: linear-gradient(90deg, #9d9484, #b0a798 18%, #b0a798);
+  transform: translateZ(calc(var(--t) * -1));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset;
+}
+
+/* spine: the left face, from the front cover back to the back board */
+.book-spine {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--t);
+  background: linear-gradient(90deg, #948b7c 0, #bcb3a4 30%, #b0a798 70%, #8f8676 100%);
+  transform-origin: left center;
+  transform: rotateY(90deg);
+  border-radius: 2px;
+}
+
+/* page block: slightly smaller than the boards, with page edges on the right and bottom */
+.book-pages {
+  top: 1.6%;
+  bottom: 1.6%;
+  left: 0;
+  right: 2.2%;
   overflow: hidden;
   background: #fff;
-  border-radius: 2px 8px 8px 2px;
-  box-shadow:
-    inset -2px 0 0 #e9e3d8,
-    inset -5px 0 0 #fff,
-    inset -7px 0 0 #e9e3d8,
-    inset -10px 0 0 #fff,
-    inset -12px 0 0 #e9e3d8,
-    0 30px 60px rgba(31, 40, 80, 0.28);
+  transform: translateZ(-2px);
+  border-radius: 0 3px 3px 0;
 }
 
 .book-pages img {
   position: absolute;
   inset: 0;
-  width: calc(100% - 14px);
+  width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.book-cover {
+.book-pages::after {
+  content: '';
   position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0, rgba(0, 0, 0, 0.08) 4%, rgba(0, 0, 0, 0) 12%);
+  pointer-events: none;
+}
+
+.book-edge {
+  background-color: #f6f2ea;
+  backface-visibility: visible;
+}
+
+.book-edge-right {
+  top: 1.6%;
+  bottom: 1.6%;
+  right: 2.2%;
+  width: calc(var(--t) - 3px);
+  background-image: repeating-linear-gradient(90deg, #e3dccf 0 1px, #fbf8f2 1px 3px);
+  transform-origin: right center;
+  transform: translateZ(-1px) rotateY(-90deg);
+  box-shadow: inset 0 0 14px rgba(31, 40, 80, 0.14);
+}
+
+.book-edge-top {
+  left: 0;
+  right: 2.2%;
+  top: 1.6%;
+  height: calc(var(--t) - 3px);
+  background-image: repeating-linear-gradient(0deg, #e3dccf 0 1px, #fbf8f2 1px 3px);
+  transform-origin: center top;
+  transform: translateZ(-1px) rotateX(-90deg);
+  box-shadow: inset 0 0 14px rgba(31, 40, 80, 0.2);
+}
+
+/* front cover, hinged on the spine */
+.book-cover {
   inset: 0;
   transform-origin: left center;
   transform-style: preserve-3d;
-  transform: rotateY(calc(var(--open) * -150deg));
-  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.25, 1);
+  backface-visibility: visible;
+  transform: translateZ(1px) rotateY(calc(var(--open) * -150deg));
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.25, 1);
 }
 
 .book-cover-front,
 .book-cover-back {
   position: absolute;
   inset: 0;
-  border-radius: 3px 10px 10px 3px;
   overflow: hidden;
   backface-visibility: hidden;
+  border-radius: 2px 7px 7px 2px;
 }
 
 .book-cover-front {
-  background: #1f2850;
-  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.25) inset;
-}
-
-.book-cover-front::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0, rgba(0, 0, 0, 0.06) 6%, rgba(255, 255, 255, 0.08) 9%, rgba(0, 0, 0, 0) 14%);
-  pointer-events: none;
+  background: #b0a798;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
 }
 
 .book-cover-front img {
@@ -3444,16 +3496,51 @@ textarea:focus-visible {
   object-fit: cover;
 }
 
+/* the hero's treatment: a shaded photo with the wordmark on it */
+.book-cover-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0, rgba(0, 0, 0, 0.08) 5%, rgba(255, 255, 255, 0.12) 7.5%, rgba(0, 0, 0, 0) 13%);
+}
+
+.book-cover-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0.13) 50%, rgba(255, 255, 255, 0) 60%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* inside of the front cover, seen when the book opens */
 .book-cover-back {
   background: #fff;
   transform: rotateY(180deg);
-  box-shadow: inset 0 0 0 1px rgba(31, 40, 80, 0.08);
 }
 
 .book-cover-back img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.book-cover-back::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.2) 0, rgba(0, 0, 0, 0.06) 4%, rgba(0, 0, 0, 0) 12%);
+}
+
+/* floor shadow */
+.book-shadow {
+  left: 2%;
+  right: -4%;
+  bottom: -8%;
+  height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(31, 40, 80, 0.42) 0, rgba(31, 40, 80, 0.18) 45%, rgba(31, 40, 80, 0) 72%);
+  filter: blur(10px);
+  transform: translateZ(calc(var(--t) * -1 - 6px));
+  pointer-events: none;
 }
 
 .book-hint {
@@ -3468,12 +3555,12 @@ textarea:focus-visible {
 
 .catalog-book:hover .book,
 .catalog-book:focus-visible .book {
-  transform: rotateY(-12deg) rotateX(2deg);
+  transform: rotateX(4deg) rotateY(-16deg);
 }
 
 .catalog-book:hover .book-cover,
 .catalog-book:focus-visible .book-cover {
-  transform: rotateY(-165deg);
+  transform: translateZ(1px) rotateY(-168deg);
 }
 
 .catalog-book:hover .book-hint,
@@ -3575,7 +3662,7 @@ textarea:focus-visible {
   }
 
   .book {
-    width: min(240px, 60vw);
+    width: min(260px, 60vw);
   }
 
 }

@@ -6,17 +6,24 @@ function CatalogTeaser() {
       <div className="catalog-teaser-inner">
         <a className="catalog-book" href="catalog.html" aria-label="Open the product catalogue">
           <span className="book">
+            <span className="book-back" aria-hidden="true" />
+            <span className="book-spine" aria-hidden="true" />
+            <span className="book-edge book-edge-right" aria-hidden="true" />
+            <span className="book-edge book-edge-top" aria-hidden="true" />
             <span className="book-pages">
               <img src="/images/catalog/pdf-p06.webp" alt="Catalogue page: Lemon" loading="lazy" decoding="async" />
             </span>
             <span className="book-cover">
               <span className="book-cover-front">
                 <img src="/images/catalog/pdf-p01.webp" alt="VitraFruits product catalogue cover" loading="lazy" decoding="async" />
+                <span className="book-cover-shade" aria-hidden="true" />
+                <span className="book-cover-sheen" aria-hidden="true" />
               </span>
               <span className="book-cover-back" aria-hidden="true">
                 <img src="/images/catalog/pdf-p05.webp" alt="" loading="lazy" decoding="async" />
               </span>
             </span>
+            <span className="book-shadow" aria-hidden="true" />
           </span>
           <span className="book-hint">Open the catalogue</span>
         </a>
