@@ -2784,8 +2784,9 @@ textarea:focus-visible {
 
 .film-hero-cta {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   margin-top: clamp(28px, 4vh, 44px);
   pointer-events: auto;
   color: #ffffff;
