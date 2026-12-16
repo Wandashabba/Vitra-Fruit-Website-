@@ -1457,11 +1457,10 @@ textarea:focus-visible {
 .footer::before {
   content: '';
   position: absolute;
-  left: 50%;
-  bottom: -10%;
-  width: min(96vw, 1400px);
-  aspect-ratio: 2 / 1;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  top: 6%;
+  bottom: -6%;
   background: url('./assets/images/wordmark-navy.png') center bottom / contain no-repeat;
   opacity: 0.11;
   pointer-events: none;
