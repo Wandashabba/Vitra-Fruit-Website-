@@ -316,14 +316,18 @@
       justify-content: center;
       font-size: 14px;
     }
-  </style>
+      /* Takealot studio photo: white-backed square, shown as a soft card */
+    .product-media { background: transparent; padding: 0; }
+    .product-media img { filter: none; border-radius: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.08); }
+    .product-media-bg { display: none; }
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Product",
   "name": "Orange Citrus Powder",
   "description": "Natural orange powder made from premium dehydrated oranges.",
-  "image": "https://www.vitrafruits.co.za/images/OrangePowder.webp",
+  "image": "https://www.vitrafruits.co.za/images/takealot/orange-powder.webp",
   "brand": {
     "@type": "Brand",
     "name": "VitraFruits"
@@ -462,7 +466,7 @@
       <div class="product-shell">
         <div class="product-media">
           <div class="product-media-bg"></div>
-          <picture><source srcset="/images/OrangePowder.webp" type="image/webp" /><img src="/images/OrangePowder.png" alt="Dehydrated Orange Powders" /></picture>
+          <img src="/images/takealot/orange-powder.webp" alt="Dehydrated Orange Powders" width="1600" height="1600" fetchpriority="high" decoding="async" />
         </div>
 
         <div class="product-info">
@@ -668,7 +672,7 @@
           id: 'dehydrated-orange-powders',
           name: 'Dehydrated Orange Powders',
           price: 140.0,
-          image: '/images/OrangePowder.png',
+          image: '/images/takealot/orange-powder.webp',
           quantity: qty
         })) return;
 

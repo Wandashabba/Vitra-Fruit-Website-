@@ -6,28 +6,28 @@ const favouriteProducts = [
     name: 'Lemon Slices',
     note: 'For teas, seasoning and baking',
     href: 'lemon-slices.html',
-    imageSrc: '/images/crowd-lemon.webp',
+    imageSrc: '/images/takealot/lemon-slices.webp',
     imageAlt: 'Lemon Slices pouch'
   },
   {
     name: 'Orange Slices',
     note: 'For cocktails, teas and baking',
     href: 'orange-slices.html',
-    imageSrc: '/images/crowd-orange.webp',
+    imageSrc: '/images/takealot/orange-slices.webp',
     imageAlt: 'Orange Slices pouch'
   },
   {
     name: 'Grapefruit Slices',
     note: 'For cocktails and teas',
     href: 'grapefruit-slices.html',
-    imageSrc: '/images/crowd-grapefruit.webp',
+    imageSrc: '/images/takealot/grapefruit-slices.webp',
     imageAlt: 'Grapefruit Slices pouch'
   },
   {
     name: 'Lime Slices',
     note: 'For stews, teas and marinades',
     href: 'lime-slices.html',
-    imageSrc: '/images/crowd-lime.webp',
+    imageSrc: '/images/takealot/lime-slices.webp',
     imageAlt: 'Lime Slices pouch'
   }
 ];

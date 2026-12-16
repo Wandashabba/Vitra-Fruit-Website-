@@ -361,14 +361,18 @@
       justify-content: center;
       font-size: 14px;
     }
-  </style>
+      /* Takealot studio photo: white-backed square, shown as a soft card */
+    .product-media { background: transparent; padding: 0; }
+    .product-media img { filter: none; border-radius: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.08); }
+    .product-media-bg { display: none; }
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Product",
   "name": "Dehydrated Grapefruit Slices",
   "description": "Floral, slightly bitter dehydrated grapefruit slices — no added sugar, perfect for drinks and garnishes.",
-  "image": "https://www.vitrafruits.co.za/images/Grapefruit.png",
+  "image": "https://www.vitrafruits.co.za/images/takealot/grapefruit-slices-pair.webp",
   "brand": {
     "@type": "Brand",
     "name": "VitraFruits"
@@ -507,7 +511,7 @@
       <div class="product-shell">
         <div class="product-media">
           <div class="product-media-bg"></div>
-          <img src="/images/Grapefruit.png" alt="Dehydrated Grapefruit Slices" />
+          <img src="/images/takealot/grapefruit-slices-pair.webp" alt="Dehydrated Grapefruit Slices" width="1600" height="1600" fetchpriority="high" decoding="async" />
         </div>
 
         <div class="product-info">
@@ -743,7 +747,7 @@
           name: 'Dehydrated Grapefruit Slices',
           price,
           size,
-          image: '/images/Grapefruit.png',
+          image: '/images/takealot/grapefruit-slices-pair.webp',
           quantity: qty
         })) return;
 
