@@ -357,3 +357,16 @@
   applySearch();
   injectBulkOrderNote();
 })();
+
+// Category hero video: the poster sits underneath, so the video stays
+// invisible until it has a decoded frame (no black flash), then fades in.
+(function () {
+  var video = document.querySelector('.category-hero-video');
+  if (!video) return;
+  var reveal = function () { video.classList.add('is-playing'); };
+  if (video.readyState >= 2) reveal();
+  video.addEventListener('loadeddata', reveal);
+  video.addEventListener('playing', reveal);
+  var tryPlay = video.play && video.play();
+  if (tryPlay && typeof tryPlay.catch === 'function') tryPlay.catch(function () {});
+})();
