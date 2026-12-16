@@ -9,6 +9,7 @@ function Navbar({ cartCount = 0 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isMobileShopOpen, setIsMobileShopOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
+  const [isOverFilm, setIsOverFilm] = useState(false);
   const [activeHref, setActiveHref] = useState("#home");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -30,7 +31,8 @@ function Navbar({ cartCount = 0 }) {
       { label: "Citrus Powders", categoryId: "citrus-powders", href: "shakers.html" },
       { label: "Dehydrated Fruits", categoryId: "dehydrated-fruits", href: "dehydrated-fruits.html" },
       { label: "Vegetable Powders", categoryId: "vegetable-powders", href: "vegetable-powders.html" },
-      { label: "Lifestyle", categoryId: "lifestyle", href: "lifestyle.html" }
+      { label: "Lifestyle", categoryId: "lifestyle", href: "lifestyle.html" },
+      { label: "Catalogue", categoryId: "catalogue", href: "catalog.html" }
     ],
     []
   );
@@ -38,9 +40,11 @@ function Navbar({ cartCount = 0 }) {
     () => [
       { label: "Citrus Collection", href: "citrus.html", tags: ["citrus", "collection", "wheels", "slices"] },
       { label: "Citrus Powders", href: "shakers.html", tags: ["citrus", "powders", "shakers"] },
-      { label: "Dehydrated Fruits", href: "dehydrated-fruits.html", tags: ["dehydrated", "dried", "fruits", "slices", "chips", "strips", "apple", "pear", "banana", "pineapple", "mango"] },
+      { label: "Dehydrated Fruits", href: "dehydrated-fruits.html", tags: ["dehydrated", "dried", "fruits", "slices", "apple", "pear", "pineapple"] },
       { label: "Vegetable Powders", href: "vegetable-powders.html", tags: ["vegetable", "powders", "beetroot", "butternut", "carrot", "spinach"] },
       { label: "Lifestyle", href: "lifestyle.html", tags: ["lifestyle", "teas", "juices"] },
+      { label: "Product Catalogue", href: "catalog.html", tags: ["catalogue", "catalog", "brochure", "profile", "bulk", "wholesale", "pdf"] },
+      { label: "Our Story", href: "our-story.html", tags: ["story", "about", "founder", "mary"] },
       { label: "Lemon Wheels", href: "lemon-wheel.html", tags: ["lemon", "citrus", "wheel", "wheels"] },
       { label: "Orange Wheels", href: "orange-wheel.html", tags: ["orange", "citrus", "wheel", "wheels"] },
       { label: "Lime Wheels", href: "lime-wheel.html", tags: ["lime", "citrus", "wheel", "wheels"] },
@@ -52,8 +56,6 @@ function Navbar({ cartCount = 0 }) {
       { label: "Apple Slices", href: "apple-slices.html", tags: ["apple", "slices", "dried", "fruits"] },
       { label: "Pear Slices", href: "pear-slices.html", tags: ["pear", "slices", "dried", "fruits"] },
       { label: "Pineapple Slices", href: "pineapple-slices.html", tags: ["pineapple", "slices", "dried", "fruits", "tropical"] },
-      { label: "Banana Chips", href: "banana-chips.html", tags: ["banana", "chips", "dried", "fruits"] },
-      { label: "Mango Strips", href: "mango-strips.html", tags: ["mango", "strips", "dried", "fruits", "tropical"] },
       { label: "Hibiscus Flowers", href: "hibiscus-flowers.html", tags: ["hibiscus", "flowers", "lifestyle"] },
       { label: "Lemon Powders", href: "lemon-powder.html", tags: ["lemon", "powder", "powders", "citrus"] },
       { label: "Orange Powders", href: "orange-powder.html", tags: ["orange", "powder", "powders", "citrus"] },
@@ -62,7 +64,6 @@ function Navbar({ cartCount = 0 }) {
       { label: "Butternut Powders", href: "butternut-powder.html", tags: ["butternut", "powder", "powders", "vegetable"] },
       { label: "Carrot Powders", href: "carrot-powder.html", tags: ["carrot", "powder", "powders", "vegetable"] },
       { label: "Spinach Powders", href: "spinach-powder.html", tags: ["spinach", "powder", "powders", "vegetable"] },
-      { label: "Fruit Strips", href: "fruit-strips.html", tags: ["fruit", "strips", "dried", "fruits"] }
     ],
     []
   );
@@ -119,6 +120,32 @@ function Navbar({ cartCount = 0 }) {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [isOpen]);
+
+  /* Over the film hero the card goes transparent and the links turn white;
+     it also publishes its own height so the hero can slide underneath it. */
+  useEffect(() => {
+    const updateFilmState = () => {
+      const navbar = navbarRef.current;
+      if (navbar) {
+        document.documentElement.style.setProperty("--nav-h", `${navbar.offsetHeight}px`);
+      }
+      const film = document.querySelector(".film-hero");
+      if (!film) {
+        setIsOverFilm(false);
+        return;
+      }
+      const navHeight = navbar ? navbar.offsetHeight : 130;
+      setIsOverFilm(window.scrollY < film.offsetTop + film.offsetHeight - navHeight - 40);
+    };
+
+    updateFilmState();
+    window.addEventListener("scroll", updateFilmState, { passive: true });
+    window.addEventListener("resize", updateFilmState);
+    return () => {
+      window.removeEventListener("scroll", updateFilmState);
+      window.removeEventListener("resize", updateFilmState);
+    };
+  }, []);
 
   useEffect(() => {
     const updateActiveSection = () => {
@@ -300,7 +327,13 @@ function Navbar({ cartCount = 0 }) {
   }, [normalizedQuery, searchItems]);
 
   return (
-    <div id="wrapper-navbar" className={!isVisible && !isOpen ? "is-hidden" : ""}>
+    <div
+      id="wrapper-navbar"
+      className={[
+        !isVisible && !isOpen ? "is-hidden" : "",
+        isOverFilm && !isOpen && !isSearchOpen ? "is-over-film" : ""
+      ].join(" ").trim()}
+    >
       <nav ref={navbarRef} className="navbar" aria-label="Main Navigation">
         <div className="container navbar-container">
           <ul className="navbar-menu navbar-left">

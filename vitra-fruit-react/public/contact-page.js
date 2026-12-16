@@ -2,7 +2,10 @@
   const form = document.getElementById('contactForm');
   const submitBtn = document.getElementById('submitBtn');
   const status = document.getElementById('formStatus');
-  const endpoint = 'https://formsubmit.co/ajax/orderinfo@vitrafruits.co.za';
+  // The site's own API sends the message; FormSubmit stays as a fallback
+  // if the API cannot be reached or mail is not configured.
+  const endpoint = '/api/contact';
+  const fallbackEndpoint = 'https://formsubmit.co/ajax/orderinfo@vitrafruits.co.za';
 
   if (!form || !submitBtn || !status) {
     return;
@@ -110,16 +113,58 @@
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending...';
 
-    try {
+    const payload = {
+      name: data.get('name') || '',
+      email: data.get('email') || '',
+      phone: data.get('phone') || '',
+      message: data.get('message') || '',
+      _honey: data.get('_honey') || ''
+    };
+
+    const sendViaApi = async function () {
       const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json().catch(function () { return {}; });
+      return { response: response, result: result };
+    };
+
+    const sendViaFallback = async function () {
+      const response = await fetch(fallbackEndpoint, {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: data
       });
       const result = await response.json().catch(function () { return {}; });
+      return { response: response, result: result };
+    };
+
+    try {
+      let sent = null;
+      let clientError = '';
+      try {
+        sent = await sendViaApi();
+        if (sent.response.status >= 400 && sent.response.status < 500 && sent.response.status !== 404) {
+          clientError = (sent.result && sent.result.error) || '';
+        } else if (!sent.response.ok) {
+          sent = null;
+        }
+      } catch (apiError) {
+        sent = null;
+      }
+      if (!sent && !clientError) {
+        sent = await sendViaFallback();
+      }
+
+      const result = sent ? sent.result : {};
       const isSuccess = result && (result.success === true || result.success === 'true');
 
-      if (response.ok && isSuccess) {
+      if (clientError) {
+        status.textContent = clientError;
+        status.classList.add('error');
+      } else if (sent && sent.response.ok && isSuccess) {
         form.reset();
         clearFieldErrors();
         status.textContent = 'Message sent successfully. We will contact you soon.';

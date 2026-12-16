@@ -8,7 +8,7 @@
   const MAX_ORDER_ITEMS = 10;
   const ORDER_LIMIT_MESSAGE = 'Online orders are limited to 10 items. For larger orders, please email orderinfo@vitrafruits.co.za';
   const SHIPPING_FEE = 190;
-  const FREE_SHIPPING_FROM = 850;
+  const FREE_SHIPPING_FROM = 1500;
   const memoryStore = { cart: [], vatRate: 0.15 };
   const canUseStorage = (function () {
     try {
@@ -95,28 +95,6 @@
       };
       next.size = normalizedSize;
       next.price = pineappleSliceSizes[normalizedSize] || 120;
-      return next;
-    }
-
-    if (name.includes('banana chips')) {
-      const normalizedSize = size === '500g' ? '200g' : size || '100g';
-      const bananaChipSizes = {
-        '100g': 100,
-        '200g': 180,
-      };
-      next.size = normalizedSize;
-      next.price = bananaChipSizes[normalizedSize] || 100;
-      return next;
-    }
-
-    if (name.includes('mango strips')) {
-      const normalizedSize = size === '500g' ? '200g' : size || '100g';
-      const mangoStripSizes = {
-        '100g': 100,
-        '200g': 160,
-      };
-      next.size = normalizedSize;
-      next.price = mangoStripSizes[normalizedSize] || 100;
       return next;
     }
 
@@ -422,7 +400,7 @@
           emptyState.hidden = false;
         }
         if (subtotalEl) subtotalEl.textContent = formatPrice(0) + ' (incl. VAT)';
-        if (totalEl) totalEl.textContent = formatPrice(0) + ` (includes ${formatPrice(0)} VAT)`;
+        if (totalEl) totalEl.textContent = formatPrice(0);
         if (vatEl) vatEl.textContent = '';
         updateCount(cart);
         return;
@@ -475,7 +453,7 @@
               <button class="cart-qty-btn" type="button" data-qty-step="1" data-qty-target="${item.id}" aria-label="Increase quantity" ${canIncrement ? '' : 'disabled'}>+</button>
             </div>
           </td>
-          <td class="cart-cell cart-cell-subtotal" data-label="Subtotal">${formatPrice(item.price * item.quantity)} (incl. VAT)</td>
+          <td class="cart-cell cart-cell-subtotal" data-label="Subtotal">${formatPrice(item.price * item.quantity)}<small>incl. VAT</small></td>
         `;
         tableBody.appendChild(row);
         subtotal += item.price * item.quantity;
@@ -487,11 +465,11 @@
       const vat = subtotal - subtotal / (1 + vatRate);
       
       let shippingNote = '';
-      if (subtotal >= 850) {
-        shippingNote = '<div style="font-size: 0.8rem; color: #27ae60; font-weight: 700;">Free Shipping Unlocked!</div>';
+      if (subtotal >= FREE_SHIPPING_FROM) {
+        shippingNote = '<div style="font-size: 0.8rem; color: #2e7d4f; font-weight: 700;">Free shipping unlocked</div>';
       } else {
-        const needed = 850 - subtotal;
-        shippingNote = `<div style="font-size: 0.8rem; color: #c09828; font-weight: 600;">Add R${needed.toFixed(2)} more for Free Shipping!</div>`;
+        const needed = FREE_SHIPPING_FROM - subtotal;
+        shippingNote = `<div style="font-size: 0.8rem; color: #C03030; font-weight: 600;">Add R${needed.toFixed(2)} more for free shipping</div>`;
       }
 
       if (subtotalEl) {
@@ -499,7 +477,7 @@
           <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right;">
             <span>${formatPrice(subtotal)} <span style="font-size: 0.8em; font-weight: 500;">(incl. VAT)</span></span>
             <span style="font-size: 0.85em; color: var(--text-muted, #666); font-weight: 600;">
-              + ${shipping === 0 ? 'Free Shipping' : formatPrice(shipping) + ' Shipping'}
+              + ${shipping === 0 ? 'Free shipping' : formatPrice(shipping) + ' shipping'}
             </span>
             ${shippingNote}
           </div>
@@ -654,11 +632,11 @@
     
     // Add free shipping progress indicator
     let shippingNote = '';
-    if (subtotal >= 850) {
-      shippingNote = '<div style="font-size: 0.8rem; color: #27ae60; font-weight: 700;">Free Shipping Unlocked!</div>';
+    if (subtotal >= FREE_SHIPPING_FROM) {
+      shippingNote = '<div style="font-size: 0.8rem; color: #2e7d4f; font-weight: 700;">Free shipping unlocked</div>';
     } else {
-      const needed = 850 - subtotal;
-      shippingNote = `<div style="font-size: 0.8rem; color: #c09828; font-weight: 600;">Add R${needed.toFixed(2)} more for Free Shipping!</div>`;
+      const needed = FREE_SHIPPING_FROM - subtotal;
+      shippingNote = `<div style="font-size: 0.8rem; color: #C03030; font-weight: 600;">Add R${needed.toFixed(2)} more for free shipping</div>`;
     }
 
     if (subtotalEl) {
@@ -666,7 +644,7 @@
         <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right;">
           <span>${formatPrice(subtotal)} <span style="font-size: 0.8em; font-weight: 500;">(incl. VAT)</span></span>
           <span style="font-size: 0.85em; color: var(--text-muted, #666); font-weight: 600;">
-            + ${shipping === 0 ? 'Free Shipping' : formatPrice(shipping) + ' Shipping'}
+            + ${shipping === 0 ? 'Free shipping' : formatPrice(shipping) + ' shipping'}
           </span>
           ${shippingNote}
         </div>

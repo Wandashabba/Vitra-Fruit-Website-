@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Catalogue | VitraFruits</title>
+  <meta name="description" content="Turn the pages of the VitraFruits product catalogue: dehydrated citrus wheels, fruit slices and vegetable powders, with bulk orders by email." />
+  <link rel="canonical" href="https://www.vitrafruits.co.za/catalog.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Product Catalogue | VitraFruits" />
+  <meta property="og:description" content="Turn the pages of the VitraFruits product catalogue: dehydrated citrus wheels, fruit slices and vegetable powders." />
+  <meta property="og:image" content="https://www.vitrafruits.co.za/images/catalog/cover-shop.webp" />
+  <meta property="og:url" content="https://www.vitrafruits.co.za/catalog.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Product Catalogue | VitraFruits" />
+  <meta name="twitter:description" content="Turn the pages of the VitraFruits product catalogue." />
+  <meta name="twitter:image" content="https://www.vitrafruits.co.za/images/catalog/cover-shop.webp" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KTXB4XS3P0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KTXB4XS3P0');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" /></noscript>
+  <link rel="stylesheet" href="nav-unified.css?v=20261216h" />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --font-body: 'Montserrat', 'Segoe UI', sans-serif;
+      --font-display: 'Playfair Display', 'Times New Roman', 'Georgia', serif;
+      --nav-ink: #111111;
+      --nav-accent: #C09828;
+      --navy: #1f2850;
+      --ink: #33406a;
+      --muted: #5b6283;
+      --red: #C03030;
+      --board: #b0a798;
+      --nav-h: 92px;
+      --bar-h: 64px;
+      --pw: 300px;
+      --ph: 388px;
+      --t: 1.6px;
+    }
+    html, body { height: 100%; }
+    body { font-family: var(--font-body); background: #fff; color: var(--navy); overflow: hidden; }
+    img { display: block; max-width: 100%; }
+
+    /* ── the table the book lies on ── */
+    .stage {
+      position: fixed; left: 0; right: 0; top: var(--nav-h); bottom: var(--bar-h);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      background: #fff;
+      overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: pan-y;
+    }
+    .stage-hint { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); transition: opacity .4s; }
+    .stage-hint.is-hidden { opacity: 0; }
+
+    /* ── reading up close ── */
+    .zoomer { --z: 1; --zx: 0px; --zy: 0px; transform: scale(var(--z)) translate(var(--zx), var(--zy)); transition: transform .7s cubic-bezier(.2,.8,.25,1); will-change: transform; }
+    .zoomer.is-panning { transition: transform .18s linear; }
+    .stage.is-zoomed { cursor: zoom-out; }
+    .stage.is-zoomed .flipbook { cursor: zoom-out; }
+    .stage.is-zoomed .stage-hint { opacity: 0; }
+
+    /* ── the book ── */
+    @property --a { syntax: '<number>'; inherits: false; initial-value: 0; }
+    .flipbook {
+      position: relative; width: calc(var(--pw) * 2); height: var(--ph);
+      perspective: 2400px; perspective-origin: 50% 45%;
+      transform: translateX(calc(var(--pw) * -0.5));
+      transition: transform 1s cubic-bezier(.2,.8,.25,1);
+      cursor: pointer;
+    }
+    .flipbook[data-state="open"] { transform: translateX(0); }
+    .flipbook[data-state="back"] { transform: translateX(calc(var(--pw) * 0.5)); }
+
+    .shadow { position: absolute; left: 2%; right: 2%; bottom: -7%; height: 16%; border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(31,40,80,.34) 0%, rgba(31,40,80,.14) 45%, rgba(31,40,80,0) 72%); filter: blur(14px); transition: left .9s cubic-bezier(.2,.8,.25,1), right .9s cubic-bezier(.2,.8,.25,1); }
+    .flipbook[data-state="closed"] .shadow { left: 52%; }
+    .flipbook[data-state="back"] .shadow { right: 52%; }
+
+    /* page edges: the thickness of each stack */
+    .edge { position: absolute; top: 1%; bottom: 1%; width: calc(var(--n) * var(--t)); background: repeating-linear-gradient(90deg, #e6dfd2 0 1px, #fbf8f2 1px 3px); transition: width .6s; z-index: 0; }
+    .edge-left { right: 50%; transform: translateX(calc(var(--pw) * -1)); border-radius: 2px 0 0 2px; box-shadow: -1px 0 0 rgba(31,40,80,.12); }
+    .edge-right { left: 50%; transform: translateX(var(--pw)); border-radius: 0 2px 2px 0; box-shadow: 1px 0 0 rgba(31,40,80,.12); }
+    .board { position: absolute; top: -1.4%; bottom: -1.4%; width: calc(var(--pw) * 1.012); background: linear-gradient(90deg, #9d9484, var(--board) 10%, var(--board)); z-index: 0; box-shadow: 0 30px 60px -20px rgba(31,40,80,.35), 0 2px 0 rgba(0,0,0,.08); }
+    .board-right { left: 50%; border-radius: 2px 7px 7px 2px; transform: translateX(calc(var(--n) * var(--t))); transition: transform .6s; }
+    .board-left { right: 50%; border-radius: 7px 2px 2px 7px; background: linear-gradient(270deg, #9d9484, var(--board) 10%, var(--board)); transform: translateX(calc(var(--m) * var(--t) * -1)); transition: transform .6s; opacity: 0; }
+    .flipbook[data-state="back"] .board-left, .flipbook[data-state="open"] .board-left { opacity: 1; }
+    .flipbook[data-state="closed"] .edge-left, .flipbook[data-state="back"] .edge-right, .flipbook[data-state="back"] .board-right { opacity: 0; }
+    .board, .edge { transition: transform .6s, width .6s, opacity .4s; }
+
+    .sheet {
+      --a: 0;
+      position: absolute; left: 50%; top: 0; width: var(--pw); height: var(--ph);
+      transform-origin: left center; transform-style: preserve-3d; will-change: transform;
+      transform: rotateY(calc(var(--a) * -1deg)); transition: --a 1.25s cubic-bezier(.28,.84,.3,1);
+    }
+    .sheet.is-flipped { --a: 180; }
+    .sheet.is-dragging { transition: none; }
+    /* shadows the turning sheet throws on the pages beneath it */
+    .cast { position: absolute; top: 0; bottom: 0; width: var(--pw); pointer-events: none; opacity: 0; }
+    .cast-right { left: 50%; background: linear-gradient(90deg, rgba(0,0,0,.42), rgba(0,0,0,.1) 40%, rgba(0,0,0,0) 80%); }
+    .cast-left { right: 50%; background: linear-gradient(270deg, rgba(0,0,0,.42), rgba(0,0,0,.1) 40%, rgba(0,0,0,0) 80%); }
+    .face { position: absolute; inset: 0; overflow: hidden; background: #fff; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 0 0 1px rgba(31,40,80,.06); }
+    .face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .face-front { border-radius: 0 3px 3px 0; }
+    .face-back { transform: rotateY(180deg); border-radius: 3px 0 0 3px; }
+    /* gutter shading on the inner pages */
+    .face-front::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.18) 0, rgba(0,0,0,.06) 3%, rgba(0,0,0,0) 10%); }
+    .face-back::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(270deg, rgba(0,0,0,.18) 0, rgba(0,0,0,.06) 3%, rgba(0,0,0,0) 10%); }
+    /* light across a turning page: the face darkens as it lifts, then catches the light as it lands */
+    .face::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.34), rgba(0,0,0,.1) 45%, rgba(255,255,255,.08) 100%); }
+    .face-front::before { opacity: calc(min(var(--a), 90) / 90 * 0.9); }
+    .face-back::before { background: linear-gradient(270deg, rgba(0,0,0,.34), rgba(0,0,0,.1) 45%, rgba(255,255,255,.08) 100%); opacity: calc(min(180 - var(--a), 90) / 90 * 0.9); }
+
+    /* covers: boards a touch larger than the pages, with a spine crease */
+    .sheet-cover { top: -1.4%; height: calc(var(--ph) * 1.028); width: calc(var(--pw) * 1.012); }
+    .sheet-cover .face-front { border-radius: 2px 7px 7px 2px; background: var(--board); box-shadow: inset -2px 0 0 rgba(0,0,0,.14), inset 0 -2px 0 rgba(0,0,0,.1), 0 0 0 1px rgba(0,0,0,.08); }
+    .sheet-cover .face-front::after { background: linear-gradient(90deg, rgba(0,0,0,.3) 0, rgba(0,0,0,.08) 5%, rgba(255,255,255,.12) 7.5%, rgba(0,0,0,0) 13%); }
+    .sheet-cover .face-back { background: #efe9df; }
+    .sheet-cover .face-back::after { background: linear-gradient(270deg, rgba(0,0,0,.14) 0, rgba(0,0,0,0) 12%); }
+    .sheet-last .face-back { background: var(--board); border-radius: 7px 2px 2px 7px; box-shadow: inset 2px 0 0 rgba(0,0,0,.14), inset 0 -2px 0 rgba(0,0,0,.1), 0 0 0 1px rgba(0,0,0,.08); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #fff; }
+    .sheet-last .face-back::after { background: linear-gradient(270deg, rgba(0,0,0,.26) 0, rgba(0,0,0,.06) 5%, rgba(255,255,255,.1) 7.5%, rgba(0,0,0,0) 13%); }
+    .back-label { width: 56%; padding: calc(var(--pw) * .05) calc(var(--pw) * .04); background: #eae7e6; display: flex; flex-direction: column; align-items: center; gap: calc(var(--pw) * .035); }
+    .back-label img { position: static; width: 62%; height: auto; object-fit: contain; }
+    .back-site { font-size: calc(var(--pw) * .028); letter-spacing: .14em; color: var(--navy); }
+
+    /* ── single page strip for small screens ── */
+    .strip { display: none; }
+
+    /* ── bottom bar ── */
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; height: var(--bar-h); background: #fff; border-top: 1px solid rgba(31,40,80,0.1); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 clamp(16px, 3vw, 40px); z-index: 50; }
+    .bar-nav { display: flex; align-items: center; gap: 10px; }
+    .bar button { appearance: none; width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(31,40,80,0.2); background: #fff; color: var(--navy); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background-color .2s, color .2s, border-color .2s; }
+    .bar button:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .bar button:disabled { opacity: 0.35; cursor: default; background: #fff; color: var(--navy); border-color: rgba(31,40,80,0.2); }
+    .bar-progress { font-family: var(--font-display); font-style: italic; font-size: 1rem; color: var(--navy); min-width: 96px; text-align: center; }
+    .bar-progress small { font-style: normal; font-family: var(--font-body); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); display: block; margin-top: 2px; }
+    .bar-chapters { display: flex; gap: 6px; list-style: none; flex-wrap: nowrap; white-space: nowrap; }
+    .bar-chapters a { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .2s, background-color .2s; }
+    .bar-chapters a:hover, .bar-chapters a.is-current { color: var(--navy); background: rgba(31,40,80,0.07); }
+    .bar-download { display: inline-flex; align-items: center; gap: 8px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--navy); padding-bottom: 2px; }
+    .bar-download:hover { color: var(--red); border-color: var(--red); }
+    .bar-home { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 12px; margin-right: 6px; border-radius: 999px; border: 1px solid rgba(31,40,80,0.2); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--navy); text-decoration: none; transition: background-color .2s, color .2s, border-color .2s; }
+    .bar-home:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    @media (max-width: 1000px) {
+      .bar-download span { display: none; }
+      .bar-chapters a { padding: 0 9px; }
+    }
+    @media (max-width: 760px) {
+      :root { --bar-h: 60px; }
+      .flipbook, .stage-hint { display: none; }
+      .stage { display: block; background: #fff; }
+      .strip { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .strip::-webkit-scrollbar { display: none; }
+      .strip-page { flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; display: flex; align-items: center; justify-content: center; padding: 16px; }
+      .strip-page img { width: auto; height: auto; max-width: 100%; max-height: 100%; aspect-ratio: 612 / 792; object-fit: contain; background: #fff; box-shadow: 0 18px 40px rgba(31,40,80,.22), 0 0 0 1px rgba(31,40,80,.08); border-radius: 3px; }
+      .bar-chapters, .bar-download span { display: none; }
+      .bar-home { padding: 0 12px 0 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flipbook, .sheet, .edge, .board-right, .board-left, .shadow { transition: none; }
+      .strip { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="wrapper-navbar">
+    <nav class="navbar" aria-label="Main Navigation">
+      <div class="container navbar-container">
+        <ul class="navbar-menu navbar-left">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item nav-dropdown">
+            <button class="nav-link nav-link-dropdown" type="button" aria-haspopup="true">
+              <span>Shop Now</span>
+              <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <ul class="nav-dropdown-menu">
+              <li><a class="nav-dropdown-link" href="citrus.html">Citrus</a></li>
+              <li><a class="nav-dropdown-link" href="shakers.html">Citrus Powders</a></li>
+              <li><a class="nav-dropdown-link" href="dehydrated-fruits.html">Dehydrated Fruits</a></li>
+              <li><a class="nav-dropdown-link" href="vegetable-powders.html">Vegetable Powders</a></li>
+              <li><a class="nav-dropdown-link" href="lifestyle.html">Lifestyle</a></li>
+              <li><a class="nav-dropdown-link active" href="catalog.html">Catalogue</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <a class="navbar-logo" href="index.html">
+          <picture>
+            <source srcset="/images/logo.avif" type="image/avif" />
+            <source srcset="/images/logo.webp" type="image/webp" />
+            <img src="/images/logo.jpg" alt="Vitra Fruit logo" />
+          </picture>
+        </a>
+
+        <ul class="navbar-menu navbar-right">
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link cart-link" href="cart.html">
+            <svg class="nav-cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M3 5h2l1.3 7.3a2 2 0 0 0 2 1.7h7.2a2 2 0 0 0 1.9-1.4l1.4-4.8H7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="9.2" cy="18.4" r="1.4" fill="currentColor" />
+              <circle cx="16.6" cy="18.4" r="1.4" fill="currentColor" />
+            </svg>
+            <span>Cart</span>
+            <span class="nav-count" data-cart-count>0</span>
+          </a></li>
+          <li class="nav-item nav-item-icon">
+            <button class="nav-icon-button nav-search-button" type="button" aria-label="Search products" aria-expanded="false" aria-controls="nav-search-panel">
+              <svg class="nav-search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+                <path d="M16.3 16.3L21 21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </button>
+          </li>
+        </ul>
+
+        <div class="navbar-mobile-start">
+          <button id="navToggler" class="navbar-toggler" type="button" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon">
+              <span class="toggler-line"></span>
+              <span class="toggler-line"></span>
+              <span class="toggler-line"></span>
+            </span>
+          </button>
+          <a class="nav-icon-link nav-shop-link" href="index.html#shop" aria-label="Shop">
+            <svg class="nav-shop-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M6 7h12l-1 12.2a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8L6 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M9 7V5.2A3 3 0 0 1 12 2.2A3 3 0 0 1 15 5.2V7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="navbar-actions">
+          <button class="nav-icon-button nav-search-button" type="button" aria-label="Search products" aria-expanded="false" aria-controls="nav-search-panel">
+            <svg class="nav-search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <path d="M16.3 16.3L21 21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </button>
+          <a class="nav-icon-link nav-cart-link" href="cart.html" aria-label="View cart">
+            <svg class="nav-cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M3 5h2l1.3 7.3a2 2 0 0 0 2 1.7h7.2a2 2 0 0 0 1.9-1.4l1.4-4.8H7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="9.2" cy="18.4" r="1.4" fill="currentColor" />
+              <circle cx="16.6" cy="18.4" r="1.4" fill="currentColor" />
+            </svg>
+            <span class="nav-count" data-cart-count>0</span>
+          </a>
+        </div>
+
+        <div id="nav-search-panel" class="nav-search-panel" role="search">
+          <form class="nav-search-form">
+            <input class="nav-search-input" type="search" placeholder="Search products..." aria-label="Search products" />
+            <button class="nav-search-submit" type="submit">Search</button>
+            <button class="nav-search-clear" type="button">Clear</button>
+          </form>
+        </div>
+
+        <div id="mobileNav" class="mobile-nav">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item nav-dropdown" id="mobileShopItem">
+              <button id="mobileShopToggle" class="nav-link nav-link-dropdown" type="button" aria-expanded="false" aria-haspopup="true">
+                <span>Shop Now</span>
+                <span class="nav-caret" aria-hidden="true">▾</span>
+              </button>
+              <ul id="mobileShopDropdown" class="nav-dropdown-menu">
+                <li><a class="nav-dropdown-link" href="citrus.html">Citrus</a></li>
+                <li><a class="nav-dropdown-link" href="shakers.html">Citrus Powders</a></li>
+                <li><a class="nav-dropdown-link" href="dehydrated-fruits.html">Dehydrated Fruits</a></li>
+                <li><a class="nav-dropdown-link" href="vegetable-powders.html">Vegetable Powders</a></li>
+                <li><a class="nav-dropdown-link" href="lifestyle.html">Lifestyle</a></li>
+                <li><a class="nav-dropdown-link active" href="catalog.html">Catalogue</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+
+  <main class="stage" id="stage" aria-label="VitraFruits product catalogue">
+    <div class="zoomer" id="zoomer">
+    <div class="flipbook" id="flipbook" data-state="closed" style="--n: 10; --m: 0;">
+      <div class="shadow" aria-hidden="true"></div>
+      <div class="board board-left" aria-hidden="true"></div>
+      <div class="board board-right" aria-hidden="true"></div>
+      <div class="edge edge-left" aria-hidden="true"></div>
+      <div class="edge edge-right" aria-hidden="true"></div>
+      <div class="cast cast-right" id="castR" aria-hidden="true"></div>
+      <div class="cast cast-left" id="castL" aria-hidden="true"></div>
+      <!-- sheets are added by the script: cover, eight inner sheets, back cover -->
+    </div>
+    </div>
+    <p class="stage-hint" id="hint">Drag or click a page to turn it · double-click to read up close</p>
+    <div class="strip" id="strip" aria-label="Catalogue pages"></div>
+  </main>
+
+  <div class="bar" role="toolbar" aria-label="Catalogue controls">
+    <div class="bar-nav">
+      <a class="bar-home" href="/" aria-label="Back to the home page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg><span>Home</span></a>
+      <button type="button" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" id="next" aria-label="Next page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <p class="bar-progress" aria-live="polite"><span id="progress">Cover</span><small id="progress-title">of 18 pages</small></p>
+    </div>
+    <ul class="bar-chapters">
+      <li><a href="#cover">Cover</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#fruits">Fruits</a></li>
+      <li><a href="#vegetables">Vegetables</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="bar-download" href="/VitraFruits-Profile.pdf" download>
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
+      <span>Download PDF</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      var PAGES = 18;                       // pages in the PDF
+      var SHEETS = PAGES / 2 + 1;           // cover + 8 inner sheets + back cover = 10
+      var TITLES = ['Cover', 'Contents', 'About us', 'Fruits', 'Lime', 'Lemon', 'Orange', 'Grapefruit', 'Cocktail mix', 'Pineapple', 'Pear', 'Apple', 'Vegetables', 'Beetroot powder', 'Spinach powder', 'Carrot powder', 'Butternut powder', 'Contact'];
+      // which spread (number of sheets turned) shows each page
+      var IDS = { cover: 0, contents: 1, about: 2, fruits: 2, lime: 3, lemon: 3, orange: 4, grapefruit: 4, 'cocktail-mix': 5, pineapple: 5, pear: 6, apple: 6, vegetables: 7, beetroot: 7, spinach: 8, carrot: 8, butternut: 9, contact: 9 };
+      var CHAPTERS = [['cover', 0], ['about', 2], ['fruits', 2], ['vegetables', 7], ['contact', 9]];
+
+      var stage = document.getElementById('stage');
+      var book = document.getElementById('flipbook');
+      var strip = document.getElementById('strip');
+      var hint = document.getElementById('hint');
+      var prev = document.getElementById('prev');
+      var next = document.getElementById('next');
+      var progress = document.getElementById('progress');
+      var progressTitle = document.getElementById('progress-title');
+      var chapterLinks = Array.prototype.slice.call(document.querySelectorAll('.bar-chapters a'));
+      var castR = document.getElementById('castR');
+      var castL = document.getElementById('castL');
+      castR.style.zIndex = castL.style.zIndex = SHEETS + 3;
+      var castRaf = null;
+      function angleOf(sheet) { return parseFloat(getComputedStyle(sheet).getPropertyValue('--a')) || 0; }
+      function trackCast() {
+        var r = 0, l = 0, any = false;
+        sheets.forEach(function (s) {
+          if (!s.classList.contains('is-turning')) return;
+          any = true;
+          var a = angleOf(s), rad = a * Math.PI / 180;
+          if (a <= 90) r = Math.max(r, Math.sin(rad) * 0.85); else l = Math.max(l, Math.sin(rad) * 0.85);
+        });
+        castR.style.opacity = r; castL.style.opacity = l;
+        castRaf = any ? requestAnimationFrame(trackCast) : null;
+      }
+      function startCast() { if (castRaf === null) castRaf = requestAnimationFrame(trackCast); }
+      var single = window.matchMedia('(max-width: 760px)');
+      var state = 0;          // sheets turned, 0..SHEETS
+      var busy = 0;
+      var sheets = [];
+
+      function src(n) { return '/images/catalog/pdf-p' + (n < 10 ? '0' : '') + n + '.webp'; }
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+      // build the sheets: sheet k shows page 2k on its front and page 2k+1 on its back
+      for (var k = 0; k < SHEETS; k++) {
+        var s = document.createElement('div');
+        s.className = 'sheet' + (k === 0 ? ' sheet-cover' : '') + (k === SHEETS - 1 ? ' sheet-last' : '');
+        var front = document.createElement('div'); front.className = 'face face-front';
+        var back = document.createElement('div'); back.className = 'face face-back';
+        var fp = k === 0 ? 1 : 2 * k;
+        var bp = 2 * k + 1;
+        var fi = document.createElement('img'); fi.src = src(fp); fi.alt = 'Catalogue page ' + fp + ': ' + TITLES[fp - 1]; fi.decoding = 'async';
+        front.appendChild(fi);
+        if (k > 0 && bp <= PAGES) {
+          var bi = document.createElement('img'); bi.src = src(bp); bi.alt = 'Catalogue page ' + bp + ': ' + TITLES[bp - 1]; bi.decoding = 'async';
+          back.appendChild(bi);
+        }
+        if (k === SHEETS - 1) {
+          back.innerHTML = '<span class="back-label"><img src="/images/catalog/wordmark.webp" alt="Vitra Fruits" decoding="async" /><span class="back-site">www.vitrafruits.co.za</span></span>';
+        }
+        s.appendChild(front); s.appendChild(back);
+        book.appendChild(s);
+        sheets.push(s);
+      }
+      // the single page strip for phones
+      for (var p = 1; p <= PAGES; p++) {
+        var sp = document.createElement('div'); sp.className = 'strip-page';
+        var img = document.createElement('img'); img.src = src(p); img.alt = 'Catalogue page ' + p + ': ' + TITLES[p - 1]; img.decoding = 'async'; if (p > 2) img.loading = 'lazy';
+        sp.appendChild(img); strip.appendChild(sp);
+      }
+
+      function fitNav() {
+        var nav = document.getElementById('wrapper-navbar');
+        if (nav) document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');
+      }
+      function fitBook() {
+        fitNav();
+        var w = stage.clientWidth - 48, h = stage.clientHeight - 56;
+        var ph = Math.min(h, (w / 2) * 792 / 612, 980);
+        var pw = ph * 612 / 792;
+        document.documentElement.style.setProperty('--pw', pw + 'px');
+        document.documentElement.style.setProperty('--ph', ph + 'px');
+      }
+      fitBook();
+      window.addEventListener('resize', fitBook);
+
+      function zOrder() {
+        for (var i = 0; i < SHEETS; i++) {
+          var s = sheets[i];
+          if (s.classList.contains('is-turning')) { s.style.zIndex = SHEETS + 5; continue; }
+          s.style.zIndex = s.classList.contains('is-flipped') ? i + 1 : SHEETS - i;
+        }
+      }
+
+      function render() {
+        book.setAttribute('data-state', state === 0 ? 'closed' : state === SHEETS ? 'back' : 'open');
+        book.style.setProperty('--n', SHEETS - state);
+        book.style.setProperty('--m', state);
+        var label, sub = 'of ' + PAGES + ' pages';
+        if (state === 0) { label = 'Cover'; }
+        else if (state === SHEETS) { label = 'Back cover'; sub = 'Thank you for reading'; }
+        else {
+          var left = 2 * state - 1, right = 2 * state;
+          label = left === 1 ? 'Page ' + pad(right) : 'Pages ' + pad(left) + ' – ' + pad(right);
+          sub = TITLES[right - 1] === TITLES[left - 1] ? TITLES[right - 1] : (left === 1 ? TITLES[right - 1] : TITLES[left - 1] + ' · ' + TITLES[right - 1]);
+        }
+        progress.textContent = label;
+        progressTitle.textContent = sub;
+        prev.disabled = state === 0;
+        next.disabled = state === SHEETS;
+        var current = null;
+        CHAPTERS.forEach(function (c) { if (state >= c[1]) current = c[0]; });
+        if (state === SHEETS) current = 'contact';
+        chapterLinks.forEach(function (a) { a.classList.toggle('is-current', a.getAttribute('href') === '#' + current); });
+        var id = null;
+        for (var key in IDS) { if (IDS[key] === state && id === null) id = key; }
+        if (history.replaceState) history.replaceState(null, '', id ? '#' + id : ' ');
+        if (state > 0) hint.classList.add('is-hidden');
+      }
+
+      function turn(sheet, flipped) {
+        sheet.classList.add('is-turning');
+        zOrder();
+        startCast();
+        busy++;
+        sheet.classList.toggle('is-flipped', flipped);
+        setTimeout(function () { sheet.classList.remove('is-turning'); zOrder(); busy--; }, 1300);
+      }
+
+      function goTo(target) {
+        target = Math.max(0, Math.min(SHEETS, target));
+        if (target === state) return;
+        if (single.matches) { strip.scrollTo({ left: pageForState(target) * strip.clientWidth, behavior: 'smooth' }); return; }
+        var i, delay = 0;
+        if (target > state) { for (i = state; i < target; i++) { (function (s) { setTimeout(function () { turn(s, true); }, delay); })(sheets[i]); delay += 140; } }
+        else { for (i = state - 1; i >= target; i--) { (function (s) { setTimeout(function () { turn(s, false); }, delay); })(sheets[i]); delay += 140; } }
+        state = target;
+        render();
+      }
+      function pageForState(s) { return s === 0 ? 0 : Math.min(PAGES - 1, 2 * s - 1); }
+      function stateForPage(p) { return p === 0 ? 0 : Math.ceil(p / 2); }
+
+      prev.addEventListener('click', function () { goTo(state - 1); });
+      next.addEventListener('click', function () { goTo(state + 1); });
+      chapterLinks.forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); goTo(IDS[a.getAttribute('href').slice(1)] || 0); });
+      });
+
+      // drag a page and it follows the pointer; let go and it settles. A tap turns it.
+      var drag = null, tapTimer = null;
+      function pw() { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pw')); }
+      book.addEventListener('pointerdown', function (e) {
+        if (single.matches || e.button || zoomed) return;
+        var r = book.getBoundingClientRect();
+        var right = e.clientX > r.left + r.width / 2;
+        var sheet = right ? (state < SHEETS ? sheets[state] : null) : (state > 0 ? sheets[state - 1] : null);
+        drag = { x: e.clientX, y: e.clientY, t: e.timeStamp, right: right, sheet: sheet, moving: false, a: right ? 0 : 180, lastX: e.clientX, lastT: e.timeStamp, v: 0 };
+        book.setPointerCapture(e.pointerId);
+      });
+      book.addEventListener('pointermove', function (e) {
+        if (!drag || !drag.sheet) return;
+        var dx = e.clientX - drag.x;
+        if (!drag.moving) {
+          if (Math.abs(dx) < 6) return;
+          drag.moving = true;
+          drag.sheet.classList.add('is-dragging', 'is-turning');
+          zOrder(); startCast();
+        }
+        var w = pw();
+        var x = (drag.right ? w : -w) + dx;              // where the free edge of the page is
+        var a = Math.acos(Math.max(-1, Math.min(1, x / w))) * 180 / Math.PI;
+        drag.a = a;
+        drag.sheet.style.setProperty('--a', a);
+        var dt = e.timeStamp - drag.lastT; if (dt > 0) drag.v = (e.clientX - drag.lastX) / dt;
+        drag.lastX = e.clientX; drag.lastT = e.timeStamp;
+      });
+      function endDrag(e) {
+        if (!drag) return;
+        var d = drag; drag = null;
+        if (!d.moving) {
+          var dx = e.clientX - d.x, dy = e.clientY - d.y;
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) {
+            clearTimeout(tapTimer);
+            tapTimer = setTimeout(function () { goTo(state + (d.right ? 1 : -1)); }, 230);   // a double-click zooms instead
+          }
+          return;
+        }
+        var s = d.sheet;
+        s.classList.remove('is-dragging');
+        void s.offsetWidth;                                // let the transition start from the dragged angle
+        s.style.removeProperty('--a');
+        var complete = d.right ? (d.a > 70 || d.v < -0.6) : (d.a < 110 || d.v > 0.6);
+        if (complete) {
+          s.classList.toggle('is-flipped', d.right);
+          state += d.right ? 1 : -1;
+          render();
+        }
+        setTimeout(function () { s.classList.remove('is-turning'); zOrder(); }, 1300);
+      }
+      book.addEventListener('pointerup', endDrag);
+      var zoomClickTimer = null;
+      book.addEventListener('click', function () {
+        if (!zoomed) return;
+        clearTimeout(zoomClickTimer);
+        zoomClickTimer = setTimeout(function () { if (zoomed) setZoom(false); }, 260);
+      });
+      book.addEventListener('dblclick', function () { clearTimeout(zoomClickTimer); clearTimeout(tapTimer); });
+      book.addEventListener('pointercancel', endDrag);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); goTo(state + 1); }
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goTo(state - 1); }
+        if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+        if (e.key === 'End') { e.preventDefault(); goTo(SHEETS); }
+      });
+
+      // read up close: zoom the spread and pan it with the pointer
+      var zoomer = document.getElementById('zoomer');
+      var zoomed = false, Z = 2.1, panRaf = null, panTo = null;
+      function pan(px, py) {
+        var r = stage.getBoundingClientRect();
+        var bw = pw() * 2 * Z, bh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ph')) * Z;
+        var fx = Math.max(-1, Math.min(1, ((px - r.left) / r.width - 0.5) * 2));
+        var fy = Math.max(-1, Math.min(1, ((py - r.top) / r.height - 0.5) * 2));
+        var sx = Math.max(0, (bw - r.width) / 2 + 24), sy = Math.max(0, (bh - r.height) / 2 + 24);
+        zoomer.style.setProperty('--zx', (-fx * sx / Z) + 'px');
+        zoomer.style.setProperty('--zy', (-fy * sy / Z) + 'px');
+      }
+      function setZoom(on, px, py) {
+        zoomed = on;
+        stage.classList.toggle('is-zoomed', on);
+        zoomer.classList.remove('is-panning');
+        if (on) { zoomer.style.setProperty('--z', Z); pan(px, py); setTimeout(function () { zoomer.classList.add('is-panning'); }, 700); }
+        else { zoomer.style.setProperty('--z', 1); zoomer.style.setProperty('--zx', '0px'); zoomer.style.setProperty('--zy', '0px'); }
+      }
+      book.addEventListener('dblclick', function (e) { e.preventDefault(); setZoom(!zoomed, e.clientX, e.clientY); });
+      stage.addEventListener('pointermove', function (e) {
+        if (!zoomed || drag) return;
+        panTo = [e.clientX, e.clientY];
+        if (panRaf === null) panRaf = requestAnimationFrame(function () { panRaf = null; if (panTo) pan(panTo[0], panTo[1]); });
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && zoomed) setZoom(false); });
+
+      // the mouse wheel turns one page at a time
+      var wheelAcc = 0, wheelLock = false;
+      stage.addEventListener('wheel', function (e) {
+        if (single.matches) return;
+        e.preventDefault();
+        if (wheelLock || zoomed) return;
+        wheelAcc += Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        if (Math.abs(wheelAcc) > 40) {
+          goTo(state + (wheelAcc > 0 ? 1 : -1));
+          wheelAcc = 0; wheelLock = true;
+          setTimeout(function () { wheelLock = false; }, 900);
+        }
+      }, { passive: false });
+
+      // phones: the strip keeps the bar in step
+      strip.addEventListener('scroll', function () {
+        var p = Math.round(strip.scrollLeft / strip.clientWidth);
+        var s = stateForPage(p);
+        if (s !== state) { state = s; render(); }
+      }, { passive: true });
+
+      // deep link
+      var hash = location.hash.replace('#', '');
+      if (hash && IDS[hash]) {
+        state = IDS[hash];
+        for (var j = 0; j < state; j++) sheets[j].classList.add('is-flipped');
+        if (single.matches) strip.scrollTo({ left: pageForState(state) * strip.clientWidth, behavior: 'auto' });
+      }
+      zOrder();
+      render();
+    })();
+  </script>
+  <script src="shop-pages.js"></script>
+  <script src="cart.js"></script>
+</body>
+</html>

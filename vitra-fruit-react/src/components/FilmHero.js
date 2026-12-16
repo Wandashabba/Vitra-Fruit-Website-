@@ -1,0 +1,74 @@
+import { useEffect, useRef } from 'react';
+
+const FILM_SRC = '/vitrafruits-hero-colour.mp4';
+const FILM_POSTER = '/images/hero-colour-poster.jpg';
+
+function FilmHero() {
+  const videoRef = useRef(null);
+
+  const handleShopClick = (event) => {
+    event.preventDefault();
+    const shopSection = document.querySelector('#shop');
+    if (shopSection && window.lenis) {
+      window.lenis.scrollTo(shopSection, { offset: -72 });
+      return;
+    }
+    if (shopSection) {
+      shopSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    window.location.hash = '#shop';
+  };
+
+  /* Honour reduced motion: leave the poster in place instead of looping film. */
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const apply = () => {
+      if (media.matches) {
+        video.pause();
+        video.removeAttribute('autoplay');
+      } else {
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      }
+    };
+    apply();
+    media.addEventListener('change', apply);
+    return () => media.removeEventListener('change', apply);
+  }, []);
+
+  return (
+    <section className="film-hero" id="home" aria-label="VitraFruits">
+      <div className="film-hero-frame">
+          <video
+            ref={videoRef}
+            className="film-hero-video"
+            src={FILM_SRC}
+            poster={FILM_POSTER}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            tabIndex={-1}
+          />
+          <div className="film-hero-shade" aria-hidden="true" />
+          <div className="film-hero-brand">
+            <h1 className="film-hero-word">VitraFruits</h1>
+            <p className="film-hero-sub">All natural dehydrated fruit</p>
+            <a href="#shop" className="film-hero-cta" onClick={handleShopClick}>
+              <span className="film-hero-cta-oval" aria-hidden="true">shop</span>
+              <span className="film-hero-cta-label">The full range</span>
+            </a>
+          </div>
+        </div>
+    </section>
+  );
+}
+
+export default FilmHero;
