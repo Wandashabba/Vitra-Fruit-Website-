@@ -1218,7 +1218,7 @@ textarea:focus-visible {
 
 .contact-gallery-item img {
   width: 100%;
-  aspect-ratio: 10 / 13;
+  height: clamp(180px, 18vw, 280px);
   object-fit: cover;
   object-position: center;
   display: block;
@@ -1240,15 +1240,17 @@ textarea:focus-visible {
   letter-spacing: 0.1em;
   font-size: 0.78rem;
   font-weight: 700;
-  padding: 12px 30px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  box-shadow: 0 10px 24px rgba(12, 18, 40, 0.3);
+  padding: 14px 32px;
+  border: 0;
+  box-shadow: 0 10px 22px rgba(192, 48, 48, 0.28);
   font-family: var(--font-body);
 }
 
-.btn-contact-page:hover {
-  background: #E88020;
-  transform: translate(-50%, calc(-50% - 4px)) scale(1.02);
+.btn-contact-page:hover,
+.btn-contact-page:focus-visible {
+  background: var(--palette-orange);
+  color: #fff;
+  transform: translate(-50%, calc(-50% - 3px)) scale(1.02);
   box-shadow: 0 16px 30px rgba(232, 128, 32, 0.4);
 }
 
