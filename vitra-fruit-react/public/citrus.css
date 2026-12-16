@@ -632,26 +632,6 @@
     .products-strip .wheel-card-lime .bottle-media {
       padding-bottom: 38px;
     }
-    .products-strip .product-card img {
-      --img-scale: 1;
-      --img-scale-hover: 1.04;
-      width: 100%;
-      height: 100%;
-      max-width: 220px;
-      max-height: 320px;
-      object-fit: contain;
-      object-position: center center;
-      padding: 0;
-      background: transparent;
-      border-radius: 0;
-      transform: scale(var(--img-scale));
-      transform-origin: bottom center;
-      margin-bottom: 0;
-      -webkit-mask-image: none;
-      mask-image: none;
-      filter: none;
-      transition: transform 0.2s ease;
-    }
     .products-strip .product-card:hover img,
     .products-strip .product-card:focus-within img {
       transform: scale(var(--img-scale-hover));
@@ -755,19 +735,6 @@
       }
       .products-strip .product-card {
         max-width: 85vw;
-      }
-      .products-strip .product-card img {
-        width: 100% !important;
-        height: auto !important;
-        max-width: none !important;
-        max-height: none !important;
-        object-fit: contain !important;
-        padding: 0;
-      }
-      .products-strip .slice-card-lime img {
-        width: 40% !important;
-        margin: 0 auto;
-        display: block;
       }
       .products-strip .bottle-media {
         height: auto;

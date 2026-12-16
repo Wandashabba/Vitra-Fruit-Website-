@@ -849,3 +849,170 @@
     transform: none;
   }
 }
+
+/* ===== Product cards on the category pages: the home page's Crowd Pleasers look ===== */
+.products-strip {
+  padding: clamp(40px, 5vw, 64px) 24px clamp(64px, 8vw, 96px);
+  background: #ffffff;
+}
+.products-strip .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+}
+.products-strip .product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 2.2vw, 32px);
+  align-items: start;
+  justify-content: stretch;
+}
+.products-strip .product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #1f2850;
+  transform: none;
+  transition: none;
+}
+.products-strip .product-card:hover {
+  transform: none;
+}
+.products-strip .bottle-media {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  margin: 0 0 14px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.products-strip .product-card img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  filter: none;
+  transform: none;
+  transform-origin: center;
+  animation: none;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+.products-strip .product-card:hover img,
+.products-strip .product-card:focus-within img {
+  transform: scale(1.04);
+  filter: none;
+  animation: none;
+}
+/* the whole card opens the product, like the home page cards */
+.products-strip .bottle-cta {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: transparent;
+  font-size: 0;
+  line-height: 0;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  backdrop-filter: none;
+  text-indent: -9999px;
+  overflow: hidden;
+}
+.products-strip .product-card:hover .bottle-cta,
+.products-strip .product-card:focus-within .bottle-cta,
+.products-strip .bottle-cta:hover {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  opacity: 1;
+}
+.products-strip .bottle-cta:focus-visible {
+  outline: 2px solid #E88020;
+  outline-offset: 2px;
+}
+.products-strip .bottle-meta {
+  margin: 0;
+  text-align: center;
+}
+.products-strip .bottle-name {
+  margin: 0 0 4px;
+  font-family: var(--font-body, 'Montserrat', sans-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #1f2850;
+  transition: color 0.3s ease;
+}
+.products-strip .product-card:hover .bottle-name {
+  color: #E88020;
+}
+.products-strip .bottle-from {
+  margin: 0;
+  font-family: var(--font-body, 'Montserrat', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #5b6283;
+}
+@media (max-width: 1099px) {
+  .products-strip .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .products-strip .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .products-strip .product-card {
+    max-width: none;
+  }
+  .products-strip .bottle-media {
+    height: auto;
+    padding: 0;
+    overflow: hidden;
+  }
+}
+@media (max-width: 520px) {
+  .products-strip {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .products-strip .product-grid {
+    gap: 18px 14px;
+  }
+}

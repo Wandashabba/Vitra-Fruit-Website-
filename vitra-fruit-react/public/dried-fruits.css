@@ -630,49 +630,11 @@
       background: transparent;
       border-radius: 0;
     }
-    .products-strip .product-card img {
-      --img-scale: 1;
-      --img-scale-hover: 1.04;
-      width: 100%;
-      height: 100%;
-      max-width: 220px;
-      max-height: 320px;
-      object-fit: contain;
-      object-position: center center;
-      padding: 0;
-      background: transparent;
-      border-radius: 0;
-      transform: scale(var(--img-scale));
-      transform-origin: bottom center;
-      margin-bottom: 0;
-      -webkit-mask-image: none;
-      mask-image: none;
-      filter: none;
-      transition: transform 0.2s ease;
-    }
     .products-strip .product-card:hover img,
     .products-strip .product-card:focus-within img {
       transform: scale(var(--img-scale-hover));
     }
     /* Uniform sizing for dehydrated fruit product images — match citrus */
-    .dried-product-img {
-      width: 75% !important;
-      height: 75% !important;
-      max-width: none !important;
-      max-height: none !important;
-      object-fit: contain !important;
-      object-position: center center !important;
-      display: block !important;
-      margin: auto auto 0 auto !important;
-      padding: 0 !important;
-      background: transparent !important;
-      border-radius: 0 !important;
-      transform-origin: bottom center;
-      -webkit-mask-image: none;
-      mask-image: none;
-      filter: none;
-      transition: transform 0.2s ease;
-    }
     .products-strip .bottle-cta {
       position: absolute;
       left: 50%;
