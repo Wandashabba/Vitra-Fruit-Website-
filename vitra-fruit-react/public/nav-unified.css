@@ -1464,6 +1464,7 @@ body .place-order,
 body .btn-gold,
 body .catalog-open,
 body #submitBtn,
+body .category-hero-cta,
 body .btn-contact-page,
 body .site-contact .btn-contact-page {
   display: inline-flex;
@@ -1498,6 +1499,7 @@ body .place-order:hover:not(:disabled), body .place-order:focus-visible:not(:dis
 body .btn-gold:hover, body .btn-gold:focus-visible,
 body .catalog-open:hover, body .catalog-open:focus-visible,
 body #submitBtn:hover, body #submitBtn:focus-visible,
+body .category-hero-cta:hover, body .category-hero-cta:focus-visible,
 body .btn-contact-page:hover, body .btn-contact-page:focus-visible,
 body .site-contact .btn-contact-page:hover, body .site-contact .btn-contact-page:focus-visible {
   background: #ffffff;
@@ -1571,4 +1573,58 @@ body a.back:hover, body a.back:focus-visible {
     padding: 0 26px;
     font-size: 1.1rem;
   }
+}
+
+/* ------------------------------------------------------------------
+   Category hero, clean: the original layout (kicker, big title, the
+   spinning product video bleeding to the right edge) on a white
+   backdrop, with a giant cream ghost word behind the title. The
+   videos are re-processed onto pure white and blended with multiply,
+   so no video edge ever shows.
+   ------------------------------------------------------------------ */
+body .category-hero {
+  --citrus-hero-bg: #ffffff;
+  position: relative;
+  background: #ffffff;
+  background-image: none;
+  overflow: hidden;
+}
+body .category-hero::before,
+body .category-hero::after { content: none; }
+body .category-hero .container { position: relative; }
+body .category-hero .category-hero-ghost {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display, 'Playfair Display', serif);
+  font-weight: 700;
+  font-size: clamp(5.5rem, 21vw, 19rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #F5F0E8;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+body .category-hero .category-hero-kicker { color: #C03030; }
+body .category-hero .category-hero-title { color: #111111; }
+body .category-hero .category-hero-media { background: transparent; }
+body .category-hero .category-hero-video,
+body .category-hero .category-hero-img {
+  object-fit: contain;
+  object-position: 50% 50%;
+  background: transparent;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+@media (max-width: 820px) {
+  body .category-hero .category-hero-ghost {
+    font-size: clamp(5rem, 30vw, 9rem);
+    top: calc(var(--nav-h, 130px) + 12px);
+    transform: translate(-50%, 0);
+  }
+  body .category-hero .category-hero-video { transform: none; }
 }

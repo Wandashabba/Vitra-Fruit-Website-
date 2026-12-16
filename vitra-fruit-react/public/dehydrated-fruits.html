@@ -38,7 +38,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" /></noscript>
   <link rel="stylesheet" href="shop-products.css" />
   <link rel="stylesheet" href="dried-fruits.css" />
-  <link rel="stylesheet" href="nav-unified.css?v=20261216e" />
+  <link rel="stylesheet" href="nav-unified.css?v=20261216h" />
   <style>
     .category-hero-kicker {
       color: var(--brand-secondary);
@@ -174,6 +174,7 @@
   </div>
 
   <section class="category-hero" aria-label="Dehydrated fruits category hero">
+    <div class="category-hero-ghost" aria-hidden="true">Dehydrated</div>
     <div class="container">
       <div class="category-hero-inner">
         <div class="category-hero-copy">
@@ -181,21 +182,13 @@
           <h1 class="category-hero-title">Dehydrated Fruits</h1>
         </div>
         <div class="category-hero-media" aria-hidden="true">
-          <video
-            class="category-hero-video"
-            src="/images/Driedfruitherovid.mov"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="metadata"
-          ></video>
+          <video class="category-hero-video" autoplay muted loop playsinline preload="metadata" poster="/images/hero/dehydrated-spin.webp" width="720" height="720"><source src="/images/hero/dehydrated-spin.mp4" type="video/mp4" /><img class="category-hero-img" src="/images/hero/dehydrated-spin.webp" alt="" width="720" height="720" /></video>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="products-strip">
+  <section class="products-strip" id="products">
     <div class="container">
       <div class="products-toolbar" aria-label="Product filters and sorting">
         <div class="products-toolbar-group">
