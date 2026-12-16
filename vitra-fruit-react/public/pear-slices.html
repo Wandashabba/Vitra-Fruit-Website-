@@ -127,14 +127,18 @@
     .cart-toast { position: fixed; top: 100px; left: 50%; transform: translateX(-50%); background: #b9f0d0; padding: 18px 30px; border-radius: 15px; font-weight: 700; box-shadow: 0 20px 40px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 15px; z-index: 3000; opacity: 0; visibility: hidden; transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1); }
     .cart-toast.is-visible { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(10px); }
     .cart-toast-icon { width: 24px; height: 24px; background: #0f2e20; color: #b9f0d0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; }
-  </style>
+      /* Takealot studio photo: white-backed square, shown as a soft card */
+    .product-media { background: transparent; padding: 0; }
+    .product-shell .product-media img { width: 100%; max-width: 540px; height: auto; filter: none; border-radius: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.08); }
+    .product-media-bg { display: none; }
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Product",
   "name": "Dehydrated Pear Slices",
   "description": "Delicate dehydrated pear slices, lightly sweet with a natural honey note.",
-  "image": "https://www.vitrafruits.co.za/images/PearSlices.webp",
+  "image": "https://www.vitrafruits.co.za/images/takealot/pear-slices.webp",
   "brand": {
     "@type": "Brand",
     "name": "VitraFruits"
@@ -198,7 +202,7 @@
       <div class="product-shell">
         <div class="product-media">
           <div class="product-media-bg"></div>
-          <img src="/images/Pear.png" alt="Dehydrated Pear Slices" />
+          <img src="/images/takealot/pear-slices.webp" alt="Dehydrated Pear Slices" width="1600" height="1600" fetchpriority="high" decoding="async" />
         </div>
         <div class="product-info">
           <h1>Dehydrated Pear Slices</h1>
@@ -329,7 +333,7 @@
       function addItemToCartUnchecked(item) { const cart = loadCart(); const existing = cart.find((it) => it.id === item.id); if (existing) { existing.quantity = (existing.quantity || 0) + item.quantity; } else { cart.push(item); } saveCart(cart); }
       addToCartBtn?.addEventListener('click', () => {
         const qty = Math.max(1, parseInt(qtyInput?.value || '1', 10)); const size = sizeSelect?.value || '100g'; const price = updatePrice();
-        if (!addItemToCart({ id: `dehydrated-pear-slices__${size}`, name: 'Dehydrated Pear Slices', price, size, image: '/images/Pear.png', quantity: qty })) return;
+        if (!addItemToCart({ id: `dehydrated-pear-slices__${size}`, name: 'Dehydrated Pear Slices', price, size, image: '/images/takealot/pear-slices.webp', quantity: qty })) return;
         if (toastText) { toastText.textContent = 'Dehydrated Pear Slices added to cart'; }
         toast.classList.add('is-visible'); setTimeout(() => toast.classList.remove('is-visible'), 3000);
       });
