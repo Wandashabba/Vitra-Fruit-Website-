@@ -375,7 +375,26 @@
     }
 
     /* Smooth visual transitions between stacked sections */
-    :where(.products-strip, .contact,    :where(.products-strip, .contact,    :where(.products-strip, .contact,
+    :where(.products-strip) {
+      position: relative;
+      isolation: isolate;
+    }
+    :where(.products-strip)::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -26px;
+      height: 26px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--section-bg, #ffffff));
+      pointer-events: none;
+      z-index: 0;
+    }
+    :where(.products-strip) > * {
+      position: relative;
+      z-index: 1;
+    }
+
     .category-hero {
       --citrus-hero-h: clamp(340px, 35vw, 480px);
       --citrus-hero-bg: #e9e9e5;
