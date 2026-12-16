@@ -2988,6 +2988,13 @@ textarea:focus-visible {
     min-height: 520px;
   }
 
+  /* phones: the shop button sits straight */
+  .film-hero-cta-oval,
+  .film-hero-cta:hover .film-hero-cta-oval,
+  .film-hero-cta:focus-visible .film-hero-cta-oval {
+    transform: none;
+  }
+
 
   .film-hero-sub {
     letter-spacing: 0.24em;
