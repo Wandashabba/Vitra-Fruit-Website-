@@ -42,16 +42,9 @@
 
     /* Header */
     .cart-header { margin-bottom: 44px; position: relative; padding-right: 64px; }
-    .cart-kicker {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.22em;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
     .cart-title {
       font-family: var(--font-display);
+      font-variant-numeric: lining-nums;
       font-size: clamp(2.6rem, 5.2vw, 4.2rem);
       font-weight: 600;
       line-height: 0.98;
@@ -220,7 +213,7 @@
     }
     .totals-row > span:last-child { text-align: right; font-weight: 600; color: var(--text-main); }
     .total-row { margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(17, 17, 17, 0.12); align-items: baseline; }
-    .total-row > span:last-child { font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; letter-spacing: -0.01em; }
+    .total-row > span:last-child { font-family: var(--font-body); font-weight: 700; font-size: 1.45rem; letter-spacing: 0; font-variant-numeric: lining-nums tabular-nums; }
     .vat-row { margin-top: 18px; padding: 14px 0 0; border-top: 1px dashed rgba(17, 17, 17, 0.16); align-items: center; }
     .vat-row > span:last-child { font-size: 0.9rem; }
 
@@ -395,9 +388,8 @@
   <main class="cart-page">
     <div class="container">
       <div class="cart-header">
-        <p class="cart-kicker">Your cart</p>
         <h1 class="cart-title">Cart (<span data-cart-bag-count>0</span>)</h1>
-        <p class="cart-subtitle">Review items, adjust quantities, and proceed to checkout when you're ready.</p>
+        <p class="cart-subtitle">Review items, adjust quantities, and proceed to checkout when ready.</p>
         <button class="cart-close" type="button" data-cart-close aria-label="Close cart">×</button>
       </div>
 
@@ -428,7 +420,7 @@
         </div>
 
         <aside class="cart-summary">
-          <h2>Basket totals</h2>
+          <h2>Cart total</h2>
           <div class="totals-row">
             <span>Subtotal</span>
             <span data-cart-subtotal>R0.00 (incl. VAT)</span>
@@ -439,7 +431,7 @@
           </div>
 
           <div class="totals-row vat-row">
-            <span class="vat-label">VAT RATE</span>
+            <span class="vat-label">VAT %</span>
             <span>15%</span>
           </div>
 
