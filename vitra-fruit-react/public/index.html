@@ -23,6 +23,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png" />
     <link rel="manifest" href="%PUBLIC_URL%/site.webmanifest" />
 
+    <!-- Hero poster: start it before the app bundle runs (it is the LCP image on phones) -->
+    <link rel="preload" as="image" href="/images/hero-poster-portrait.webp" type="image/webp" media="(max-aspect-ratio: 3/4)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/hero-poster-wide.webp" type="image/webp" media="not all and (max-aspect-ratio: 3/4)" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
