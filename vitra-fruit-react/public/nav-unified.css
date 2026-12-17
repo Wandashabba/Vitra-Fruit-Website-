@@ -1711,3 +1711,176 @@ body {
   --font-display: 'Playfair Display', Georgia, serif;
   --font-body: 'Montserrat', 'Segoe UI', sans-serif;
 }
+
+/* ===== Phone menu: a photo row for every collection (home page and every static page) ===== */
+.mobile-nav {
+  padding: 12px 10px 14px;
+  border-radius: 22px;
+  background: #F5F0E8;
+  overscroll-behavior: contain;
+}
+.menu-kicker {
+  margin: 2px 6px 10px;
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #C03030;
+}
+.menu-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.menu-rows > li {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.25, 1);
+  transition-delay: 0s;
+}
+.mobile-nav.is-open .menu-rows > li {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i, 0) * 55ms + 60ms);
+}
+.menu-row {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: clamp(58px, 7.6svh, 72px);
+  padding: 0 10px 0 16px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #3a2a1f;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 12px 24px -16px rgba(40, 24, 10, 0.6);
+  -webkit-tap-highlight-color: transparent;
+}
+/* the photo only loads once the menu has been opened */
+.menu-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-size: cover;
+  background-position: var(--pos, center);
+  transform: scale(1.08);
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+.mobile-nav.is-open .menu-row::before {
+  background-image: var(--img);
+  transform: scale(1);
+}
+.menu-row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(24, 15, 8, 0.8) 0%, rgba(24, 15, 8, 0.52) 36%, rgba(24, 15, 8, 0.08) 66%, rgba(24, 15, 8, 0.3) 100%);
+}
+.menu-row-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.menu-row-label {
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 4.7vw, 1.35rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+.menu-row-sub {
+  font-family: var(--font-body);
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.84);
+}
+.menu-row-go {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.menu-row-go svg {
+  width: 13px;
+  height: 13px;
+}
+.menu-row.is-current .menu-row-go {
+  background: #C03030;
+  border-color: #C03030;
+}
+.menu-row:active .menu-row-go {
+  transform: translateX(3px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .menu-row:hover::before { transform: scale(1.05); }
+  .menu-row:hover .menu-row-go { background: #fff; border-color: #fff; color: #C03030; transform: translateX(3px); }
+}
+.menu-row:focus-visible {
+  outline: 2px solid #C03030;
+  outline-offset: 3px;
+}
+.menu-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.menu-links a {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 17, 17, 0.14);
+  background: rgba(255, 255, 255, 0.65);
+  font-family: var(--font-body);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #111;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.menu-links a[aria-current="page"],
+.menu-links a:focus-visible {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-rows > li,
+  .mobile-nav.is-open .menu-rows > li { opacity: 1; transform: none; transition: none; }
+  .menu-row::before { transform: none; transition: none; }
+}
+/* keep the floating chat buttons out of the way while the menu is open */
+body:has(.mobile-nav.is-open) .wa-float,
+body:has(.mobile-nav.is-open) .chatbot-fab {
+  opacity: 0;
+  pointer-events: none;
+}
