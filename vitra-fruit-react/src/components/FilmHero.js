@@ -59,7 +59,7 @@ function FilmHero() {
           />
           <div className="film-hero-shade" aria-hidden="true" />
           <div className="film-hero-brand">
-            <h1 className="film-hero-word">VitraFruits</h1>
+            <h1 className="film-hero-word film-hero-word--hidden">VitraFruits</h1>
             <p className="film-hero-sub">All natural dehydrated fruit</p>
             <a href="#shop" className="film-hero-cta" onClick={handleShopClick}>
               <span className="film-hero-cta-oval">Shop now</span>

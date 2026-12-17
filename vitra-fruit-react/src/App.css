@@ -2814,7 +2814,7 @@ textarea:focus-visible {
   pointer-events: none;
 }
 
-/* Quiet row at the foot of the film: wordmark left, shop right */
+/* Subline and shop button in the middle of the film */
 
 .film-hero-brand {
   position: absolute;
@@ -2825,9 +2825,22 @@ textarea:focus-visible {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: calc(var(--nav-h, 130px) * 0.4) 24px 64px;
+  padding: 24px;
   box-sizing: border-box;
   pointer-events: none;
+}
+
+/* Wordmark kept for search engines and screen readers, not shown on the film */
+.film-hero-word--hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .film-hero-word {
@@ -2842,7 +2855,7 @@ textarea:focus-visible {
 }
 
 .film-hero-sub {
-  margin: 1rem 0 0;
+  margin: 0;
   font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 700;
@@ -3815,11 +3828,10 @@ html.lenis body {
 
 /* ===== Phone layout for the home page (desktop untouched) ===== */
 @media (max-width: 768px) {
-  /* the wordmark, line and shop oval sit in the true middle of the film */
+  /* the subline and shop oval sit in the true middle of the film;
+     on phones the film runs up under the nav, so offset by it */
   .film-hero-brand {
-    /* the top of the film sits under the nav, so centre on the part you can see */
     padding: calc(var(--nav-h, 130px) + 24px) 24px 24px;
-    justify-content: center;
   }
   .film-hero-cta {
     margin-top: 24px;
