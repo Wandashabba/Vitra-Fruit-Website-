@@ -185,6 +185,11 @@
     return next;
   }
 
+  // One cart line per product AND size: 100g and 1kg of the same product are separate lines.
+  function lineKey(item) {
+    return String(item.id || '') + '|' + String(item.size || '');
+  }
+
   function normalizeCart(items) {
     return migrateImages(Array.isArray(items) ? items : []).map(normalizeItemPrice);
   }
@@ -340,7 +345,7 @@
     quantity = Math.min(room, quantity || 1);
     const limit = Math.max(1, Math.min(DEFAULT_MAX_QTY, maxQty || DEFAULT_MAX_QTY));
     const qty = Math.max(1, Math.min(limit, quantity || 1));
-    const existing = cart.find((item) => item.id === id);
+    const existing = cart.find((item) => item.id === id && (item.size || '') === (size || ''));
     if (existing) {
       const itemLimit = Math.max(1, Math.min(DEFAULT_MAX_QTY, existing.maxQty || limit));
       existing.quantity = Math.min(itemLimit, (existing.quantity || 0) + qty);
@@ -430,7 +435,7 @@
         const row = document.createElement('tr');
         row.innerHTML = `
           <td class="cart-cell cart-cell-remove">
-            <button class="cart-remove" type="button" data-remove="${item.id}" aria-label="Remove item">
+            <button class="cart-remove" type="button" data-remove="${lineKey(item)}" aria-label="Remove item">
               <svg class="cart-remove-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 6h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
                 <path d="M8 6V4h8v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -448,9 +453,9 @@
           <td class="cart-cell cart-cell-price" data-label="Price">${formatPrice(item.price)}</td>
           <td class="cart-cell cart-cell-qty" data-label="Quantity">
             <div class="cart-qty-stepper" role="group" aria-label="Quantity controls">
-              <button class="cart-qty-btn" type="button" data-qty-step="-1" data-qty-target="${item.id}" aria-label="Decrease quantity" ${canDecrement ? '' : 'disabled'}>-</button>
-              <input class="cart-qty" type="number" min="1" max="${itemLimit}" value="${item.quantity}" data-qty="${item.id}" aria-label="Quantity" />
-              <button class="cart-qty-btn" type="button" data-qty-step="1" data-qty-target="${item.id}" aria-label="Increase quantity" ${canIncrement ? '' : 'disabled'}>+</button>
+              <button class="cart-qty-btn" type="button" data-qty-step="-1" data-qty-target="${lineKey(item)}" aria-label="Decrease quantity" ${canDecrement ? '' : 'disabled'}>-</button>
+              <input class="cart-qty" type="number" min="1" max="${itemLimit}" value="${item.quantity}" data-qty="${lineKey(item)}" aria-label="Quantity" />
+              <button class="cart-qty-btn" type="button" data-qty-step="1" data-qty-target="${lineKey(item)}" aria-label="Increase quantity" ${canIncrement ? '' : 'disabled'}>+</button>
             </div>
           </td>
           <td class="cart-cell cart-cell-subtotal" data-label="Subtotal">${formatPrice(item.price * item.quantity)}<small>incl. VAT</small></td>
@@ -496,7 +501,7 @@
       if (removeBtn) {
         const removeId = removeBtn.getAttribute('data-remove');
         if (!removeId) return;
-        const cart = loadCart().filter((item) => item.id !== removeId);
+        const cart = loadCart().filter((item) => lineKey(item) !== removeId);
         saveCart(cart);
         render();
         return;
@@ -510,7 +515,7 @@
       if (!itemId || !Number.isFinite(stepValue) || stepValue === 0) return;
 
       const cart = loadCart();
-      const item = cart.find((entry) => entry.id === itemId);
+      const item = cart.find((entry) => lineKey(entry) === itemId);
       if (!item) return;
 
       const limit = Math.max(1, Math.min(DEFAULT_MAX_QTY, item.maxQty || DEFAULT_MAX_QTY,
@@ -527,7 +532,7 @@
       const itemId = target.getAttribute('data-qty');
       if (!itemId) return;
       const cart = loadCart();
-      const item = cart.find((entry) => entry.id === itemId);
+      const item = cart.find((entry) => lineKey(entry) === itemId);
       const limit = item
         ? Math.max(1, Math.min(DEFAULT_MAX_QTY, item.maxQty || DEFAULT_MAX_QTY,
           (item.quantity || 1) + Math.max(0, MAX_ORDER_ITEMS - countItems(cart))))
