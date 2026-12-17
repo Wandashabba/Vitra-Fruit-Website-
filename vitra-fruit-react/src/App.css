@@ -3194,16 +3194,6 @@ textarea:focus-visible {
   text-wrap: balance;
 }
 
-.ship-band-sub {
-  margin: 16px 0 0;
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.92);
-}
-
 
 
 /* ── Our story ── */
