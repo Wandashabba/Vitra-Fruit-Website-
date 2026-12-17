@@ -45,7 +45,7 @@
       ]
     },
     {
-      "source": "/(.*)\\.(css|js)",
+      "source": "/((?!static/).*)\\.(css|js)",
       "headers": [
         {
           "key": "Cache-Control",

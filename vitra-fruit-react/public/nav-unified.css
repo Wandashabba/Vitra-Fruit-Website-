@@ -1637,6 +1637,16 @@ body .category-hero .category-hero-video {
    hardware overlay, whose own colour conversion showed the white
    background as a grey box (screenshots never showed it). */
 body .category-hero .category-hero-video.is-playing { opacity: 0.999; }
+/* The clips are square. Size the video box to the footage (contain leaves the
+   rest transparent anyway) so Chrome doesn't count it as a bigger paint than
+   the poster when it fades in, which pushed LCP from ~1.6 s to 3-5 s on phones. */
+body .category-hero .category-hero-video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
 /* Soft left/right edges, so the ghost word fades into the white of the
    footage instead of stopping at a hard box edge. Products sit within
    18-85% of the width in every clip. */

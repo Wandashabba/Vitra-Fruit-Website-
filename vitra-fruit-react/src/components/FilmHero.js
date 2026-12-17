@@ -1,7 +1,15 @@
 import { useEffect, useRef } from 'react';
 
 const FILM_SRC = '/vitrafruits-hero-colour.mp4';
-const FILM_POSTER = '/images/hero-colour-poster.jpg';
+/* Posters match the two preloads in public/index.html. The film is cropped to the
+   centre (object-fit: cover), so tall screens get a centre-cropped portrait poster. */
+const PORTRAIT_QUERY = '(max-aspect-ratio: 3/4)';
+const POSTER_PORTRAIT = '/images/hero-poster-portrait.webp';
+const POSTER_WIDE = '/images/hero-poster-wide.webp';
+const FILM_POSTER =
+  typeof window !== 'undefined' && window.matchMedia && window.matchMedia(PORTRAIT_QUERY).matches
+    ? POSTER_PORTRAIT
+    : POSTER_WIDE;
 
 function FilmHero() {
   const videoRef = useRef(null);
