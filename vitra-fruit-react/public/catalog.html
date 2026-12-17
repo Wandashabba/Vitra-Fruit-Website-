@@ -71,7 +71,7 @@
     .stage.is-zoomed .stage-hint { opacity: 0; }
 
     /* ── the book ── */
-    @property --a { syntax: '<number>'; inherits: false; initial-value: 0; }
+    @property --a { syntax: '<number>'; inherits: true; initial-value: 0; }
     .flipbook {
       position: relative; width: calc(var(--pw) * 2); height: var(--ph);
       perspective: 2400px; perspective-origin: 50% 45%;
@@ -115,6 +115,7 @@
     .face-front { border-radius: 0 3px 3px 0; }
     .face-back { transform: rotateY(180deg); border-radius: 3px 0 0 3px; }
     /* gutter shading on the inner pages */
+    .face::after { z-index: 1; }
     .face-front::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.18) 0, rgba(0,0,0,.06) 3%, rgba(0,0,0,0) 10%); }
     .face-back::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(270deg, rgba(0,0,0,.18) 0, rgba(0,0,0,.06) 3%, rgba(0,0,0,0) 10%); }
     /* light across a turning page: the face darkens as it lifts, then catches the light as it lands */
@@ -133,6 +134,24 @@
     .back-label { width: 56%; padding: calc(var(--pw) * .05) calc(var(--pw) * .04); background: #eae7e6; display: flex; flex-direction: column; align-items: center; gap: calc(var(--pw) * .035); }
     .back-label img { position: static; width: 62%; height: auto; object-fit: contain; }
     .back-site { font-size: calc(var(--pw) * .028); letter-spacing: .14em; color: var(--navy); }
+
+    /* ── live pages laid over the book: the founder inside the cover, her story on page 3 ── */
+    .pg { position: absolute; inset: 0; z-index: 1; container-type: inline-size; --u: calc(100cqw / 1326); pointer-events: none; }
+    /* the cover board is a touch larger than a page: keep the photo to page size so only the board shows at the edges */
+    .sheet-cover .face-back .pg { inset: 1.36% 0 1.36% 1.19%; }
+    .pg-founder { position: absolute; inset: 0; background: #b9b9b9; overflow: hidden; }
+    .face .pg-founder > img, .strip .pg-founder > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; max-width: none; max-height: none; box-shadow: none; border-radius: 0; }
+    .pg-caption { position: absolute; left: 0; right: 0; top: calc(var(--u) * 70); z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .pg-kicker { font-family: var(--font-body); font-size: calc(var(--u) * 20); font-weight: 700; letter-spacing: .34em; text-transform: uppercase; color: rgba(31,40,80,.72); }
+    .pg-name { margin-top: calc(var(--u) * 14); font-family: var(--font-display); font-style: italic; font-size: calc(var(--u) * 66); line-height: 1.05; color: var(--navy); }
+    .pg-story { position: absolute; left: calc(var(--u) * 576); right: 0; top: calc(var(--u) * 560); bottom: calc(var(--u) * 190); background: #fff; padding: 0 calc(var(--u) * 52) 0 calc(var(--u) * 30); display: flex; flex-direction: column; }
+    .pg-quote { font-family: var(--font-display); font-style: italic; font-size: calc(var(--u) * 46); line-height: 1.28; color: #141414; }
+    .pg-bio { margin-top: calc(var(--u) * 44); font-family: var(--font-body); font-size: calc(var(--u) * 29); line-height: 1.6; color: #222; }
+    .pg-bio + .pg-bio { margin-top: calc(var(--u) * 26); }
+    .pg-sign { margin-top: auto; display: flex; align-items: center; gap: calc(var(--u) * 20); }
+    .pg-sign::before { content: ""; width: calc(var(--u) * 52); height: calc(var(--u) * 3); background: var(--red); }
+    .pg-sign span { font-family: var(--font-display); font-style: italic; font-size: calc(var(--u) * 36); color: var(--navy); }
+    .pg-sign small { font-family: var(--font-body); font-size: calc(var(--u) * 20); font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-left: calc(var(--u) * 4); }
 
     /* ── single page strip for small screens ── */
     .strip { display: none; }
@@ -160,8 +179,9 @@
       .stage { display: block; background: #fff; }
       .strip { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
       .strip::-webkit-scrollbar { display: none; }
-      .strip-page { flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; display: flex; align-items: center; justify-content: center; padding: 16px; }
-      .strip-page img { width: auto; height: auto; max-width: 100%; max-height: 100%; aspect-ratio: 612 / 792; object-fit: contain; background: #fff; box-shadow: 0 18px 40px rgba(31,40,80,.22), 0 0 0 1px rgba(31,40,80,.08); border-radius: 3px; }
+      .strip-page { flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; display: flex; align-items: center; justify-content: center; padding: 16px; container-type: size; }
+      .strip-sheet { position: relative; width: min(100cqw, 100cqh * 612 / 792); aspect-ratio: 612 / 792; overflow: hidden; background: #fff; box-shadow: 0 18px 40px rgba(31,40,80,.22), 0 0 0 1px rgba(31,40,80,.08); border-radius: 3px; }
+      .strip-sheet > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
       .bar-chapters { display: none; }
       .bar-home { padding: 0 12px 0 10px; }
     }
@@ -363,6 +383,15 @@
       var sheets = [];
 
       function src(n) { return '/images/catalog/pdf-p' + (n < 10 ? '0' : '') + n + '.webp'; }
+      var FOUNDER = '<div class="pg"><div class="pg-founder">' +
+        '<img src="/images/about-us-image-1200.webp" alt="Mary Mahuma, founder of VitraFruits, holding grapefruit and orange powder" decoding="async" />' +
+        '<div class="pg-caption"><p class="pg-kicker">Meet our founder</p><p class="pg-name">Mary Mahuma</p></div></div></div>';
+      var STORY = '<div class="pg"><div class="pg-story">' +
+        '<p class="pg-quote">\u201cPreserving flavour is how we honour the land, the labour, and the families behind every harvest.\u201d</p>' +
+        '<p class="pg-bio">A proudly South African, black female-owned business founded in Cape Town with roots in Pretoria. We dehydrate premium fruit and vegetables into slices, wheels and powders that keep flavour and value.</p>' +
+        '<p class="pg-bio">Our purpose is simple: reduce food waste through sustainable preservation, with no preservatives and no added sugar.</p>' +
+        '<p class="pg-sign"><span>Mary Mahuma</span><small>Founder</small></p></div></div>';
+      function addLive(el, html) { el.insertAdjacentHTML('beforeend', html); }
       function pad(n) { return (n < 10 ? '0' : '') + n; }
 
       // build the sheets: sheet k shows page 2k on its front and page 2k+1 on its back
@@ -378,7 +407,9 @@
         if (k > 0 && bp <= PAGES) {
           var bi = document.createElement('img'); bi.src = src(bp); bi.alt = 'Catalogue page ' + bp + ': ' + TITLES[bp - 1]; bi.decoding = 'async';
           back.appendChild(bi);
+          if (bp === 3) addLive(back, STORY);
         }
+        if (k === 0) addLive(back, FOUNDER);   // inside the front cover, facing the contents
         if (k === SHEETS - 1) {
           back.innerHTML = '<span class="back-label"><img src="/images/catalog/wordmark.webp" alt="Vitra Fruits" decoding="async" /><span class="back-site">www.vitrafruits.co.za</span></span>';
         }
@@ -387,10 +418,20 @@
         sheets.push(s);
       }
       // the single page strip for phones
-      for (var p = 1; p <= PAGES; p++) {
+      function stripPage(fill) {
         var sp = document.createElement('div'); sp.className = 'strip-page';
-        var img = document.createElement('img'); img.src = src(p); img.alt = 'Catalogue page ' + p + ': ' + TITLES[p - 1]; img.decoding = 'async'; if (p > 2) img.loading = 'lazy';
-        sp.appendChild(img); strip.appendChild(sp);
+        var sh = document.createElement('div'); sh.className = 'strip-sheet';
+        fill(sh); sp.appendChild(sh); strip.appendChild(sp);
+      }
+      for (var p = 1; p <= PAGES; p++) {
+        (function (p) {
+          stripPage(function (sh) {
+            var img = document.createElement('img'); img.src = src(p); img.alt = 'Catalogue page ' + p + ': ' + TITLES[p - 1]; img.decoding = 'async'; if (p > 2) img.loading = 'lazy';
+            sh.appendChild(img);
+            if (p === 3) addLive(sh, STORY);
+          });
+        })(p);
+        if (p === 1) stripPage(function (sh) { addLive(sh, FOUNDER); });   // the inside cover sits between the cover and the contents
       }
 
       function fitNav() {
@@ -426,7 +467,7 @@
         else {
           var left = 2 * state - 1, right = 2 * state;
           label = left === 1 ? 'Page ' + pad(right) : 'Pages ' + pad(left) + ' – ' + pad(right);
-          sub = TITLES[right - 1] === TITLES[left - 1] ? TITLES[right - 1] : (left === 1 ? TITLES[right - 1] : TITLES[left - 1] + ' · ' + TITLES[right - 1]);
+          sub = TITLES[right - 1] === TITLES[left - 1] ? TITLES[right - 1] : (left === 1 ? 'Our founder · ' + TITLES[right - 1] : TITLES[left - 1] + ' · ' + TITLES[right - 1]);
         }
         progress.textContent = label;
         progressTitle.textContent = sub;
@@ -461,7 +502,7 @@
         state = target;
         render();
       }
-      function pageForState(s) { return s === 0 ? 0 : Math.min(PAGES - 1, 2 * s - 1); }
+      function pageForState(s) { return s === 0 ? 0 : Math.min(PAGES, 2 * s - 1); }
       function stateForPage(p) { return p === 0 ? 0 : Math.ceil(p / 2); }
 
       prev.addEventListener('click', function () { goTo(state - 1); });
