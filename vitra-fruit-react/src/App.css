@@ -2888,14 +2888,6 @@ textarea:focus-visible {
   transition: background-color 0.35s ease, color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
 }
 
-.film-hero-cta-label {
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
 .film-hero-cta:hover .film-hero-cta-oval,
 .film-hero-cta:focus-visible .film-hero-cta-oval {
   background: #ffffff;
@@ -3200,16 +3192,6 @@ textarea:focus-visible {
   line-height: 1.1;
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
   text-wrap: balance;
-}
-
-.ship-band-sub {
-  margin: 16px 0 0;
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.92);
 }
 
 
@@ -3699,25 +3681,6 @@ textarea:focus-visible {
   color: #fff;
   transform: translateY(-3px) scale(1.02);
   box-shadow: 0 16px 30px rgba(232, 128, 32, 0.4);
-}
-
-.catalog-download {
-  padding-bottom: 3px;
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: #1f2850;
-  border-bottom: 1px solid #1f2850;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.catalog-download:hover,
-.catalog-download:focus-visible {
-  color: var(--palette-red);
-  border-color: var(--palette-red);
 }
 
 /* what is inside */
