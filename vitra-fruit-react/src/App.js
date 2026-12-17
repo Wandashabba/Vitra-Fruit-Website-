@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import './App.css';
 import Navbar from './components/Navbar';
 import FilmHero from './components/FilmHero';
@@ -6,9 +6,12 @@ import Products from './components/Products';
 import Contact from './components/Contact';
 import PaymentRow from './components/PaymentRow';
 import CatalogTeaser from './components/CatalogTeaser';
-import ScrollEffects from './components/ScrollEffects';
 import Footer from './components/Footer';
 import Chatbot from './components/Chatbot';
+
+// GSAP + Lenis (~49 KB gzip) drive only below-the-hero effects, so they load in
+// their own chunk after the first paint instead of delaying it.
+const ScrollEffects = lazy(() => import('./components/ScrollEffects'));
 
 
 function App() {
@@ -72,7 +75,9 @@ function App() {
   return (
     <div className="App">
       <a className="skip-link" href="#main-content">Skip to main content</a>
-      <ScrollEffects />
+      <Suspense fallback={null}>
+        <ScrollEffects />
+      </Suspense>
       <Navbar cartCount={cartCount} />
       <main id="main-content">
         <FilmHero />
