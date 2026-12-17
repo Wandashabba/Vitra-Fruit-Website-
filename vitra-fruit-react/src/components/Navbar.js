@@ -324,7 +324,7 @@ function Navbar({ cartCount = 0 }) {
       id="wrapper-navbar"
       className={[
         !isVisible && !isOpen ? "is-hidden" : "",
-        isOverFilm && !isOpen && !isSearchOpen ? "is-over-film" : ""
+        isOverFilm && !isSearchOpen ? "is-over-film" : ""
       ].join(" ").trim()}
     >
       <nav ref={navbarRef} className="navbar" aria-label="Main Navigation">
