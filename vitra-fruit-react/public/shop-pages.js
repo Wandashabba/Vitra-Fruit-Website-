@@ -12,8 +12,6 @@
   const wrapper = document.getElementById('wrapper-navbar');
   const toggler = document.getElementById('navToggler');
   const mobileNav = document.getElementById('mobileNav');
-  const mobileShopToggle = document.getElementById('mobileShopToggle');
-  const mobileShopDropdown = document.getElementById('mobileShopDropdown');
   const searchButtons = Array.from(document.querySelectorAll('.nav-search-button'));
   const searchPanel = document.querySelector('.nav-search-panel');
   const searchForm = searchPanel ? searchPanel.querySelector('.nav-search-form') : null;
@@ -50,7 +48,7 @@
     enhanceImageLoading();
   }
 
-  if (!wrapper || !toggler || !mobileNav || !mobileShopToggle || !mobileShopDropdown) {
+  if (!wrapper || !toggler || !mobileNav) {
     return;
   }
 
@@ -98,8 +96,6 @@
     toggler.classList.remove('is-open');
     toggler.setAttribute('aria-expanded', 'false');
     mobileNav.classList.remove('is-open');
-    mobileShopToggle.setAttribute('aria-expanded', 'false');
-    mobileShopDropdown.classList.remove('is-open');
   };
 
   const setSearchOpen = (next) => {
@@ -268,15 +264,6 @@
     toggler.classList.toggle('is-open', isOpen);
     toggler.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     mobileNav.classList.toggle('is-open', isOpen);
-    if (!isOpen) {
-      mobileShopToggle.setAttribute('aria-expanded', 'false');
-      mobileShopDropdown.classList.remove('is-open');
-    }
-  });
-
-  mobileShopToggle.addEventListener('click', function () {
-    const isDropdownOpen = mobileShopDropdown.classList.toggle('is-open');
-    mobileShopToggle.setAttribute('aria-expanded', isDropdownOpen ? 'true' : 'false');
   });
 
   document.addEventListener('click', function (event) {

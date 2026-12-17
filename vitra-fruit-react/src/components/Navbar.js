@@ -5,9 +5,25 @@ const logoJpg = "/images/logo.jpg";
 const logoWebp = "/images/logo.webp";
 const logoAvif = "/images/logo.avif";
 
+/* the phone menu: one photo row per collection, then the smaller pages */
+const menuRows = [
+  { key: "citrus", href: "/citrus.html", label: "Citrus", sub: "Wheels and slices" },
+  { key: "citrus-powders", href: "/shakers.html", label: "Citrus Powders", sub: "Lemon, orange, grapefruit" },
+  { key: "dehydrated", href: "/dehydrated-fruits.html", label: "Dehydrated Fruits", sub: "Apple, pear, pineapple" },
+  { key: "vegetable", href: "/vegetable-powders.html", label: "Vegetable Powders", sub: "Beetroot, carrot and more" },
+  { key: "lifestyle", href: "/lifestyle.html", label: "Lifestyle", sub: "Hibiscus, teas and juices" },
+  { key: "catalogue", href: "/catalog.html", label: "Catalogue", sub: "Turn the pages" }
+];
+const menuLinks = [
+  { href: "/", label: "Home" },
+  { href: "/our-story.html", label: "Our story" },
+  { href: "/contact.html", label: "Contact" },
+  { href: "/faq.html", label: "FAQ" },
+  { href: "/shipping.html", label: "Delivery" }
+];
+
 function Navbar({ cartCount = 0 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [isMobileShopOpen, setIsMobileShopOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [isOverFilm, setIsOverFilm] = useState(false);
   const [activeHref, setActiveHref] = useState("#home");
@@ -208,13 +224,7 @@ function Navbar({ cartCount = 0 }) {
     }
   }, [isSearchOpen]);
 
-  useEffect(() => {
-    if (!isOpen) {
-      setIsMobileShopOpen(false);
-    }
-  }, [isOpen]);
-
-  const renderLink = (link, keyPrefix, isMobile = false) => {
+  const renderLink = (link, keyPrefix) => {
     if (link.label === "Shop Now") {
       const isActive = activeHref === "#shop";
 
@@ -223,18 +233,12 @@ function Navbar({ cartCount = 0 }) {
           <button
             className={`nav-link nav-link-dropdown ${isActive ? "active" : ""}`}
             type="button"
-            onClick={() => {
-              if (isMobile) {
-                setIsMobileShopOpen((current) => !current);
-              }
-            }}
-            aria-expanded={isMobile ? isMobileShopOpen : undefined}
             aria-haspopup="true"
           >
             <span>{link.label}</span>
             <span className="nav-caret" aria-hidden="true">▾</span>
           </button>
-          <ul className={`nav-dropdown-menu ${isMobile && isMobileShopOpen ? "is-open" : ""}`}>
+          <ul className="nav-dropdown-menu">
             {shopDropdownItems.map((item) => (
               <li key={item.categoryId}>
                 <a
@@ -242,16 +246,10 @@ function Navbar({ cartCount = 0 }) {
                   href={item.href || "#shop"}
                   onClick={(event) => {
                     if (item.href) {
-                      if (isMobile) {
-                        setIsOpen(false);
-                      }
                       return;
                     }
                     event.preventDefault();
                     navigateToShop(item.categoryId);
-                    if (isMobile) {
-                      setIsOpen(false);
-                    }
                   }}
                 >
                   {item.label}
@@ -264,9 +262,6 @@ function Navbar({ cartCount = 0 }) {
     }
 
     const isCart = link.label.toLowerCase() === "cart";
-    if (isMobile && isCart) {
-      return null;
-    }
     const isActive = !isCart && activeHref === link.href;
 
     return (
@@ -274,7 +269,6 @@ function Navbar({ cartCount = 0 }) {
         <a
           className={`nav-link ${isCart ? "cart-link" : ""} ${isActive ? "active" : ""}`}
           href={link.href}
-          onClick={isMobile ? () => setIsOpen(false) : undefined}
         >
           {isCart && (
             <svg className="nav-cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -481,8 +475,42 @@ function Navbar({ cartCount = 0 }) {
           </div>
 
           <div className={`mobile-nav ${isOpen ? "is-open" : ""}`}>
-            <ul className="navbar-nav">
-              {allLinks.map((link) => renderLink(link, "mobile", true))}
+            <p className="menu-kicker">Shop the range</p>
+            <ul className="menu-rows">
+              {menuRows.map((row, index) => (
+                <li key={row.key} style={{ "--i": index }}>
+                  <a
+                    className="menu-row"
+                    href={row.href}
+                    style={{ "--img": `url('/images/menu/${row.key}.webp')` }}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    <span className="menu-row-copy">
+                      <span className="menu-row-label">{row.label}</span>
+                      <span className="menu-row-sub">{row.sub}</span>
+                    </span>
+                    <span className="menu-row-go">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M5 12h14" />
+                        <path d="M13 6l6 6-6 6" />
+                      </svg>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <ul className="menu-links">
+              {menuLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    aria-current={link.href === "/" ? "page" : undefined}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
