@@ -11,7 +11,8 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dehydrated Grapefruit Slices | Vitra Fruits</title>
+  <title>Dehydrated Grapefruit Slices | VitraFruits</title>
+  <link rel="canonical" href="https://www.vitrafruits.co.za/grapefruit-slices.html" />
   <meta name="description" content="Premium Dehydrated Grapefruit Slices - 100% natural, no added sugar." />
   <link rel="stylesheet" href="nav-unified.css?v=20261217c" />
   <style>
@@ -719,7 +720,7 @@
 
       function addItemToCartUnchecked(item) {
         const cart = loadCart();
-        const existing = cart.find((it) => it.id === item.id);
+        const existing = cart.find((it) => it.id === item.id && (it.size || '') === (item.size || ''));
         if (existing) {
           existing.quantity = (existing.quantity || 0) + item.quantity;
         } else {

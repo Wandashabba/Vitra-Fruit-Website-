@@ -93,11 +93,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.vitrafruits.co.za/fruit-strips.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.vitrafruits.co.za/hibiscus-flowers.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -141,6 +136,16 @@
   </url>
 
   <!-- Info pages -->
+  <url>
+    <loc>https://www.vitrafruits.co.za/our-story.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.vitrafruits.co.za/catalog.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <url>
     <loc>https://www.vitrafruits.co.za/faq.html</loc>
     <changefreq>monthly</changefreq>

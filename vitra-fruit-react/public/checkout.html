@@ -11,8 +11,8 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Checkout | Vitra Fruit</title>
-  <meta name="description" content="Complete your Vitra Fruit checkout and billing details." />
+  <title>Checkout | VitraFruits</title>
+  <meta name="description" content="Complete your VitraFruits checkout and billing details." />
   <link rel="stylesheet" href="nav-unified.css?v=20261217c" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -124,7 +124,8 @@
       border-bottom: 1px solid rgba(17, 17, 17, 0.1);
     }
     .order-product { display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 0.9rem; color: var(--text-main); }
-    .order-thumb { width: 60px; height: 60px; object-fit: contain; display: block; flex: none; }
+    /* Product photos are shot on white; multiply lets the cream panel show through the white (and through clear bags). */
+    .order-thumb { width: 60px; height: 60px; object-fit: contain; display: block; flex: none; mix-blend-mode: multiply; }
     .order-subtotal { font-weight: 700; font-size: 0.95rem; color: var(--text-main); white-space: nowrap; }
 
     .order-totals { margin-top: 16px; }
@@ -212,7 +213,7 @@
           <picture>
             <source srcset="/images/logo.avif" type="image/avif" />
             <source srcset="/images/logo.webp" type="image/webp" />
-            <img src="/images/logo.jpg" alt="Vitra Fruit logo" />
+            <img src="/images/logo.jpg" alt="VitraFruits logo" />
           </picture>
         </a>
 

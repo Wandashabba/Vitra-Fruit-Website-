@@ -214,7 +214,7 @@
           <picture>
             <source srcset="/images/logo.avif" type="image/avif" />
             <source srcset="/images/logo.webp" type="image/webp" />
-            <img src="/images/logo.jpg" alt="Vitra Fruit logo" />
+            <img src="/images/logo.jpg" alt="VitraFruits logo" />
           </picture>
         </a>
 
@@ -303,6 +303,7 @@
 
 
   <main class="stage" id="stage" aria-label="VitraFruits product catalogue">
+    <h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">VitraFruits product catalogue</h1>
     <div class="zoomer" id="zoomer">
     <div class="flipbook" id="flipbook" data-state="closed" style="--n: 10; --m: 0;">
       <div class="shadow" aria-hidden="true"></div>
@@ -404,7 +405,7 @@
         }
         if (k === 0) addLive(back, FOUNDER);   // inside the front cover, facing the contents
         if (k === SHEETS - 1) {
-          back.innerHTML = '<span class="back-label"><img src="/images/catalog/wordmark.webp" alt="Vitra Fruits" decoding="async" /><span class="back-site">www.vitrafruits.co.za</span></span>';
+          back.innerHTML = '<span class="back-label"><img src="/images/catalog/wordmark.webp" alt="VitraFruits" decoding="async" /><span class="back-site">www.vitrafruits.co.za</span></span>';
         }
         s.appendChild(front); s.appendChild(back);
         book.appendChild(s);

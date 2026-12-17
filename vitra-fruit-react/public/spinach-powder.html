@@ -11,7 +11,8 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spinach Powders | Vitra Fruits</title>
+  <title>Spinach Powders | VitraFruits</title>
+  <link rel="canonical" href="https://www.vitrafruits.co.za/spinach-powder.html" />
   <meta name="description" content="Premium Spinach Powders - 100% natural, no added sugar." />
   <link rel="stylesheet" href="nav-unified.css?v=20261217c" />
   <style>
@@ -296,7 +297,7 @@
         return true;
       }
 
-      function addItemToCartUnchecked(item) { const cart = loadCart(); const existing = cart.find((it) => it.id === item.id); if (existing) { existing.quantity = (existing.quantity || 0) + item.quantity; } else { cart.push(item); } saveCart(cart); }
+      function addItemToCartUnchecked(item) { const cart = loadCart(); const existing = cart.find((it) => it.id === item.id && (it.size || '') === (item.size || '')); if (existing) { existing.quantity = (existing.quantity || 0) + item.quantity; } else { cart.push(item); } saveCart(cart); }
       addToCartBtn?.addEventListener('click', () => {
         const qty = Math.max(1, parseInt(qtyInput?.value || '1', 10)); const size = sizeSelect?.value || '150g'; const price = updatePrice();
         if (!addItemToCart({ id: `spinach-powders__${size}`, name: 'Spinach Powders', price, size, image: '/images/takealot/spinach-powder.webp', quantity: qty })) return;
