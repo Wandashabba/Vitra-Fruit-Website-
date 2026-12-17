@@ -5,8 +5,7 @@ function CatalogTeaser() {
     <section className="catalog-teaser" id="catalogue" aria-labelledby="catalog-heading">
       <div className="catalog-inner">
         <div className="catalog-head reveal">
-          <h2 id="catalog-heading" className="catalog-title">The product catalogue</h2>
-          <a className="crowd-all" href="catalog.html">Open the catalogue</a>
+          <h2 id="catalog-heading" className="catalog-title">Product catalogue</h2>
         </div>
         <div className="catalog-row">
         <a className="catalog-book" href="catalog.html" aria-label="Open the product catalogue">
@@ -33,7 +32,7 @@ function CatalogTeaser() {
           </a>
           <div className="catalog-copy">
             <p className="catalog-text reveal">
-              Browse the full range of citrus wheels, dehydrated fruit and vegetable powders, with details for bulk orders.
+              Every product we make, with photos and descriptions.
             </p>
             <ul className="catalog-index reveal">
               <li><span className="catalog-index-label">Fruits</span><span className="catalog-index-value">Lemon, lime, orange, grapefruit, pineapple, apple, pear, cocktail mix</span></li>
@@ -42,7 +41,6 @@ function CatalogTeaser() {
             </ul>
             <div className="catalog-actions reveal">
               <a className="btn catalog-open" href="catalog.html">View Catalogue</a>
-              <a className="catalog-download" href="/VitraFruits-Profile.pdf" download>Download the PDF</a>
             </div>
           </div>
         </div>

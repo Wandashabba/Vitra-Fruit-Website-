@@ -3683,25 +3683,6 @@ textarea:focus-visible {
   box-shadow: 0 16px 30px rgba(232, 128, 32, 0.4);
 }
 
-.catalog-download {
-  padding-bottom: 3px;
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: #1f2850;
-  border-bottom: 1px solid #1f2850;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.catalog-download:hover,
-.catalog-download:focus-visible {
-  color: var(--palette-red);
-  border-color: var(--palette-red);
-}
-
 /* what is inside */
 .catalog-index {
   list-style: none;
