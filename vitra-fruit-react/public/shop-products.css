@@ -4,7 +4,7 @@
 }
 
 .products-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display', 'Playfair Display Fallback', serif;
   font-size: clamp(1.6rem, 2.8vw, 2.25rem);
   color: #1f2850;
   font-weight: 700;
@@ -78,7 +78,7 @@
 }
 
 .product-name {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display', 'Playfair Display Fallback', serif;
   color: #1f2850;
   font-size: 1.2rem;
   line-height: 1.05;

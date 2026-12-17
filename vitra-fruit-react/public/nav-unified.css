@@ -1,6 +1,79 @@
+/* Fonts are served from this site (public/fonts, Latin subsets from Google Fonts).
+   The 'Fallback' faces are Arial/Georgia resized to the same width and height as
+   Montserrat/Playfair (measured in Chrome), so text doesn't shift when the real
+   font arrives. */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/montserrat-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/montserrat-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/playfair-display-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/playfair-display-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Montserrat Fallback';
+  font-weight: 400 500;
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 111.79%;
+  ascent-override: 86.59%;
+  descent-override: 22.45%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Montserrat Fallback';
+  font-weight: 600 800;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 109.84%;
+  ascent-override: 88.13%;
+  descent-override: 22.85%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Playfair Display Fallback';
+  font-weight: 400 500;
+  src: local('Georgia');
+  size-adjust: 101.52%;
+  ascent-override: 106.58%;
+  descent-override: 24.72%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Playfair Display Fallback';
+  font-weight: 600 800;
+  src: local('Georgia Bold'), local('Georgia-Bold');
+  size-adjust: 89.24%;
+  ascent-override: 121.24%;
+  descent-override: 28.13%;
+  line-gap-override: 0%;
+}
+
 :root {
-      --font-body: 'Montserrat', 'Segoe UI', sans-serif;
-      --font-display: 'Playfair Display', 'Times New Roman', 'Georgia', serif;
+      --font-body: 'Montserrat', 'Montserrat Fallback', 'Segoe UI', sans-serif;
+      --font-display: 'Playfair Display', 'Playfair Display Fallback', 'Times New Roman', 'Georgia', serif;
       --nav-ink: #111111;
       --nav-accent: #C09828;
     }
@@ -616,7 +689,7 @@
   background: #F5F0E8;
   color: #1f2850;
   padding: clamp(36px, 4vw, 52px) 24px 20px;
-  font-family: var(--font-body, 'Montserrat', sans-serif);
+  font-family: var(--font-body, 'Montserrat', 'Montserrat Fallback', sans-serif);
   line-height: 1.5;
 }
 .site-footer::before {
@@ -658,7 +731,7 @@
   margin: 0 0 1rem;
   padding-bottom: 0.7rem;
   color: #1f2850;
-  font-family: var(--font-display, 'Playfair Display', serif);
+  font-family: var(--font-display, 'Playfair Display', 'Playfair Display Fallback', serif);
   font-size: 1.2rem;
   font-weight: 400;
   letter-spacing: 0.01em;
@@ -741,7 +814,7 @@
   text-align: center;
   padding-top: 1rem;
   border-top: 1px solid rgba(31, 40, 80, 0.14);
-  font-family: var(--font-body, 'Montserrat', sans-serif);
+  font-family: var(--font-body, 'Montserrat', 'Montserrat Fallback', sans-serif);
   font-size: 0.78rem;
   letter-spacing: 0.02em;
   color: #5b6283;
@@ -827,7 +900,7 @@
   padding: 14px 32px;
   border: 0;
   box-shadow: 0 10px 22px rgba(192, 48, 48, 0.28);
-  font-family: var(--font-body, 'Montserrat', sans-serif);
+  font-family: var(--font-body, 'Montserrat', 'Montserrat Fallback', sans-serif);
   transition: background-color 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
 }
 .site-contact .btn-contact-page:hover,
@@ -968,7 +1041,7 @@
 }
 .products-strip .bottle-name {
   margin: 0 0 4px;
-  font-family: var(--font-body, 'Montserrat', sans-serif);
+  font-family: var(--font-body, 'Montserrat', 'Montserrat Fallback', sans-serif);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.3;
@@ -982,7 +1055,7 @@
 }
 .products-strip .bottle-from {
   margin: 0;
-  font-family: var(--font-body, 'Montserrat', sans-serif);
+  font-family: var(--font-body, 'Montserrat', 'Montserrat Fallback', sans-serif);
   font-size: 0.82rem;
   font-weight: 500;
   letter-spacing: 0;
@@ -1478,7 +1551,7 @@ body .site-contact .btn-contact-page {
   background: #C03030;
   background-image: none;
   color: #F5F0E8;
-  font-family: var(--font-display, 'Playfair Display', serif);
+  font-family: var(--font-display, 'Playfair Display', 'Playfair Display Fallback', serif);
   font-style: italic;
   font-weight: 400;
   font-size: 1.2rem;
@@ -1547,7 +1620,7 @@ body a.back {
   border-radius: 999px;
   background: transparent;
   color: #111111;
-  font-family: var(--font-display, 'Playfair Display', serif);
+  font-family: var(--font-display, 'Playfair Display', 'Playfair Display Fallback', serif);
   font-style: italic;
   font-weight: 400;
   font-size: 1.1rem;
@@ -1598,7 +1671,7 @@ body .category-hero .category-hero-ghost {
   top: 50%;
   z-index: 0;
   transform: translate(-50%, -50%);
-  font-family: var(--font-display, 'Playfair Display', serif);
+  font-family: var(--font-display, 'Playfair Display', 'Playfair Display Fallback', serif);
   font-weight: 700;
   font-size: clamp(5.5rem, 21vw, 19rem);
   line-height: 1;
@@ -1718,8 +1791,8 @@ body .catalog-open { text-transform: none; }
 /* Site fonts win over any older page-level font variables (Times, Marcellus,
    Instrument Sans) because they are set on body, which every element inherits from. */
 body {
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-body: 'Montserrat', 'Segoe UI', sans-serif;
+  --font-display: 'Playfair Display', 'Playfair Display Fallback', Georgia, serif;
+  --font-body: 'Montserrat', 'Montserrat Fallback', 'Segoe UI', sans-serif;
 }
 
 /* ===== Phone menu: a photo row for every collection (home page and every static page) ===== */

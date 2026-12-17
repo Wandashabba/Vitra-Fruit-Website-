@@ -10,9 +10,9 @@ html {
 }
 
 :root {
-  --font-body: 'Montserrat', 'Segoe UI', sans-serif;
-  --font-display: 'Playfair Display', 'Times New Roman', 'Georgia', serif;
-  --font-bestyling: 'Montserrat', 'Times New Roman', serif;
+  --font-body: 'Montserrat', 'Montserrat Fallback', 'Segoe UI', sans-serif;
+  --font-display: 'Playfair Display', 'Playfair Display Fallback', 'Times New Roman', 'Georgia', serif;
+  --font-bestyling: 'Montserrat', 'Montserrat Fallback', 'Times New Roman', serif;
   --primary-color: #C03030;
   --secondary-color: #E88020;
   --text-color: #333;
