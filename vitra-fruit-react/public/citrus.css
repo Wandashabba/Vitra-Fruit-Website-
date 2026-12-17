@@ -1,6 +1,6 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --font-body: 'Montserrat', 'Segoe UI', sans-serif;
+      --font-body: 'Montserrat', 'Montserrat Fallback', 'Segoe UI', sans-serif;
       --font-display: 'Times New Roman MT', 'Times New Roman', 'Georgia', serif;
       --font-bestyling: 'Times New Roman MT', 'Times New Roman', serif;
       --nav-ink: #111111;
@@ -699,7 +699,7 @@
     }
     .products-strip .bottle-from {
       margin: 0;
-      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+      font-family: 'Montserrat', 'Montserrat Fallback', 'Segoe UI', sans-serif;
       font-size: clamp(0.9rem, 1.25vw, 1.05rem);
       font-weight: 700;
       letter-spacing: 0.05em;
