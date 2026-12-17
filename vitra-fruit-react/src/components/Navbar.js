@@ -15,7 +15,6 @@ const menuRows = [
   { key: "catalogue", href: "/catalog.html", label: "Catalogue", sub: "Turn the pages" }
 ];
 const menuLinks = [
-  { href: "/", label: "Home" },
   { href: "/our-story.html", label: "Our story" },
   { href: "/contact.html", label: "Contact" },
   { href: "/faq.html", label: "FAQ" },
@@ -504,7 +503,6 @@ function Navbar({ cartCount = 0 }) {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    aria-current={link.href === "/" ? "page" : undefined}
                     onClick={() => setIsOpen(false)}
                   >
                     {link.label}
