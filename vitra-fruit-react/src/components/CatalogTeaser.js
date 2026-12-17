@@ -35,8 +35,8 @@ function CatalogTeaser() {
               Every product we make, with photos and descriptions.
             </p>
             <ul className="catalog-index reveal">
-              <li><span className="catalog-index-label">Fruits</span><span className="catalog-index-value">Lemon, lime, orange, grapefruit, pineapple, apple, pear, cocktail mix</span></li>
-              <li><span className="catalog-index-label">Vegetables</span><span className="catalog-index-value">Beetroot, butternut, carrot and spinach powders</span></li>
+              <li><span className="catalog-index-label">Fruits</span><span className="catalog-index-value">Lemon, lime, orange, grapefruit, pineapple, apple, pear, citrus mix</span></li>
+              <li><span className="catalog-index-label">Vegetables</span><span className="catalog-index-value">Beetroot, butternut, carrot, spinach and sweet potato powders</span></li>
               <li><span className="catalog-index-label">Orders</span><span className="catalog-index-value">Bulk pricing on request</span></li>
             </ul>
             <div className="catalog-actions reveal">
