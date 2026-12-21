@@ -12,21 +12,42 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lifestyle | Teas & Juices | VitraFruits</title>
-  <meta name="description" content="Experience VitraFruits lifestyle range featuring premium teas and natural juices." />
+  <meta name="description" content="Dried hibiscus flowers to order online, and our hibiscus juice, sold at our market stalls." />
   <link rel="canonical" href="https://www.vitrafruits.co.za/lifestyle.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Lifestyle | Teas & Juices | VitraFruits" />
-  <meta property="og:description" content="Experience VitraFruits lifestyle range featuring premium teas and natural juices." />
-  <meta property="og:image" content="https://www.vitrafruits.co.za/images/placeholder.svg" />
+  <meta property="og:description" content="Dried hibiscus flowers to order online, and our hibiscus juice, sold at our market stalls." />
+  <meta property="og:image" content="https://www.vitrafruits.co.za/images/lifestyle/hibiscus-flower.jpg" />
   <meta property="og:url" content="https://www.vitrafruits.co.za/lifestyle.html" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lifestyle | Teas & Juices | VitraFruits" />
-  <meta name="twitter:description" content="Experience VitraFruits lifestyle range featuring premium teas and natural juices." />
-  <meta name="twitter:image" content="https://www.vitrafruits.co.za/images/placeholder.svg" />
+  <meta name="twitter:description" content="Dried hibiscus flowers to order online, and our hibiscus juice, sold at our market stalls." />
+  <meta name="twitter:image" content="https://www.vitrafruits.co.za/images/lifestyle/hibiscus-flower.jpg" />
   <link rel="stylesheet" href="shop-products.css" />
   <link rel="stylesheet" href="citrus.css" />
   <link rel="stylesheet" href="nav-unified.css?v=20261217c" />
   <style>
+    /* two products: two normal-sized cells, centred */
+    .products-strip .product-grid.is-pair {
+      grid-template-columns: repeat(2, calc((100% - 3 * clamp(20px, 2.2vw, 32px)) / 4));
+      justify-content: center;
+    }
+    .products-strip .product-card.is-market .bottle-name,
+    .products-strip .product-card.is-market:hover .bottle-name { color: #1f2850; }
+    .products-strip .product-card.is-market .bottle-from { font-style: italic; }
+    .market-tag {
+      display: inline-block; vertical-align: 1px; margin-right: 8px;
+      padding: 5px 9px 4px; border-radius: 999px;
+      background: #C03030; color: #fff; font-style: normal;
+      font-family: var(--font-body, 'Montserrat', 'Montserrat Fallback', sans-serif);
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1;
+    }
+    @media (max-width: 1099px) {
+      .products-strip .product-grid.is-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .market-tag { display: table; margin: 0 auto 6px; font-size: 0.56rem; letter-spacing: 0.12em; }
+    }
   </style>
 </head>
 <body>
@@ -162,7 +183,7 @@
           <h1 class="category-hero-title">Lifestyle</h1>
         </div>
         <div class="category-hero-media" aria-hidden="true">
-          <div class="category-hero-frame"><img class="category-hero-poster" src="/images/hero/hibiscus-spin.webp?v=2" alt="" width="720" height="720" fetchpriority="high" decoding="async" /><video class="category-hero-video" autoplay muted loop playsinline preload="auto" poster="/images/hero/hibiscus-spin.webp?v=2" width="720" height="720"><source src="/images/hero/hibiscus-spin.mp4?v=2" type="video/mp4" /><img class="category-hero-img" src="/images/hero/hibiscus-spin.webp?v=2" alt="" width="720" height="720" /></video></div>
+          <div class="category-hero-frame"><img class="category-hero-poster" src="/images/hero/hibiscus-spin.webp?v=4" alt="" width="720" height="720" fetchpriority="high" decoding="async" /><video class="category-hero-video" autoplay muted loop playsinline preload="auto" poster="/images/hero/hibiscus-spin.webp?v=4" width="720" height="720"><source src="/images/hero/hibiscus-spin.mp4?v=4" type="video/mp4" /><img class="category-hero-img" src="/images/hero/hibiscus-spin.webp?v=4" alt="" width="720" height="720" /></video></div>
         </div>
       </div>
     </div>
@@ -179,18 +200,27 @@
               <option value="lifestyle" selected>Lifestyle</option>
             </select>
           </span>
-          <span id="productsCount" class="products-toolbar-count">1 product</span>
+          <span id="productsCount" class="products-toolbar-count">2 products</span>
         </div>
       </div>
-      <div class="product-grid is-single">
+      <div class="product-grid is-pair">
         <article class="product-card bottle-card" data-lifestyle-types="lifestyle">
           <div class="bottle-media">
-            <picture><img src="/images/cards/hibiscusflower.webp" alt="Hibiscus Flowers" loading="lazy" decoding="async" /></picture>
+            <img src="/images/lifestyle/hibiscus-flower-card.webp" width="1000" height="1000" alt="Hibiscus Flowers" loading="lazy" decoding="async" />
             <a class="bottle-cta" href="hibiscus-flowers.html">Shop Now</a>
           </div>
           <div class="bottle-meta">
             <p class="bottle-name">Hibiscus Flowers</p>
             <p class="bottle-from">R100 - R980</p>
+          </div>
+        </article>
+        <article class="product-card bottle-card is-market" id="hibiscus-juice" data-lifestyle-types="lifestyle">
+          <div class="bottle-media">
+            <img src="/images/lifestyle/hibiscus-juice-card.webp" width="1000" height="1000" alt="Hibiscus Juice with dried hibiscus, a dried pineapple ring and half an orange" loading="lazy" decoding="async" />
+          </div>
+          <div class="bottle-meta">
+            <p class="bottle-name">Hibiscus Juice</p>
+            <p class="bottle-from"><span class="market-tag">Markets only</span>Not sold online</p>
           </div>
         </article>
       </div>

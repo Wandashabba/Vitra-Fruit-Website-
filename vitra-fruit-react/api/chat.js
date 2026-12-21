@@ -27,6 +27,7 @@ DEHYDRATED FRUITS (apple, pear, pineapple) — healthy snacking, trail mix, baki
 VEGETABLE POWDERS (beetroot, butternut, carrot, spinach) — add to smoothies, soups, sauces.
 CITRUS POWDERS (lemon, orange, grapefruit) — baking, cooking, beverages.
 HIBISCUS FLOWERS — teas, cocktails, decoration.
+HIBISCUS JUICE — sold only at our market stalls, never online: it cannot be ordered or delivered, so give no price and point people to our Instagram or WhatsApp to ask where we are trading next.
 FRUIT STRIPS — snacking.
 
 Current prices (only quote these):

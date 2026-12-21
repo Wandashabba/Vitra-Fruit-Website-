@@ -121,7 +121,7 @@
   "@type": "Product",
   "name": "Dried Hibiscus Flowers",
   "description": "Dried hibiscus flowers for teas, cocktails and culinary decoration.",
-  "image": "https://www.vitrafruits.co.za/images/HibiscusFlower.webp",
+  "image": "https://www.vitrafruits.co.za/images/lifestyle/hibiscus-flower-pack.webp",
   "brand": {
     "@type": "Brand",
     "name": "VitraFruits"
@@ -194,7 +194,7 @@
     <div class="container">
       <div class="product-shell">
         <div class="product-media">
-          <picture><source srcset="/images/HibiscusFlower.webp" type="image/webp" /><img src="/images/HibiscusFlower.png" alt="Hibiscus Flowers" /></picture>
+          <img src="/images/lifestyle/hibiscus-flower-pack.webp" width="830" height="1043" alt="Hibiscus Flowers" fetchpriority="high" />
         </div>
         <div class="product-info">
           <h1>Hibiscus Flowers</h1>
@@ -326,7 +326,7 @@
       function addItemToCartUnchecked(item) { const cart = loadCart(); const existing = cart.find((it) => it.id === item.id && (it.size || '') === (item.size || '')); if (existing) { existing.quantity = (existing.quantity || 0) + item.quantity; } else { cart.push(item); } saveCart(cart); }
       addToCartBtn?.addEventListener('click', () => {
         const qty = Math.max(1, parseInt(qtyInput?.value || '1', 10)); const size = sizeSelect?.value || '100g'; const price = updatePrice();
-        if (!addItemToCart({ id: `hibiscus-flowers__${size}`, name: 'Hibiscus Flowers', price, size, image: '/images/HibiscusFlower.png', quantity: qty })) return;
+        if (!addItemToCart({ id: `hibiscus-flowers__${size}`, name: 'Hibiscus Flowers', price, size, image: '/images/lifestyle/hibiscus-flower-card.webp', quantity: qty })) return;
         if (toastText) { toastText.textContent = 'Hibiscus Flowers added to cart'; }
         toast.classList.add('is-visible'); setTimeout(() => toast.classList.remove('is-visible'), 3000);
       });

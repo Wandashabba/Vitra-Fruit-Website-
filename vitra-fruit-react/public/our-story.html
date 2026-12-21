@@ -27,6 +27,7 @@
 
   <link rel="stylesheet" href="nav-unified.css?v=20261217c" />
 
+  <script>(function(){var d=document.documentElement;if(!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('js-rv');})();</script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -34,60 +35,111 @@
       --font-display: 'Playfair Display', 'Playfair Display Fallback', 'Times New Roman', 'Georgia', serif;
       --nav-ink: #111111;
       --nav-accent: #C09828;
-      --navy: #1f2850;
-      --ink: #33406a;
-      --muted: #5b6283;
+      --black: #1a1a1a;
+      --ink: #333333;
+      --muted: #6e655c;
       --red: #C03030;
+      --rule: rgba(26, 26, 26, 0.14);
+      --gutter: clamp(20px, 4vw, 40px);
     }
-    body { font-family: var(--font-body); background: #fff; color: var(--navy); min-height: 100vh; }
+    body { font-family: var(--font-body); background: #fff; color: var(--black); min-height: 100vh; }
     img { display: block; max-width: 100%; }
 
-    .story-page { padding: clamp(56px, 8vw, 104px) 24px clamp(88px, 10vw, 128px); }
-    .story-wrap { max-width: 1200px; margin: 0 auto; }
+    .st-wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
 
-    .story-hero { text-align: center; margin-bottom: clamp(48px, 6vw, 80px); }
-    .story-kicker {
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red);
+    /* ---------- Opening ---------- */
+    .st-hero { padding: calc(130px + clamp(32px, 5vw, 72px)) 0 clamp(56px, 7vw, 96px); }
+    .st-hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: clamp(40px, 6vw, 96px); align-items: center;
     }
-    .story-hero h1 {
-      margin: 18px auto 0; max-width: 22ch;
-      font-family: var(--font-display); font-weight: 400; font-style: italic;
-      font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.2; color: var(--navy);
+    .st-hero h1 {
+      font-family: var(--font-display); font-weight: 400; color: var(--black);
+      font-size: clamp(3.4rem, 9vw, 8rem); line-height: 0.92; letter-spacing: -0.03em;
     }
-    .story-hero p {
-      margin: 22px auto 0; max-width: 56ch; font-size: 0.95rem; line-height: 1.75; color: var(--ink);
+    .st-hero h1 .ln { display: block; overflow: hidden; padding: 0.1em 0.14em 0.22em 0.04em; margin: -0.1em -0.14em -0.22em -0.04em; }
+    .st-hero h1 .ln > * { display: block; }
+    .st-hero h1 em { font-style: italic; color: var(--red); }
+    .st-intro::before { content: ""; display: block; width: 40px; height: 2px; background: var(--red); margin-bottom: 22px; }
+    .st-intro { margin-top: clamp(28px, 3.5vw, 44px); max-width: 46ch; font-size: 1.02rem; line-height: 1.8; color: var(--ink); }
+    .st-portrait figcaption { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+    .st-portrait figcaption::before { content: ""; width: 22px; height: 1px; background: var(--red); flex: none; }
+    .st-portrait-frame { overflow: hidden; border-radius: 4px; background: #8d8b8a; }
+    .st-portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%; }
+    .js-rv .st-hero h1 .ln > * { transform: translateY(118%); animation: st-rise 1.15s cubic-bezier(.2,.8,.2,1) 0.1s forwards; }
+    .js-rv .st-hero h1 .ln + .ln > * { animation-delay: 0.24s; }
+    .js-rv .st-intro { opacity: 0; transform: translateY(18px); animation: st-fade 1s cubic-bezier(.2,.8,.2,1) 0.55s forwards; }
+    .js-rv .st-portrait-frame { clip-path: inset(100% 0 0 0); animation: st-wipe 1.3s cubic-bezier(.7,0,.2,1) 0.2s forwards; }
+    .js-rv .st-portrait img { transform: scale(1.12); animation: st-rise 1.9s cubic-bezier(.2,.8,.2,1) 0.2s forwards; }
+    .js-rv .st-portrait figcaption { opacity: 0; animation: st-fade 0.9s ease 1.2s forwards; }
+    @keyframes st-rise { to { transform: none; } }
+    @keyframes st-fade { to { opacity: 1; transform: none; } }
+    @keyframes st-wipe { to { clip-path: inset(0 0 0 0); } }
+
+    /* ---------- Pink band: the hibiscus drink and the quote, on one continuous backdrop ---------- */
+    .st-pink { --h: min(54vw, 820px); position: relative; height: var(--h); overflow: hidden; display: flex; align-items: center; background: #f2c3cc; }
+    .st-pink-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 100%; }
+    .st-pink-quote { position: relative; margin-left: calc(var(--h) * 0.8 + clamp(16px, 4vw, 72px)); padding-right: var(--gutter); max-width: calc(var(--h) * 0.8 + 620px); }
+    .st-pink-quote::before { content: ""; display: block; width: 40px; height: 2px; background: var(--red); margin-bottom: 22px; }
+    .st-pink-quote p { max-width: 24ch; font-family: var(--font-display); font-style: italic; font-size: clamp(1.2rem, 2.1vw, 1.7rem); line-height: 1.45; color: var(--black); }
+
+    /* ---------- Founder's letter ---------- */
+    .st-letter { padding: clamp(72px, 9vw, 128px) 0 clamp(56px, 7vw, 96px); }
+    .st-letter-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 7vw, 112px); align-items: start; }
+    .st-letter h2 {
+      position: sticky; top: 150px; max-width: 11ch;
+      font-family: var(--font-display); font-weight: 400; color: var(--black);
+      font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.1; letter-spacing: -0.01em;
+    }
+    .st-letter-body { max-width: 62ch; }
+    .st-letter-body p { font-size: 1rem; line-height: 1.85; color: var(--ink); margin-bottom: 1.3em; }
+    .st-letter-body p:last-child { margin-bottom: 0; }
+    .st-letter-body p.st-lead {
+      font-family: var(--font-display); font-size: clamp(1.3rem, 1.9vw, 1.55rem); line-height: 1.55; color: var(--black); margin-bottom: 1.4em;
+    }
+    .st-lead::first-letter {
+      float: left; font-family: var(--font-display); font-size: 4.4em; line-height: 0.82; font-weight: 400;
+      padding: 0.08em 0.06em 0 0; color: var(--red);
     }
 
-    .story-band { aspect-ratio: 21 / 9; overflow: hidden; border-radius: 4px; margin-bottom: clamp(56px, 7vw, 96px); }
-    .story-band img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
-
-    .story-letter { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
-    .story-portrait { position: sticky; top: 140px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; }
-    .story-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
-
-    .story-text h2 {
-      font-family: var(--font-display); font-weight: 400; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.25; color: var(--navy);
-      margin-bottom: 22px;
+    /* ---------- Close ---------- */
+    .st-close { padding: 0 0 clamp(88px, 10vw, 136px); text-align: center; }
+    .st-close-rule { width: 1px; height: clamp(48px, 6vw, 84px); margin: 0 auto clamp(36px, 4.5vw, 60px); background: var(--red); }
+    .st-closer {
+      max-width: 19ch; margin: 0 auto; font-family: var(--font-display); font-weight: 400; color: var(--black);
+      font-size: clamp(1.9rem, 4.7vw, 4.1rem); line-height: 1.16; letter-spacing: -0.02em;
     }
-    .story-text p { font-size: 0.97rem; line-height: 1.8; color: var(--ink); max-width: 58ch; margin-bottom: 18px; }
-    .story-text p.lead { font-family: var(--font-display); font-style: italic; font-size: 1.25rem; line-height: 1.5; color: var(--navy); }
-
-    .story-signoff { display: flex; align-items: center; gap: 20px; margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(31, 40, 80, 0.12); }
-    .story-founder { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.3; color: var(--navy); }
-    .story-founder span { display: block; margin-top: 0.16rem; font-family: var(--font-body); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
-    .story-sa { width: 84px; height: auto; }
-
-    .story-cta { margin-top: clamp(56px, 7vw, 96px); text-align: center; }
-    .story-cta a {
-      display: inline-block; padding: 0 0 3px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--navy); transition: color .2s, border-color .2s;
+    .st-closer em { display: inline-block; font-style: italic; color: var(--red); }
+    .st-sign { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: clamp(36px, 4.5vw, 60px); }
+    .st-sign-name { font-family: var(--font-display); font-size: 1.45rem; line-height: 1.2; color: var(--black); }
+    .st-sign img { width: 76px; height: auto; }
+    .st-btn {
+      display: inline-block; margin-top: clamp(36px, 4.5vw, 56px); padding: 15px 40px 16px; border-radius: 999px; background: var(--red); color: #fff; text-decoration: none;
+      font-family: var(--font-display); font-style: italic; font-size: 1.2rem; line-height: 1;
+      box-shadow: 0 12px 26px rgba(192, 48, 48, 0.22); transition: transform .25s ease, box-shadow .25s ease;
     }
-    .story-cta a:hover { color: var(--red); border-color: var(--red); }
+    .st-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(192, 48, 48, 0.28); }
+
+    /* ---------- Reveal on scroll (only when scripts run, never for reduced motion) ---------- */
+    .js-rv .rv { opacity: 0; transform: translateY(22px); transition: opacity .9s ease, transform 1s cubic-bezier(.2,.8,.25,1); }
+    .js-rv .rv.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .js-rv .rv { opacity: 1; transform: none; transition: none; }
+    }
 
     @media (max-width: 1099px) {
-      .story-letter { grid-template-columns: 1fr; gap: 36px; }
-      .story-portrait { position: static; aspect-ratio: 4 / 3; max-width: 560px; }
-      .story-band { aspect-ratio: 16 / 10; }
+      .st-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 40px; }
+      .st-letter-grid { grid-template-columns: 1fr; gap: 28px; }
+      .st-letter h2 { position: static; max-width: none; }
+    }
+    @media (max-width: 760px) {
+      .st-hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .st-intro { font-size: 0.98rem; }
+      .st-pink { height: auto; display: block; }
+      .st-pink-bg img { position: static; height: auto; aspect-ratio: 1 / 1; object-position: 50% 100%; }
+      .st-pink-quote { margin: 0; max-width: none; padding: 36px 24px 52px; }
+      .st-pink-quote p { max-width: none; }
+      .st-sign-name { font-size: 1.3rem; }
     }
   </style>
 </head>
@@ -205,54 +257,64 @@
     </nav>
   </div>
 
-  <main class="story-page">
-    <div class="story-wrap">
+  <main class="st">
 
-      <div class="story-hero">
-        <p class="story-kicker">Our story</p>
-        <h1>“Preserving flavour is how we honour the land, the labour, and the families behind every harvest.”</h1>
-        <p>VitraFruits is a proudly South African, female-owned business founded in Cape Town with roots in Pretoria. We dehydrate premium fruit and vegetables into slices, wheels and powders that keep flavour and value, and cut food waste along the way.</p>
-      </div>
-
-      <div class="story-band">
-        <picture>
-          <source srcset="/images/story-cocktail.webp" type="image/webp" />
-          <img src="/images/story-cocktail.jpg" alt="A cocktail garnished with a dehydrated citrus wheel beside VitraFruits products" loading="eager" decoding="async" />
-        </picture>
-      </div>
-
-      <div class="story-letter">
-        <figure class="story-portrait">
-          <img
+    <header class="st-hero">
+      <div class="st-wrap st-hero-grid">
+        <div>
+          <h1><span class="ln"><span>Our</span></span> <span class="ln"><em>story</em></span></h1>
+          <p class="st-intro">VitraFruits is a proudly South African, female-owned business founded in Cape Town with roots in Pretoria. We dehydrate premium fruit and vegetables into slices, wheels and powders that keep flavour and value, and cut food waste along the way.</p>
+        </div>
+        <figure class="st-portrait">
+          <div class="st-portrait-frame"><img
             src="/images/about-us-image-1200.webp"
-            srcset="/images/about-us-image-800.webp 800w, /images/about-us-image-1200.webp 1200w"
-            sizes="(max-width: 1099px) 90vw, 520px"
-            alt="Mary Mahuma, founder of VitraFruits, with her dehydrated fruit products"
-            loading="lazy"
+            srcset="/images/about-us-image-800.webp 533w, /images/about-us-image-1200.webp 800w"
+            sizes="(max-width: 760px) 92vw, 36vw"
+            width="800" height="1000"
+            alt="Mary Mahuma, founder of VitraFruits, holding jars of grapefruit and orange powder"
+            fetchpriority="high"
             decoding="async"
-          />
+          /></div>
+          <figcaption>Mary Mahuma, Founder</figcaption>
         </figure>
+      </div>
+    </header>
 
-        <div class="story-text">
-          <h2>A note from our founder</h2>
-          <p class="lead">Long before sustainability became a global conversation, I understood that food preservation protects dignity, that extending shelf life protects families, and that reducing waste is essential.</p>
+    <section class="st-pink" aria-label="Hibiscus juice">
+      <picture class="st-pink-bg">
+        <source media="(max-width: 760px)" srcset="/images/lifestyle/hibiscus-juice-640.webp 640w, /images/lifestyle/hibiscus-juice.webp 1024w" sizes="100vw" />
+        <img src="/images/lifestyle/hibiscus-juice-wide.webp" width="3072" height="1280" alt="A bottle of VitraFruits hibiscus juice beside dried hibiscus, a dried pineapple ring and half an orange" loading="lazy" decoding="async" />
+      </picture>
+      <blockquote class="st-pink-quote rv">
+        <p>&ldquo;Preserving flavour is how we honour the land, the labour, and the families behind every harvest.&rdquo;</p>
+      </blockquote>
+    </section>
+
+    <section class="st-letter" aria-labelledby="letter-title">
+      <div class="st-wrap st-letter-grid">
+        <div class="rv"><h2 id="letter-title">A note from our founder</h2></div>
+        <div class="st-letter-body rv">
+          <p class="st-lead">Long before sustainability became a global conversation, I understood that food preservation protects dignity, that extending shelf life protects families, and that reducing waste is essential.</p>
           <p>VitraFruits rescues surplus and imperfect products through a careful, slow dehydration process. We produce dehydrated citrus wheels, vegetable powders, and crisps, thoughtfully crafted and sold to health-conscious consumers. Our products contain no preservatives and no added sugar, remaining true to their natural integrity.</p>
           <p>Our purpose is simple: reduce food waste through sustainable preservation while delivering versatile products for homes, food service and wellness-focused brands.</p>
           <p>VitraFruits is deeply personal to me because it does not only reflect how I was raised, it embodies resilience, responsibility, and the enduring belief that food carries effort, labour, land, and rain.</p>
           <p>Our story, in every pack, is a philosophy rooted in lived experience and shaped by purpose.</p>
-          <p>Reducing food waste is not merely a marketing message for VitraFruits, it is my story.</p>
-          <div class="story-signoff">
-            <p class="story-founder">Mary Mahuma<span>Founder</span></p>
-            <img class="story-sa" src="/images/ProudlySA_Member_Logo 2.webp" alt="Proudly South African member logo" loading="lazy" decoding="async" />
-          </div>
         </div>
       </div>
+    </section>
 
-      <div class="story-cta">
-        <a href="index.html#shop">Shop the range</a>
+    <section class="st-close">
+      <div class="st-wrap">
+        <div class="st-close-rule rv" aria-hidden="true"></div>
+        <p class="st-closer rv">Reducing food waste is not merely a marketing message for VitraFruits, <em>it is my story.</em></p>
+        <div class="st-sign rv">
+          <p class="st-sign-name">Mary Mahuma</p>
+          <img src="/images/ProudlySA_Member_Logo 2.webp" alt="Proudly South African member" width="76" height="76" loading="lazy" decoding="async" />
+        </div>
+        <a class="st-btn rv" href="/index.html#shop">shop the range</a>
       </div>
+    </section>
 
-    </div>
   </main>
 
   <section class="contact site-contact" id="contact">
@@ -320,6 +382,18 @@
 
   <script>
     document.querySelectorAll('[data-current-year]').forEach(el => el.textContent = new Date().getFullYear());
+  </script>
+  <script>
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!('IntersectionObserver' in window)) { document.documentElement.classList.remove('js-rv'); return; }
+      if (!reduce) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+      }
+    })();
   </script>
   <script src="shop-pages.js?v=20261217a"></script>
   <script src="cart.js"></script>
