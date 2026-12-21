@@ -34,17 +34,17 @@
       --font-display: 'Playfair Display', 'Playfair Display Fallback', 'Times New Roman', 'Georgia', serif;
       --nav-ink: #111111;
       --nav-accent: #C09828;
-      --navy: #1f2850;
-      --ink: #33406a;
-      --muted: #5b6283;
+      --black: #1a1a1a;
+      --ink: #333333;
+      --muted: #6e655c;
       --red: #C03030;
       --gold: #C09828;
       --cream: #f5f0e8;
       --rose: #edbbc7;
-      --rule: rgba(31, 40, 80, 0.14);
+      --rule: rgba(26, 26, 26, 0.14);
       --gutter: clamp(20px, 4vw, 40px);
     }
-    body { font-family: var(--font-body); background: #fff; color: var(--navy); min-height: 100vh; }
+    body { font-family: var(--font-body); background: #fff; color: var(--black); min-height: 100vh; }
     img { display: block; max-width: 100%; }
 
     .st-wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
@@ -52,7 +52,7 @@
       font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red);
     }
     .st h2 {
-      font-family: var(--font-display); font-weight: 400; color: var(--navy);
+      font-family: var(--font-display); font-weight: 400; color: var(--black);
       font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1; letter-spacing: -0.01em;
     }
 
@@ -64,7 +64,7 @@
     }
     .st-hero-title {
       margin-top: 22px;
-      font-family: var(--font-display); font-weight: 400; color: var(--navy);
+      font-family: var(--font-display); font-weight: 400; color: var(--black);
       font-size: clamp(2.7rem, 6.2vw, 5.6rem); line-height: 1; letter-spacing: -0.02em;
     }
     .st-hero-title em { font-style: italic; color: var(--red); }
@@ -76,7 +76,7 @@
     .st-facts div { padding: 16px 28px 0 0; margin-right: 28px; border-right: 1px solid var(--rule); }
     .st-facts div:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
     .st-facts dt { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
-    .st-facts dd { margin-top: 6px; font-family: var(--font-display); font-size: 1.25rem; color: var(--navy); }
+    .st-facts dd { margin-top: 6px; font-family: var(--font-display); font-size: 1.25rem; color: var(--black); }
     .st-hero-portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%; border-radius: 4px; background: #8d8b8a; }
     .st-hero-portrait figcaption,
     .st-collage figcaption {
@@ -87,14 +87,14 @@
     .st-collage figcaption::before { content: ""; width: 22px; height: 1px; background: var(--red); flex: none; }
 
     /* ---------- The line she builds on ---------- */
-    .st-quote { background: var(--navy); color: var(--cream); padding: clamp(80px, 10vw, 140px) 0; text-align: center; position: relative; overflow: hidden; }
+    .st-quote { background: #F2E8D0; color: var(--black); padding: clamp(80px, 10vw, 140px) 0; text-align: center; position: relative; overflow: hidden; }
     .st-quote blockquote { max-width: 980px; margin: 0 auto; padding: 0 var(--gutter); position: relative; }
-    .st-quote-mark { display: block; height: 0.5em; font-family: var(--font-display); font-size: clamp(6rem, 12vw, 10rem); line-height: 1; color: var(--gold); }
+    .st-quote-mark { display: block; height: 0.5em; font-family: var(--font-display); font-size: clamp(6rem, 12vw, 10rem); line-height: 1; color: var(--red); }
     .st-quote p {
       font-family: var(--font-display); font-style: italic; font-weight: 400;
       font-size: clamp(1.75rem, 3.6vw, 3.1rem); line-height: 1.25; letter-spacing: -0.005em;
     }
-    .st-quote footer { margin-top: 36px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(245, 240, 232, 0.7); }
+    .st-quote footer { margin-top: 36px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
     .st-quote footer::before { content: ""; display: block; width: 40px; height: 1px; margin: 0 auto 20px; background: var(--gold); }
 
     /* ---------- Founder's letter ---------- */
@@ -105,7 +105,7 @@
     .st-letter-body { max-width: 62ch; }
     .st-letter-body p { font-size: 1rem; line-height: 1.85; color: var(--ink); margin-bottom: 1.3em; }
     .st-letter-body p.st-lead {
-      font-family: var(--font-display); font-size: clamp(1.3rem, 1.9vw, 1.55rem); line-height: 1.55; color: var(--navy); margin-bottom: 1.4em;
+      font-family: var(--font-display); font-size: clamp(1.3rem, 1.9vw, 1.55rem); line-height: 1.55; color: var(--black); margin-bottom: 1.4em;
     }
     .st-lead::first-letter {
       float: left; font-family: var(--font-display); font-size: 4.4em; line-height: 0.82; font-weight: 400;
@@ -113,10 +113,10 @@
     }
     .st-letter-body p.st-closer {
       margin: 2em 0 0; padding-top: 1.6em; border-top: 1px solid var(--rule);
-      font-family: var(--font-display); font-style: italic; font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.4; color: var(--navy);
+      font-family: var(--font-display); font-style: italic; font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.4; color: var(--black);
     }
     .st-sign { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 32px; }
-    .st-sign-name { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; color: var(--navy); }
+    .st-sign-name { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; color: var(--black); }
     .st-sign-name span { display: block; margin-top: 6px; font-family: var(--font-body); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
     .st-sign img { width: 76px; height: auto; }
 
@@ -126,9 +126,9 @@
     .st-process-head h2 { margin-top: 16px; }
     .st-process-head p:not(.st-kicker) { max-width: 40ch; font-size: 0.95rem; line-height: 1.75; color: var(--ink); }
     .st-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); margin-top: clamp(44px, 5vw, 64px); }
-    .st-steps li { border-top: 1px solid var(--navy); padding-top: 20px; }
+    .st-steps li { border-top: 1px solid var(--black); padding-top: 20px; }
     .st-step-n { display: block; font-family: var(--font-display); font-style: italic; font-size: 1rem; color: var(--red); }
-    .st-steps h3 { margin-top: 14px; font-family: var(--font-display); font-weight: 400; font-size: 1.7rem; line-height: 1.15; color: var(--navy); }
+    .st-steps h3 { margin-top: 14px; font-family: var(--font-display); font-weight: 400; font-size: 1.7rem; line-height: 1.15; color: var(--black); }
     .st-steps p { margin-top: 12px; font-size: 0.95rem; line-height: 1.75; color: var(--ink); }
     .st-collage {
       display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
@@ -144,7 +144,7 @@
     .st-range-list { list-style: none; margin-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--rule); counter-reset: r; }
     .st-range-list a {
       display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 8px 20px;
-      padding: 22px 0; border-bottom: 1px solid var(--rule); color: var(--navy); text-decoration: none;
+      padding: 22px 0; border-bottom: 1px solid var(--rule); color: var(--black); text-decoration: none;
     }
     .r-n { font-family: var(--font-display); font-style: italic; font-size: 0.95rem; color: var(--muted); transition: color .25s ease; }
     .r-name { display: block; font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2.15rem); line-height: 1.1; transition: color .25s ease, transform .35s cubic-bezier(.2,.8,.25,1); }
@@ -165,13 +165,13 @@
     .st-market-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; max-width: 1440px; margin: 0 auto; }
     .st-market-photo img { width: 100%; height: auto; max-height: 780px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 100%; }
     .st-market-copy { padding: clamp(56px, 7vw, 96px) clamp(24px, 6vw, 96px); }
-    .st-market-copy .st-kicker { color: var(--navy); }
+    .st-market-copy .st-kicker { color: var(--black); }
     .st-market-copy h2 { margin-top: 18px; max-width: 13ch; }
-    .st-market-copy p:not(.st-kicker) { margin-top: 22px; max-width: 38ch; font-size: 1rem; line-height: 1.8; color: var(--navy); }
+    .st-market-copy p:not(.st-kicker) { margin-top: 22px; max-width: 38ch; font-size: 1rem; line-height: 1.8; color: var(--black); }
     .st-textlink {
       display: inline-flex; align-items: center; gap: 10px; margin-top: 30px;
       font-size: 0.74rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--navy); text-decoration: none; padding-bottom: 4px; border-bottom: 1px solid currentColor; transition: color .2s ease, gap .3s ease;
+      color: var(--black); text-decoration: none; padding-bottom: 4px; border-bottom: 1px solid currentColor; transition: color .2s ease, gap .3s ease;
     }
     .st-textlink:hover { color: var(--red); gap: 14px; }
     .st-textlink svg { width: 16px; height: 16px; }
