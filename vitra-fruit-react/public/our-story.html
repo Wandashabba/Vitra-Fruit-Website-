@@ -27,7 +27,7 @@
 
   <link rel="stylesheet" href="nav-unified.css?v=20261217c" />
 
-  <script>(function(){var d=document.documentElement;d.classList.add('js-st');if(!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('st-motion');})();</script>
+  <script>(function(){var d=document.documentElement;if(!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('js-rv');})();</script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -39,23 +39,16 @@
       --ink: #333333;
       --muted: #6e655c;
       --red: #C03030;
-      --cream: #F2E8D0;
       --rule: rgba(26, 26, 26, 0.14);
       --gutter: clamp(20px, 4vw, 40px);
-      --dome-h: max(7vw, 44px);
-      --ease: cubic-bezier(.2, .8, .2, 1);
     }
     body { font-family: var(--font-body); background: #fff; color: var(--black); min-height: 100vh; }
     img { display: block; max-width: 100%; }
 
     .st-wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
 
-    /* ---------- How far through the story you are ---------- */
-    .st-progress { display: none; position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 2000; pointer-events: none; background: var(--red); transform-origin: 0 50%; transform: scaleX(var(--pg, 0)); }
-    .js-st .st-progress { display: block; }
-
     /* ---------- Opening ---------- */
-    .st-hero { padding: calc(130px + clamp(32px, 5vw, 72px)) 0 clamp(88px, 11vw, 160px); }
+    .st-hero { padding: calc(130px + clamp(32px, 5vw, 72px)) 0 clamp(56px, 7vw, 96px); }
     .st-hero-grid {
       display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
       gap: clamp(40px, 6vw, 96px); align-items: center;
@@ -69,92 +62,54 @@
     .st-hero h1 em { font-style: italic; color: var(--red); }
     .st-intro::before { content: ""; display: block; width: 40px; height: 2px; background: var(--red); margin-bottom: 22px; }
     .st-intro { margin-top: clamp(28px, 3.5vw, 44px); max-width: 46ch; font-size: 1.02rem; line-height: 1.8; color: var(--ink); }
-    .st-portrait-frame { overflow: hidden; border-radius: 4px; background: #8d8b8a; }
-    .st-portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%; }
     .st-portrait figcaption { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
     .st-portrait figcaption::before { content: ""; width: 22px; height: 1px; background: var(--red); flex: none; }
-
-    /* Opening choreography: the headline rises out of its own line, the portrait wipes up */
-    .st-motion .st-hero h1 .ln > * { transform: translateY(118%); animation: st-rise 1.15s var(--ease) 0.1s forwards; }
-    .st-motion .st-hero h1 .ln + .ln > * { animation-delay: 0.24s; }
-    .st-motion .st-intro { opacity: 0; transform: translateY(18px); animation: st-fade 1s var(--ease) 0.55s forwards; }
-    .st-motion .st-portrait-frame { clip-path: inset(100% 0 0 0); animation: st-wipe 1.3s cubic-bezier(.7, 0, .2, 1) 0.2s forwards; }
-    .st-motion .st-portrait figcaption { opacity: 0; animation: st-fade 0.9s ease 1.2s forwards; }
-    .st-motion .st-portrait img { transform: translateY(calc(var(--hp, 0) * 7%)) scale(1.16); will-change: transform; }
-    .st-motion .st-hero-copy { transform: translateY(calc(var(--hp, 0) * -46px)); will-change: transform; }
+    .st-portrait-frame { overflow: hidden; border-radius: 4px; background: #8d8b8a; }
+    .st-portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%; }
+    .js-rv .st-hero h1 .ln > * { transform: translateY(118%); animation: st-rise 1.15s cubic-bezier(.2,.8,.2,1) 0.1s forwards; }
+    .js-rv .st-hero h1 .ln + .ln > * { animation-delay: 0.24s; }
+    .js-rv .st-intro { opacity: 0; transform: translateY(18px); animation: st-fade 1s cubic-bezier(.2,.8,.2,1) 0.55s forwards; }
+    .js-rv .st-portrait-frame { clip-path: inset(100% 0 0 0); animation: st-wipe 1.3s cubic-bezier(.7,0,.2,1) 0.2s forwards; }
+    .js-rv .st-portrait img { transform: scale(1.12); animation: st-rise 1.9s cubic-bezier(.2,.8,.2,1) 0.2s forwards; }
+    .js-rv .st-portrait figcaption { opacity: 0; animation: st-fade 0.9s ease 1.2s forwards; }
     @keyframes st-rise { to { transform: none; } }
     @keyframes st-fade { to { opacity: 1; transform: none; } }
     @keyframes st-wipe { to { clip-path: inset(0 0 0 0); } }
 
-    /* ---------- The note: one sentence, lit word by word as you scroll ---------- */
-    .st-note { position: relative; z-index: 1; background: var(--red); color: #fff; padding: clamp(80px, 10vw, 140px) 0; }
-    .st-note h2 {
-      display: flex; align-items: center; gap: 14px; margin-bottom: clamp(24px, 3.2vw, 44px);
-      font-family: var(--font-body); font-size: 0.72rem; font-weight: 700; line-height: 1.3; letter-spacing: 0.22em; text-transform: uppercase; color: var(--cream);
-    }
-    .st-note h2::before { content: ""; width: 40px; height: 2px; background: var(--cream); flex: none; }
-    .st-note-text {
-      font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em; line-height: 1.22;
-      font-size: min(clamp(1.7rem, 4.3vw, 3.9rem), 7.4vh);
-    }
-    .st-motion .st-note { height: 260vh; padding: 0; border-radius: 50% 50% 0 0 / calc(var(--dome, 0) * var(--dome-h)) calc(var(--dome, 0) * var(--dome-h)) 0 0; }
-    .st-motion .st-note-pin { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 130px 0 32px; display: flex; align-items: center; }
-    .st-motion .st-note-pin > .st-wrap { width: 100%; }
-    .st-motion .st-note-text .w { opacity: 0.26; transition: opacity 0.3s linear; }
-
-    /* ---------- The letter: the picture stays, the words move past it ---------- */
-    .st-letter { position: relative; z-index: 2; background: #fff; padding: clamp(64px, 8vw, 120px) 0 clamp(72px, 9vw, 128px); }
-    .st-motion .st-letter { margin-top: calc(-1 * var(--dome-h)); border-radius: 50% 50% 0 0 / calc(var(--dome, 0) * var(--dome-h)) calc(var(--dome, 0) * var(--dome-h)) 0 0; }
-    .st-steps { display: grid; gap: clamp(48px, 7vw, 80px); }
-    .st-step { display: grid; gap: 24px; }
-    .st-step figure { overflow: hidden; border-radius: 4px; aspect-ratio: 5 / 4; background: var(--cream); }
-    .st-step img { width: 100%; height: 100%; object-fit: cover; }
-    .st-step p { max-width: 30em; font-size: clamp(1.08rem, 1.7vw, 1.5rem); line-height: 1.62; color: var(--black); }
-    .st-motion .st-step figure { transition: clip-path 1.1s cubic-bezier(.7, 0, .2, 1); }
-    .st-motion .st-step img { transition: transform 1.6s var(--ease); }
-    @media (max-width: 1099px) {
-      .st-motion .st-step figure { clip-path: inset(100% 0 0 0); }
-      .st-motion .st-step img { transform: scale(1.18); }
-      .st-motion .st-step.seen figure { clip-path: inset(0 0 0 0); }
-      .st-motion .st-step.seen img { transform: none; }
-      .st-motion .st-step p { opacity: 0; transform: translateY(18px); transition: opacity 0.9s ease 0.15s, transform 1s var(--ease) 0.15s; }
-      .st-motion .st-step.seen p { opacity: 1; transform: none; }
-    }
-
-    @media (min-width: 1100px) {
-      .js-st .st-letter { padding-top: clamp(40px, 5vw, 72px); }
-      .js-st .st-steps { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); grid-template-rows: repeat(4, auto); column-gap: clamp(56px, 7vw, 112px); row-gap: 0; }
-      .js-st .st-step { display: contents; }
-      .js-st .st-step figure { grid-column: 1; grid-row: 1 / -1; position: sticky; top: 164px; align-self: start; aspect-ratio: 4 / 5; max-height: calc(100vh - 204px); clip-path: inset(100% 0 0 0); }
-      .js-st .st-step img { transform: scale(1.18); }
-      .js-st .st-step.on figure, .js-st .st-step:first-child figure { clip-path: inset(0 0 0 0); }
-      .js-st .st-step.on img { transform: none; }
-      .js-st .st-step p { grid-column: 2; min-height: 66vh; display: flex; align-items: center; opacity: 0.18; transition: opacity 0.5s ease; }
-      .js-st .st-step:nth-child(1) p { grid-row: 1; }
-      .js-st .st-step:nth-child(2) p { grid-row: 2; }
-      .js-st .st-step:nth-child(3) p { grid-row: 3; }
-      .js-st .st-step:nth-child(4) p { grid-row: 4; }
-      .js-st .st-step.cur p { opacity: 1; }
-    }
-
-    /* ---------- Pink band: the hibiscus drink and the quote, opening out to full width ---------- */
+    /* ---------- Pink band: the hibiscus drink and the quote, on one continuous backdrop ---------- */
     .st-pink { --h: min(54vw, 820px); position: relative; height: var(--h); overflow: hidden; display: flex; align-items: center; background: #f2c3cc; }
     .st-pink-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 100%; }
     .st-pink-quote { position: relative; margin-left: calc(var(--h) * 0.8 + clamp(16px, 4vw, 72px)); padding-right: var(--gutter); max-width: calc(var(--h) * 0.8 + 620px); }
     .st-pink-quote::before { content: ""; display: block; width: 40px; height: 2px; background: var(--red); margin-bottom: 22px; }
     .st-pink-quote p { max-width: 24ch; font-family: var(--font-display); font-style: italic; font-size: clamp(1.2rem, 2.1vw, 1.7rem); line-height: 1.45; color: var(--black); }
-    .st-motion .st-pink { clip-path: inset(calc((1 - var(--pk, 1)) * 7vh) calc((1 - var(--pk, 1)) * 9vw) round calc((1 - var(--pk, 1)) * 40px)); will-change: clip-path; }
-    .st-motion .st-pink-bg img { transform-origin: 0% 100%; transform: scale(calc(1.1 - var(--pk, 1) * 0.1)); }
+
+    /* ---------- Founder's letter ---------- */
+    .st-letter { padding: clamp(72px, 9vw, 128px) 0 clamp(56px, 7vw, 96px); }
+    .st-letter-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 7vw, 112px); align-items: start; }
+    .st-letter h2 {
+      position: sticky; top: 150px; max-width: 11ch;
+      font-family: var(--font-display); font-weight: 400; color: var(--black);
+      font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.1; letter-spacing: -0.01em;
+    }
+    .st-letter-body { max-width: 62ch; }
+    .st-letter-body p { font-size: 1rem; line-height: 1.85; color: var(--ink); margin-bottom: 1.3em; }
+    .st-letter-body p:last-child { margin-bottom: 0; }
+    .st-letter-body p.st-lead {
+      font-family: var(--font-display); font-size: clamp(1.3rem, 1.9vw, 1.55rem); line-height: 1.55; color: var(--black); margin-bottom: 1.4em;
+    }
+    .st-lead::first-letter {
+      float: left; font-family: var(--font-display); font-size: 4.4em; line-height: 0.82; font-weight: 400;
+      padding: 0.08em 0.06em 0 0; color: var(--red);
+    }
 
     /* ---------- Close ---------- */
-    .st-close { padding: clamp(88px, 11vw, 168px) 0 clamp(88px, 10vw, 136px); text-align: center; }
+    .st-close { padding: 0 0 clamp(88px, 10vw, 136px); text-align: center; }
+    .st-close-rule { width: 1px; height: clamp(48px, 6vw, 84px); margin: 0 auto clamp(36px, 4.5vw, 60px); background: var(--red); }
     .st-closer {
       max-width: 19ch; margin: 0 auto; font-family: var(--font-display); font-weight: 400; color: var(--black);
       font-size: clamp(1.9rem, 4.7vw, 4.1rem); line-height: 1.16; letter-spacing: -0.02em;
     }
     .st-closer em { display: inline-block; font-style: italic; color: var(--red); }
-    .st-motion .st-closer .w { display: inline-block; opacity: 0; transform: translateY(0.55em); transition: opacity 0.8s ease, transform 0.95s var(--ease); transition-delay: calc(var(--i) * 55ms); }
-    .st-motion .st-closer.in .w { opacity: 1; transform: none; }
     .st-sign { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: clamp(36px, 4.5vw, 60px); }
     .st-sign-name { font-family: var(--font-display); font-size: 1.45rem; line-height: 1.2; color: var(--black); }
     .st-sign img { width: 76px; height: auto; }
@@ -165,24 +120,25 @@
     }
     .st-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(192, 48, 48, 0.28); }
 
-    /* ---------- Reveal on scroll ---------- */
-    .st-motion .rv { opacity: 0; transform: translateY(22px); transition: opacity .9s ease, transform 1s var(--ease); }
-    .st-motion .rv.in { opacity: 1; transform: none; }
+    /* ---------- Reveal on scroll (only when scripts run, never for reduced motion) ---------- */
+    .js-rv .rv { opacity: 0; transform: translateY(22px); transition: opacity .9s ease, transform 1s cubic-bezier(.2,.8,.25,1); }
+    .js-rv .rv.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .js-rv .rv { opacity: 1; transform: none; transition: none; }
+    }
 
     @media (max-width: 1099px) {
       .st-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 40px; }
-      .st-step figure { max-width: 640px; }
+      .st-letter-grid { grid-template-columns: 1fr; gap: 28px; }
+      .st-letter h2 { position: static; max-width: none; }
     }
     @media (max-width: 760px) {
       .st-hero-grid { grid-template-columns: 1fr; gap: 36px; }
-      .st-hero h1 { font-size: clamp(4rem, 19vw, 5.2rem); }
       .st-intro { font-size: 0.98rem; }
-      .st-motion .st-note { height: 230vh; }
       .st-pink { height: auto; display: block; }
       .st-pink-bg img { position: static; height: auto; aspect-ratio: 1 / 1; object-position: 50% 100%; }
       .st-pink-quote { margin: 0; max-width: none; padding: 36px 24px 52px; }
       .st-pink-quote p { max-width: none; }
-      .st-motion .st-pink { clip-path: inset(calc((1 - var(--pk, 1)) * 3vh) calc((1 - var(--pk, 1)) * 6vw) round calc((1 - var(--pk, 1)) * 28px)); }
       .st-sign-name { font-size: 1.3rem; }
     }
   </style>
@@ -301,62 +257,28 @@
     </nav>
   </div>
 
-  <div class="st-progress" aria-hidden="true"></div>
-
   <main class="st">
 
     <header class="st-hero">
       <div class="st-wrap st-hero-grid">
-        <div class="st-hero-copy">
+        <div>
           <h1><span class="ln"><span>Our</span></span> <span class="ln"><em>story</em></span></h1>
           <p class="st-intro">VitraFruits is a proudly South African, female-owned business founded in Cape Town with roots in Pretoria. We dehydrate premium fruit and vegetables into slices, wheels and powders that keep flavour and value, and cut food waste along the way.</p>
         </div>
         <figure class="st-portrait">
-          <div class="st-portrait-frame">
-            <img
-              src="/images/about-us-image-1200.webp"
-              srcset="/images/about-us-image-800.webp 533w, /images/about-us-image-1200.webp 800w"
-              sizes="(max-width: 760px) 92vw, 36vw"
-              width="800" height="1000"
-              alt="Mary Mahuma, founder of VitraFruits, holding jars of grapefruit and orange powder"
-              fetchpriority="high"
-              decoding="async"
-            />
-          </div>
+          <div class="st-portrait-frame"><img
+            src="/images/about-us-image-1200.webp"
+            srcset="/images/about-us-image-800.webp 533w, /images/about-us-image-1200.webp 800w"
+            sizes="(max-width: 760px) 92vw, 36vw"
+            width="800" height="1000"
+            alt="Mary Mahuma, founder of VitraFruits, holding jars of grapefruit and orange powder"
+            fetchpriority="high"
+            decoding="async"
+          /></div>
           <figcaption>Mary Mahuma, Founder</figcaption>
         </figure>
       </div>
     </header>
-
-    <section class="st-note" aria-labelledby="letter-title">
-      <div class="st-note-pin">
-        <div class="st-wrap">
-          <h2 id="letter-title">A note from our founder</h2>
-          <p class="st-note-text" data-words>Long before sustainability became a global conversation, I understood that food preservation protects dignity, that extending shelf life protects families, and that reducing waste is essential.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="st-letter">
-      <div class="st-wrap st-steps">
-        <div class="st-step">
-          <figure><img src="/images/story/citrus.webp" width="960" height="1200" alt="Dried orange, lemon and blood orange wheels in a wooden bowl" loading="lazy" decoding="async" /></figure>
-          <p>VitraFruits rescues surplus and imperfect products through a careful, slow dehydration process. We produce dehydrated citrus wheels, vegetable powders, and crisps, thoughtfully crafted and sold to health-conscious consumers. Our products contain no preservatives and no added sugar, remaining true to their natural integrity.</p>
-        </div>
-        <div class="st-step">
-          <figure><img src="/images/story/shelf.webp" width="864" height="1080" alt="VitraFruits pouches lined up along a kitchen counter" loading="lazy" decoding="async" /></figure>
-          <p>Our purpose is simple: reduce food waste through sustainable preservation while delivering versatile products for homes, food service and wellness-focused brands.</p>
-        </div>
-        <div class="st-step">
-          <figure><img src="/images/story/apple.webp" width="736" height="920" alt="Dried apple rings, close up" loading="lazy" decoding="async" /></figure>
-          <p>VitraFruits is deeply personal to me because it does not only reflect how I was raised, it embodies resilience, responsibility, and the enduring belief that food carries effort, labour, land, and rain.</p>
-        </div>
-        <div class="st-step">
-          <figure><img src="/images/story/packs.webp" width="853" height="1066" alt="A pouch of VitraFruits orange slices beside a jar of orange wheels" loading="lazy" decoding="async" /></figure>
-          <p>Our story, in every pack, is a philosophy rooted in lived experience and shaped by purpose.</p>
-        </div>
-      </div>
-    </section>
 
     <section class="st-pink" aria-label="Hibiscus juice">
       <picture class="st-pink-bg">
@@ -368,9 +290,23 @@
       </blockquote>
     </section>
 
+    <section class="st-letter" aria-labelledby="letter-title">
+      <div class="st-wrap st-letter-grid">
+        <div class="rv"><h2 id="letter-title">A note from our founder</h2></div>
+        <div class="st-letter-body rv">
+          <p class="st-lead">Long before sustainability became a global conversation, I understood that food preservation protects dignity, that extending shelf life protects families, and that reducing waste is essential.</p>
+          <p>VitraFruits rescues surplus and imperfect products through a careful, slow dehydration process. We produce dehydrated citrus wheels, vegetable powders, and crisps, thoughtfully crafted and sold to health-conscious consumers. Our products contain no preservatives and no added sugar, remaining true to their natural integrity.</p>
+          <p>Our purpose is simple: reduce food waste through sustainable preservation while delivering versatile products for homes, food service and wellness-focused brands.</p>
+          <p>VitraFruits is deeply personal to me because it does not only reflect how I was raised, it embodies resilience, responsibility, and the enduring belief that food carries effort, labour, land, and rain.</p>
+          <p>Our story, in every pack, is a philosophy rooted in lived experience and shaped by purpose.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="st-close">
       <div class="st-wrap">
-        <p class="st-closer" data-words>Reducing food waste is not merely a marketing message for VitraFruits, <em>it is my story.</em></p>
+        <div class="st-close-rule rv" aria-hidden="true"></div>
+        <p class="st-closer rv">Reducing food waste is not merely a marketing message for VitraFruits, <em>it is my story.</em></p>
         <div class="st-sign rv">
           <p class="st-sign-name">Mary Mahuma</p>
           <img src="/images/ProudlySA_Member_Logo 2.webp" alt="Proudly South African member" width="76" height="76" loading="lazy" decoding="async" />
@@ -449,101 +385,13 @@
   </script>
   <script>
     (function () {
-      var root = document.documentElement;
-      var motion = root.classList.contains('st-motion');
-      var $ = function (s) { return document.querySelector(s); };
-      var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
-
-      /* Wrap each word so it can be lit or lifted on its own; the sentence still reads as one. */
-      function splitWords(el) {
-        var out = [], n = 0;
-        (function walk(node) {
-          Array.prototype.slice.call(node.childNodes).forEach(function (c) {
-            if (c.nodeType === 3) {
-              var frag = document.createDocumentFragment();
-              c.nodeValue.split(/(\s+)/).forEach(function (part) {
-                if (!part) return;
-                if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
-                var s = document.createElement('span');
-                s.className = 'w'; s.style.setProperty('--i', n++); s.textContent = part;
-                frag.appendChild(s); out.push(s);
-              });
-              node.replaceChild(frag, c);
-            } else if (c.nodeType === 1) { walk(c); }
-          });
-        })(el);
-        return out;
-      }
-
-      var bar = $('.st-progress'), hero = $('.st-hero'), note = $('.st-note'), letter = $('.st-letter'), pink = $('.st-pink');
-      var steps = Array.prototype.slice.call(document.querySelectorAll('.st-step'));
-      var noteWords = [], lastLit = [];
-      if (motion) {
-        noteWords = splitWords($('.st-note-text'));
-        splitWords($('.st-closer'));
-      }
-      var wide = window.matchMedia('(min-width: 1100px)');
-      var cur = -1;
-
-      function frame() {
-        ticking = false;
-        var vh = window.innerHeight, y = window.pageYOffset;
-        var max = root.scrollHeight - vh;
-        bar.style.setProperty('--pg', max > 0 ? clamp(y / max).toFixed(4) : 0);
-
-        if (motion) {
-          hero.style.setProperty('--hp', clamp(y / hero.offsetHeight).toFixed(4));
-
-          var r = note.getBoundingClientRect();
-          note.style.setProperty('--dome', clamp((r.top - vh * 0.2) / (vh * 0.8)).toFixed(4));
-          var p = clamp(-r.top / Math.max(1, r.height - vh));
-          var lit = (p / 0.8) * (noteWords.length + 2);
-          for (var i = 0; i < noteWords.length; i++) {
-            var o = (0.26 + 0.74 * clamp(lit - i)).toFixed(2);
-            if (lastLit[i] !== o) { lastLit[i] = o; noteWords[i].style.opacity = o; }
-          }
-
-          var rl = letter.getBoundingClientRect();
-          letter.style.setProperty('--dome', clamp((rl.top - vh * 0.2) / (vh * 0.8)).toFixed(4));
-
-          var rp = pink.getBoundingClientRect();
-          var pk = clamp((vh - rp.top) / (vh * 0.8));
-          pink.style.setProperty('--pk', (1 - Math.pow(1 - pk, 3)).toFixed(4));
-        }
-
-        if (wide.matches && steps.length) {
-          var best = 0, bestD = Infinity, mid = vh * 0.54;
-          steps.forEach(function (s, i) {
-            var b = s.querySelector('p').getBoundingClientRect();
-            var d = Math.abs((b.top + b.bottom) / 2 - mid);
-            if (d < bestD) { bestD = d; best = i; }
-          });
-          if (best !== cur) {
-            cur = best;
-            steps.forEach(function (s, i) { s.classList.toggle('on', i <= cur); s.classList.toggle('cur', i === cur); });
-          }
-        }
-      }
-      var ticking = false;
-      function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(frame); } }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-      window.addEventListener('load', onScroll);
-      frame();
-
-      /* One-off reveals as things come into view */
-      var seen = function (el) {
-        if (el.classList.contains('rv') || el.classList.contains('st-closer')) el.classList.add('in');
-        else el.parentNode.classList.add('seen');
-      };
-      var targets = Array.prototype.slice.call(document.querySelectorAll('.rv, .st-closer, .st-step p'));
-      if (motion && 'IntersectionObserver' in window) {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!('IntersectionObserver' in window)) { document.documentElement.classList.remove('js-rv'); return; }
+      if (!reduce) {
         var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) { if (e.isIntersecting) { seen(e.target); io.unobserve(e.target); } });
-        }, { rootMargin: '0px 0px -10% 0px' });
-        targets.forEach(function (el) { io.observe(el); });
-      } else {
-        targets.forEach(seen);
+          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
       }
     })();
   </script>
