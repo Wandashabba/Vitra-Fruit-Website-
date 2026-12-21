@@ -17,6 +17,7 @@
     { label: 'Pear Slices', href: 'pear-slices.html', tags: ['pear', 'slices', 'dried', 'fruits'] },
     { label: 'Pineapple Slices', href: 'pineapple-slices.html', tags: ['pineapple', 'slices', 'dried', 'fruits', 'tropical'] },
     { label: 'Hibiscus Flowers', href: 'hibiscus-flowers.html', tags: ['hibiscus', 'flowers', 'lifestyle'] },
+    { label: 'Hibiscus Juice', href: 'lifestyle.html#hibiscus-juice', tags: ['hibiscus', 'juice', 'juices', 'drink', 'market', 'lifestyle'] },
     { label: 'Lemon Powders', href: 'lemon-powder.html', tags: ['lemon', 'powder', 'powders', 'citrus'] },
     { label: 'Orange Powders', href: 'orange-powder.html', tags: ['orange', 'powder', 'powders', 'citrus'] },
     { label: 'Grapefruit Powders', href: 'grapefruit-powder.html', tags: ['grapefruit', 'powder', 'powders', 'citrus'] },
