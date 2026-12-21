@@ -54,16 +54,20 @@
     }
     .st-hero h1 {
       font-family: var(--font-display); font-weight: 400; color: var(--black);
-      font-size: clamp(2.8rem, 6vw, 5.4rem); line-height: 1; letter-spacing: -0.02em;
+      font-size: clamp(3.4rem, 9vw, 8rem); line-height: 0.92; letter-spacing: -0.03em;
     }
-    .st-intro { margin-top: 28px; max-width: 46ch; font-size: 1.02rem; line-height: 1.8; color: var(--ink); }
-    .st-pull { margin-top: clamp(32px, 4vw, 44px); max-width: 36ch; }
-    .st-pull::before { content: ""; display: block; width: 32px; height: 2px; background: var(--red); margin-bottom: 16px; }
-    .st-pull p { font-family: var(--font-display); font-style: italic; font-size: clamp(1.08rem, 1.5vw, 1.25rem); line-height: 1.5; color: var(--black); }
+    .st-hero h1 em { display: block; font-style: italic; color: var(--red); }
+    .st-intro::before { content: ""; display: block; width: 40px; height: 2px; background: var(--red); margin-bottom: 22px; }
+    .st-intro { margin-top: clamp(28px, 3.5vw, 44px); max-width: 46ch; font-size: 1.02rem; line-height: 1.8; color: var(--ink); }
     .st-portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%; border-radius: 4px; background: #8d8b8a; }
 
-    /* ---------- Photo ---------- */
-    .st-band img { width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 55%; border-radius: 4px; }
+    /* ---------- Pink band: the hibiscus drink and the quote ---------- */
+    .st-pink { background: linear-gradient(180deg, #eab5c2 0%, #edbcc8 55%, #f1c6d0 100%); }
+    .st-pink-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; max-width: 1440px; margin: 0 auto; }
+    .st-pink-photo img { width: 100%; height: auto; max-height: 780px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 100%; }
+    .st-pink-quote { padding: clamp(56px, 7vw, 96px) clamp(24px, 6vw, 96px); max-width: 560px; }
+    .st-pink-quote::before { content: ""; display: block; width: 40px; height: 2px; background: var(--red); margin-bottom: 22px; }
+    .st-pink-quote p { font-family: var(--font-display); font-style: italic; font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.45; color: var(--black); }
 
     /* ---------- Founder's letter ---------- */
     .st-letter { padding: clamp(72px, 9vw, 128px) 0; }
@@ -110,12 +114,13 @@
       .st-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 40px; }
       .st-letter-grid { grid-template-columns: 1fr; gap: 28px; }
       .st-letter h2 { position: static; max-width: none; }
-      .st-band img { aspect-ratio: 16 / 9; }
     }
     @media (max-width: 760px) {
       .st-hero-grid { grid-template-columns: 1fr; gap: 36px; }
       .st-intro { font-size: 0.98rem; }
-      .st-band img { aspect-ratio: 4 / 3; }
+      .st-pink-grid { grid-template-columns: 1fr; }
+      .st-pink-photo img { aspect-ratio: 1 / 1; max-height: none; }
+      .st-pink-quote { padding: 40px 24px 52px; }
       .st-sign-name { font-size: 1.3rem; }
     }
   </style>
@@ -239,11 +244,8 @@
     <header class="st-hero">
       <div class="st-wrap st-hero-grid">
         <div class="rv">
-          <h1>Our story</h1>
+          <h1>Our <em>story</em></h1>
           <p class="st-intro">VitraFruits is a proudly South African, female-owned business founded in Cape Town with roots in Pretoria. We dehydrate premium fruit and vegetables into slices, wheels and powders that keep flavour and value, and cut food waste along the way.</p>
-          <blockquote class="st-pull">
-            <p>&ldquo;Preserving flavour is how we honour the land, the labour, and the families behind every harvest.&rdquo;</p>
-          </blockquote>
         </div>
         <figure class="st-portrait rv">
           <img
@@ -259,12 +261,16 @@
       </div>
     </header>
 
-    <div class="st-wrap st-band rv">
-      <picture>
-        <source srcset="/images/story-cocktail.webp" type="image/webp" />
-        <img src="/images/story-cocktail.jpg" width="1280" height="720" alt="A cocktail garnished with a dehydrated citrus wheel beside VitraFruits products" loading="lazy" decoding="async" />
-      </picture>
-    </div>
+    <section class="st-pink" aria-label="Hibiscus juice">
+      <div class="st-pink-grid">
+        <figure class="st-pink-photo">
+          <img src="/images/lifestyle/hibiscus-juice.webp" srcset="/images/lifestyle/hibiscus-juice-640.webp 640w, /images/lifestyle/hibiscus-juice.webp 1024w" sizes="(max-width: 760px) 100vw, 50vw" width="1024" height="1280" alt="A bottle of VitraFruits hibiscus juice beside dried hibiscus, a dried pineapple ring and half an orange" loading="lazy" decoding="async" />
+        </figure>
+        <blockquote class="st-pink-quote rv">
+          <p>&ldquo;Preserving flavour is how we honour the land, the labour, and the families behind every harvest.&rdquo;</p>
+        </blockquote>
+      </div>
+    </section>
 
     <section class="st-letter" aria-labelledby="letter-title">
       <div class="st-wrap st-letter-grid">
