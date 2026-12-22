@@ -71,9 +71,10 @@
     @keyframes st-fade { to { opacity: 1; transform: none; } }
 
     /* ---------- Pink band: the hibiscus drink and the quote, on one continuous backdrop ---------- */
-    .st-pink { --h: min(54vw, 820px); position: relative; height: var(--h); overflow: hidden; display: flex; align-items: center; background: #f2c3cc; }
+    /* --ih is the height the 2.4:1 photo is drawn at once it fills the band; the quote clears the bottle from it. */
+    .st-pink { --h: min(38vw, 700px); --ih: max(var(--h), 41.67vw); position: relative; height: var(--h); overflow: hidden; display: flex; align-items: center; background: #f2c3cc; }
     .st-pink-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 100%; }
-    .st-pink-quote { position: relative; margin-left: calc(var(--h) * 0.8 + clamp(16px, 4vw, 72px)); padding-right: var(--gutter); max-width: calc(var(--h) * 0.8 + 620px); }
+    .st-pink-quote { position: relative; margin-left: calc(var(--ih) * 0.8 + clamp(16px, 4vw, 72px)); padding-right: var(--gutter); max-width: calc(var(--ih) * 0.8 + 620px); }
     .st-pink-quote::before { content: ""; display: block; width: 40px; height: 2px; background: var(--red); margin-bottom: 22px; }
     .st-pink-quote p { max-width: 24ch; font-family: var(--font-display); font-style: italic; font-size: clamp(1.2rem, 2.1vw, 1.7rem); line-height: 1.45; color: var(--black); }
 
@@ -129,10 +130,11 @@
     }
     @media (max-width: 760px) {
       .st-hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .st-hero h1 { font-size: clamp(4.4rem, 21vw, 5.6rem); }
       .st-intro { font-size: 0.98rem; }
       .st-pink { height: auto; display: block; }
       .st-pink-bg img { position: static; height: auto; aspect-ratio: 1 / 1; object-position: 50% 100%; }
-      .st-pink-quote { margin: 0; max-width: none; padding: 36px 24px 52px; }
+      .st-pink-quote { margin: 0; max-width: none; padding: 28px 24px 44px; }
       .st-pink-quote p { max-width: none; }
       .st-sign-name { font-size: 1.3rem; }
     }
