@@ -21,24 +21,61 @@
     }
   })();
 
+  // The cart remembers the picture path from the day an item was added. Product photos have
+  // been replaced since, so always show the current picture for the product, by its name.
+  const CURRENT_IMAGES = {
+    wheel: {
+      grapefruit: '/images/Grapefruitwheel.png',
+      lemon: '/images/LemonWheel.png',
+      lime: '/images/Pleaser4.png',
+      orange: '/images/OrangePleaser.png',
+    },
+    powder: {
+      beetroot: '/images/takealot/beetroot-powder.webp',
+      butternut: '/images/takealot/butternut-powder.webp',
+      carrot: '/images/takealot/carrot-powder.webp',
+      spinach: '/images/takealot/spinach-powder.webp',
+      grapefruit: '/images/takealot/grapefruit-powder.webp',
+      lemon: '/images/takealot/lemon-powder.webp',
+      orange: '/images/takealot/orange-powder.webp',
+    },
+    slice: {
+      pineapple: '/images/takealot/pineapple-slices.webp',
+      apple: '/images/takealot/apple-slices.webp',
+      pear: '/images/takealot/pear-slices.webp',
+      grapefruit: '/images/takealot/grapefruit-slices-pair.webp',
+      lemon: '/images/takealot/lemon-slices-pair.webp',
+      lime: '/images/takealot/lime-slices-pair.webp',
+      orange: '/images/takealot/orange-slices-pair.webp',
+    },
+  };
+  const FALLBACK_IMAGE = '/images/logo.webp';
+
+  function currentImageFor(name) {
+    const n = (name || '').toLowerCase();
+    if (n.includes('hibiscus')) return '/images/lifestyle/hibiscus-flower-card.webp';
+    const kind = Object.keys(CURRENT_IMAGES).find((k) => n.includes(k));
+    if (!kind) return '';
+    const fruit = Object.keys(CURRENT_IMAGES[kind]).find((f) => n.includes(f));
+    return fruit ? CURRENT_IMAGES[kind][fruit] : '';
+  }
+
   function migrateImages(items) {
     if (!Array.isArray(items)) return [];
     return items.map((item) => {
       const next = { ...item };
-      const name = (next.name || '').toLowerCase();
-      if (name.includes('orange wheel') && (!next.image || next.image.toLowerCase().includes('orangewheel'))) {
-        next.image = '/images/OrangePleaser.png';
-      }
-      if (name.includes('grapefruit wheel') && (!next.image || next.image.toLowerCase().includes('grapewheel'))) {
-        next.image = '/images/Grapefruitwheel.png';
-      }
-      if (name.includes('lime wheel') && (!next.image || next.image.toLowerCase().includes('limewheel'))) {
-        next.image = '/images/Pleaser4.png';
-      }
-      if (name.includes('lemon wheel') && (!next.image || next.image.toLowerCase().includes('lemonwheel'))) {
-        next.image = '/images/LemonWheel.png';
-      }
+      const current = currentImageFor(next.name);
+      if (current) next.image = current;
       return next;
+    });
+  }
+
+  // If a picture still cannot load (a product we no longer sell), show the logo, not a broken icon.
+  function guardImage(img) {
+    if (!img) return;
+    img.addEventListener('error', function onError() {
+      img.removeEventListener('error', onError);
+      img.src = FALLBACK_IMAGE;
     });
   }
 
@@ -445,7 +482,7 @@
             </button>
           </td>
           <td class="cart-cell cart-cell-thumb">
-            <img class="cart-thumb" src="${item.image}" alt="${item.name}" loading="lazy" decoding="async" />
+            <img class="cart-thumb" src="${item.image || FALLBACK_IMAGE}" alt="${item.name}" loading="lazy" decoding="async" />
           </td>
           <td class="cart-cell cart-cell-product">
             <div class="cart-product">${item.name}${item.size ? ` - ${item.size}` : ''}</div>
@@ -460,6 +497,7 @@
           </td>
           <td class="cart-cell cart-cell-subtotal" data-label="Subtotal">${formatPrice(item.price * item.quantity)}<small>incl. VAT</small></td>
         `;
+        guardImage(row.querySelector(".cart-thumb"));
         tableBody.appendChild(row);
         subtotal += item.price * item.quantity;
       });
@@ -606,6 +644,7 @@
       if (item.image) {
         const img = document.createElement('img');
         img.className = 'order-thumb';
+        guardImage(img);
         img.src = item.image;
         img.alt = item.name || 'Product';
         img.loading = 'lazy';
